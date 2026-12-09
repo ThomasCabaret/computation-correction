@@ -22,6 +22,7 @@ server.on('error', error => {
   else { console.error(error.message); process.exitCode = 1; }
 });
 server.on('listening', () => {
+  port = server.address().port;
   const url = `http://127.0.0.1:${port}`;
   console.log(`\nMémoire de Toom : ${url}\nLecture automatique. Ctrl+C pour arrêter le serveur.\n`);
   if (process.argv.includes('--open')) {

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <title>Du bit au volume — scènes</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="scenes/player.css">
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+  <main id="player">
+    <div id="film" aria-label="Scène d’animation scientifique en haute définition">
+      <canvas id="film-3d" width="1920" height="1080" aria-label="Animation 3D du calcul protégé par des mémoires de Toom"></canvas>
+      <canvas id="film-annotations" width="1920" height="1080" aria-hidden="true"></canvas>
+      <p id="load-error" hidden>Le rendu n’a pas pu démarrer. Rechargez la page dans un navigateur avec l’accélération graphique activée.</p>
+    </div>
+    <nav id="transport" aria-label="Lecteur des scènes">
+      <div class="transport-top">
+        <a href="/">Mémoire 2D</a><a href="/calcul-3d.html">Calcul 3D</a>
+        <select id="scene-select" aria-label="Choisir une scène"></select>
+        <span class="spacer"></span>
+        <button id="restart" title="Recommencer la scène (R)">Rejouer</button>
+        <button id="play" class="primary" title="Lecture ou pause (Espace)">Pause</button>
+        <label><input id="annotations" type="checkbox" checked> Textes</label>
+        <button id="capture" title="Télécharger l’image courante en PNG 1920 × 1080">Image HD</button>
+        <button id="fullscreen" title="Film seul en plein écran (F)">Plein écran</button>
+        <button id="hide-ui" title="Masquer le lecteur (H). Déplacer la souris pour le retrouver.">Masquer</button>
+      </div>
+      <div class="timeline-row"><output id="time">0:00 / 1:40</output><input id="timeline" type="range" min="0" max="100" step="0.0166666667" value="0" aria-label="Position dans la scène"><select id="chapter" aria-label="Aller à un chapitre"></select></div>
+    </nav>
+  </main>
+  <script type="module" src="scenes/player.js"></script>
+</body>
+</html>

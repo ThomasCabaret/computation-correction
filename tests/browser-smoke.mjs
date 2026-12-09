@@ -43,6 +43,9 @@ try {
   const ideal = await page.evaluate(() => volumeDemo.step(40));
   assert.equal(ideal.physicalErrors, 0);
   assert.equal(ideal.logicalErrors, 0);
+  assert.equal(ideal.renderedNormals, 48 * 64);
+  assert.ok(ideal.voxelSpacing.every(spacing => spacing === ideal.voxelSide), 'voxels jointifs dans les trois directions');
+  assert.equal(ideal.selectedThickness, ideal.voxelSide, 'la tranche a l’épaisseur d’un voxel');
   await page.getByRole('button', { name: 'Amas 3 × 3', exact: true }).click();
   assert.equal(await page.evaluate(() => volumeDemo.inspect().physicalErrors), 9);
   await page.getByRole('button', { name: 'Défauts seuls', exact: true }).click();
@@ -57,12 +60,16 @@ try {
   assert.equal(lost.logicalErrors, 1);
   assert.equal(lost.renderedDefects, 64);
   await page.getByRole('button', { name: 'Tranche seule', exact: true }).click();
+  const slice = await page.evaluate(() => volumeDemo.inspect());
+  assert.equal(slice.renderedNormals + slice.renderedDefects, 64, 'la tranche contient exactement 64 voxels');
   await page.screenshot({ path: 'tmp/presentation/3d-slice.png' });
-  await page.getByRole('button', { name: 'Plans transparents', exact: true }).click();
+  await page.getByRole('button', { name: 'Voxels transparents', exact: true }).click();
   await page.evaluate(() => volumeDemo.reset());
   await page.locator('#compute').check();
   await page.locator('#noise').fill('0.01'); await page.locator('#noise').dispatchEvent('input');
   await page.evaluate(() => volumeDemo.step(55));
+  const full = await page.evaluate(() => volumeDemo.inspect());
+  assert.equal(full.renderedNormals + full.renderedDefects, 48 * 64, 'chaque cellule est représentée une seule fois');
   await page.screenshot({ path: 'tmp/presentation/3d-context.png' });
   await page.getByRole('button', { name: 'Défauts seuls', exact: true }).click();
   await page.screenshot({ path: 'tmp/presentation/3d-error-field.png' });

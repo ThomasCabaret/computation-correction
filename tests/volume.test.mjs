@@ -52,6 +52,25 @@ test('un plan entièrement inversé reste une erreur logique en mémoire seule',
   assert.equal(model.measure().logicalErrors, 1);
 });
 
+test('une majorité temporairement incorrecte peut se restaurer par sa géométrie', () => {
+  let state = new Uint8Array(64);
+  for (let row = 0; row < 6; row++) for (let col = 0; col < 6; col++) state[row * 8 + col] = 1;
+  assert.equal(state.reduce((sum, bit) => sum + bit), 36);
+  for (let t = 0; t < 3; t++) state = majorityStep(state, 8).state;
+  assert.ok(state.reduce((sum, bit) => sum + bit) < 32);
+  for (let t = 0; t < 8; t++) state = majorityStep(state, 8).state;
+  assert.ok(state.every(bit => bit === 0));
+});
+
+test('la règle 54 peut effacer une erreur logique sans retrouver le passé par correction', () => {
+  const model = new VolumeSimulation({ seed: 1 });
+  model.flipPlane(12);
+  assert.equal(model.measure().logicalErrors, 1);
+  for (let t = 0; t < 8; t++) model.step(0, true);
+  assert.equal(model.measure().physicalErrors, 0);
+  assert.equal(model.measure().logicalErrors, 0);
+});
+
 test('le calcul physique ne consulte pas la référence idéale', () => {
   const a = new VolumeSimulation(), b = new VolumeSimulation();
   b.reference.fill(1);

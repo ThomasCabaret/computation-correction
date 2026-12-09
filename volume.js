@@ -3,7 +3,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { VolumeSimulation } from './volume-simulation.js';
 
 const $ = id => document.getElementById(id);
-const K = 48, L = 8, DX = 0.62, DS = 0.68;
+// Every physical cell is a full cube. Center spacing equals cube side on all axes.
+const K = 48, L = 8, VOXEL = 0.68, DX = VOXEL, DS = VOXEL;
 const colors = { zero: '#315f7c', one: '#e1eaf0', error: '#f0ad79', green: '#8fe0b0', bg: '#121b28' };
 let simulation = new VolumeSimulation();
 let selected = 24, mode = 'context', probability = 0.003, speed = 2, playing = true, compute = true;
@@ -24,46 +25,90 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.09;
 controls.minDistance = 5; controls.maxDistance = 95;
 function recenter() {
-  camera.position.set(20, 12, 24);
+  camera.position.set(22, 13, 26);
   controls.target.set(0, 0, 0); controls.update();
 }
 recenter();
 
-const planeGeometry = new THREE.PlaneGeometry(L * DS, L * DS);
-const planes = [];
-for (let x = 0; x < K; x++) {
-  const data = new Uint8Array(L * L * 4);
-  const texture = new THREE.DataTexture(data, L, L, THREE.RGBAFormat);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.magFilter = THREE.NearestFilter; texture.minFilter = THREE.NearestFilter;
-  const material = new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide, transparent: true, opacity: 0.12, depthWrite: false });
-  const mesh = new THREE.Mesh(planeGeometry, material);
-  mesh.rotation.y = -Math.PI / 2;
-  mesh.position.x = (x - (K - 1) / 2) * DX;
-  scene.add(mesh); planes.push({ mesh, texture, data });
+scene.add(new THREE.AmbientLight('#e1eaf0', 2));
+const light = new THREE.DirectionalLight('#ffffff', 2.2);
+light.position.set(12, 18, 15); scene.add(light);
+
+const voxelGeometry = new THREE.BoxGeometry(VOXEL, VOXEL, VOXEL);
+const contextVoxels = new THREE.InstancedMesh(voxelGeometry,
+  new THREE.MeshLambertMaterial({ transparent: true, opacity: 0.035, depthWrite: false }), K * L * L);
+const selectedVoxels = new THREE.InstancedMesh(voxelGeometry, new THREE.MeshLambertMaterial(), L * L);
+const defects = new THREE.InstancedMesh(voxelGeometry, new THREE.MeshLambertMaterial({ color: colors.error }), K * L * L);
+for (const mesh of [contextVoxels, selectedVoxels, defects]) {
+  mesh.count = 0; mesh.frustumCulled = false;
+  mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(mesh);
+}
+const bitColors = [new THREE.Color(colors.zero), new THREE.Color(colors.one)];
+const cells = Array.from({ length: K * L * L }, (_, index) => {
+  const plane = Math.floor(index / (L * L)), local = index % (L * L);
+  return { index, plane, x: (plane - (K - 1) / 2) * DX,
+    y: ((L - 1) / 2 - Math.floor(local / L)) * DS, z: (local % L - (L - 1) / 2) * DS, depth: 0 };
+});
+const dummy = new THREE.Object3D();
+let contextCells = [], contextOrderDirty = true;
+const previousCameraPosition = new THREE.Vector3(Infinity, Infinity, Infinity);
+const previousCameraQuaternion = new THREE.Quaternion();
+const viewDirection = new THREE.Vector3();
+function setVoxel(mesh, instance, cell, color) {
+  dummy.position.set(cell.x, cell.y, cell.z); dummy.updateMatrix();
+  mesh.setMatrixAt(instance, dummy.matrix);
+  if (color) mesh.setColorAt(instance, color);
+}
+
+// Transparent instances are explicitly sorted after camera moves. Three.js only
+// sorts entire meshes by default, which would otherwise scramble touching cubes.
+function sortContextVoxels() {
+  if (!contextOrderDirty && camera.position.equals(previousCameraPosition) && camera.quaternion.equals(previousCameraQuaternion)) return;
+  camera.getWorldDirection(viewDirection);
+  for (const cell of contextCells) cell.depth = cell.x * viewDirection.x + cell.y * viewDirection.y + cell.z * viewDirection.z;
+  contextCells.sort((a, b) => b.depth - a.depth || a.index - b.index);
+  for (let i = 0; i < contextCells.length; i++) {
+    const cell = contextCells[i]; setVoxel(contextVoxels, i, cell, bitColors[simulation.state[cell.index]]);
+  }
+  contextVoxels.instanceMatrix.needsUpdate = true;
+  if (contextVoxels.instanceColor) contextVoxels.instanceColor.needsUpdate = true;
+  previousCameraPosition.copy(camera.position); previousCameraQuaternion.copy(camera.quaternion);
+  contextOrderDirty = false;
 }
 
 const box = new THREE.BoxGeometry(K * DX, L * DS, L * DS);
 const cage = new THREE.LineSegments(new THREE.EdgesGeometry(box), new THREE.LineBasicMaterial({ color: '#67829c', transparent: true, opacity: 0.32 }));
 scene.add(cage);
-const selection = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.06, L * DS + 0.08, L * DS + 0.08)), new THREE.LineBasicMaterial({ color: colors.green, transparent: true, opacity: 0.95 }));
+const selection = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(DX + 0.008, L * DS + 0.008, L * DS + 0.008)), new THREE.LineBasicMaterial({ color: colors.green, transparent: true, opacity: 0.95 }));
 scene.add(selection);
 
-const gridVertices = [];
-for (let i = 0; i <= L; i++) {
-  const v = (i - L / 2) * DS, h = L * DS / 2;
-  gridVertices.push(0, -h, v, 0, h, v, 0, v, -h, 0, v, h);
+// Edges separate adjacent cells visually without shrinking the cubes or making gaps.
+const edgeTemplate = new THREE.EdgesGeometry(voxelGeometry).getAttribute('position');
+function createVoxelEdges(capacity, color, opacity) {
+  const geometry = new THREE.BufferGeometry();
+  const positions = new THREE.BufferAttribute(new Float32Array(capacity * edgeTemplate.count * 3), 3);
+  positions.setUsage(THREE.DynamicDrawUsage); geometry.setAttribute('position', positions); geometry.setDrawRange(0, 0);
+  const mesh = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
+  mesh.frustumCulled = false; scene.add(mesh);
+  return { mesh, positions };
 }
-const gridGeometry = new THREE.BufferGeometry();
-gridGeometry.setAttribute('position', new THREE.Float32BufferAttribute(gridVertices, 3));
-const selectedGrid = new THREE.LineSegments(gridGeometry, new THREE.LineBasicMaterial({ color: '#819cb1', transparent: true, opacity: 0.4, depthTest: false }));
-selectedGrid.renderOrder = 5; scene.add(selectedGrid);
-
-const defectGeometry = new THREE.BoxGeometry(1, 1, 1);
-const defects = new THREE.InstancedMesh(defectGeometry, new THREE.MeshBasicMaterial({ color: colors.error }), K * L * L);
-defects.count = 0; defects.frustumCulled = false;
-defects.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(defects);
-const dummy = new THREE.Object3D();
+const selectedEdges = createVoxelEdges(L * L, '#526b80', 0.7);
+const defectEdges = createVoxelEdges(K * L * L, '#855634', 0.7);
+function updateVoxelEdges(target, visibleCells) {
+  const buffer = target.positions.array;
+  let offset = 0;
+  for (const cell of visibleCells) {
+    for (let v = 0; v < edgeTemplate.count; v++) {
+      buffer[offset++] = cell.x + edgeTemplate.getX(v) * 1.001;
+      buffer[offset++] = cell.y + edgeTemplate.getY(v) * 1.001;
+      buffer[offset++] = cell.z + edgeTemplate.getZ(v) * 1.001;
+    }
+  }
+  target.mesh.geometry.setDrawRange(0, visibleCells.length * edgeTemplate.count);
+  target.positions.clearUpdateRanges();
+  if (offset) target.positions.addUpdateRange(0, offset);
+  target.positions.needsUpdate = true;
+}
 const axis = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(-K * DX / 2, -L * DS / 2 - 0.9, L * DS / 2 + 0.7), K * DX, '#638ca6', 0.6, 0.3);
 scene.add(axis);
 
@@ -75,33 +120,30 @@ function resize() {
 }
 new ResizeObserver(resize).observe(view);
 
-function updateVolume(measure) {
-  for (let x = 0; x < K; x++) {
-    const { mesh, texture, data } = planes[x];
-    mesh.visible = mode === 'context' || (mode === 'slice' && x === selected);
-    mesh.material.opacity = x === selected ? 0.94 : 0.085;
-    for (let r = 0; r < L; r++) for (let c = 0; c < L; c++) {
-      const bit = simulation.state[x * L * L + r * L + c];
-      const offset = ((L - 1 - r) * L + c) * 4;
-      const color = bit ? [225, 234, 240] : [49, 95, 124];
-      data[offset] = color[0]; data[offset + 1] = color[1]; data[offset + 2] = color[2]; data[offset + 3] = 255;
+function updateVolume() {
+  const selectedCells = [], visibleDefects = [];
+  contextCells = [];
+  let selectedCount = 0;
+  for (const cell of cells) {
+    if (mode === 'slice' && cell.plane !== selected) continue;
+    const bit = simulation.state[cell.index];
+    if (bit !== simulation.reference[cell.plane]) visibleDefects.push(cell);
+    else if (mode !== 'errors') {
+      if (cell.plane === selected) setVoxel(selectedVoxels, selectedCount++, cell, bitColors[bit]);
+      else contextCells.push(cell);
     }
-    texture.needsUpdate = true;
+    if (cell.plane === selected && mode !== 'errors') selectedCells.push(cell);
   }
+  contextVoxels.count = contextCells.length; contextOrderDirty = true;
+  selectedVoxels.count = selectedCount;
+  selectedVoxels.instanceMatrix.needsUpdate = true;
+  if (selectedVoxels.instanceColor) selectedVoxels.instanceColor.needsUpdate = true;
+  for (let i = 0; i < visibleDefects.length; i++) setVoxel(defects, i, visibleDefects[i]);
+  defects.count = visibleDefects.length; defects.instanceMatrix.needsUpdate = true;
   selection.position.x = (selected - (K - 1) / 2) * DX;
-  selectedGrid.position.x = selection.position.x;
-  selectedGrid.visible = mode !== 'errors';
   cage.visible = mode !== 'slice'; axis.visible = mode !== 'slice';
-  let count = 0;
-  for (const index of measure.errorIndices) {
-    const x = Math.floor(index / (L * L)), local = index % (L * L);
-    if (mode === 'slice') continue;
-    const row = Math.floor(local / L), col = local % L;
-    dummy.position.set((x - (K - 1) / 2) * DX, ((L - 1) / 2 - row) * DS, (col - (L - 1) / 2) * DS);
-    dummy.scale.setScalar(mode === 'context' ? 0.27 : 0.46);
-    dummy.updateMatrix(); defects.setMatrixAt(count++, dummy.matrix);
-  }
-  defects.count = count; defects.instanceMatrix.needsUpdate = true;
+  updateVoxelEdges(selectedEdges, selectedCells); updateVoxelEdges(defectEdges, visibleDefects);
+  sortContextVoxels();
 }
 
 function drawHistory() {
@@ -145,7 +187,7 @@ function drawSlice(measure) {
 
 function refresh() {
   const measure = simulation.measure();
-  updateVolume(measure); drawHistory(); drawSlice(measure);
+  updateVolume(); drawHistory(); drawSlice(measure);
   $('cycle-label').textContent = `Cycle ${simulation.cycle} · t = ${simulation.generation}`;
   $('physical-errors').textContent = `${measure.physicalErrors} / ${K * L * L} défauts physiques`;
   $('logical-errors').textContent = `${measure.logicalErrors} / ${K} erreurs logiques`;
@@ -222,7 +264,9 @@ document.addEventListener('visibilitychange', () => { lastStamp = undefined; });
 
 window.volumeDemo = {
   inspect() { const m = simulation.measure(); return { cycle: simulation.cycle, generation: simulation.generation, playing, speed, probability, selected, mode, compute, rule: simulation.rule,
-    physicalErrors: m.physicalErrors, logicalErrors: m.logicalErrors, renderedDefects: defects.count, decoded: Array.from(m.decoded), reference: Array.from(simulation.reference) }; },
+    physicalErrors: m.physicalErrors, logicalErrors: m.logicalErrors, renderedDefects: defects.count,
+    renderedNormals: contextVoxels.count + selectedVoxels.count, voxelSide: voxelGeometry.parameters.width, voxelSpacing: [DX, DS, DS],
+    selectedThickness: voxelGeometry.parameters.width, decoded: Array.from(m.decoded), reference: Array.from(simulation.reference) }; },
   step(count = 1) { playing = false; for (let i = 0; i < count; i++) step(); refresh(); return this.inspect(); },
   reset() { playing = false; reset(); },
 };
@@ -234,7 +278,7 @@ function animate(stamp) {
     while (accumulator >= 1) { step(); accumulator--; updated = true; }
     if (updated) refresh();
   }
-  lastStamp = stamp; controls.update(); renderer.render(scene, camera);
+  lastStamp = stamp; controls.update(); sortContextVoxels(); renderer.render(scene, camera);
   requestAnimationFrame(animate);
 }
 resize(); refresh(); requestAnimationFrame(animate);

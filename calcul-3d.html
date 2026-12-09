@@ -11,7 +11,7 @@
 </head>
 <body>
   <main class="volume-app">
-    <div class="view-tabs"><a href="/">← Mémoire 2D</a><a class="active" href="/calcul-3d.html">Calcul 3D</a></div>
+    <div class="view-tabs"><a href="/">← Mémoire 2D</a><a class="active" href="/calcul-3d.html">Calcul 3D</a><a href="/scenes.html">Scènes →</a></div>
     <header class="volume-header">
       <div><p class="eyebrow">CALCUL FIABLE / COMPOSANTS FAILLIBLES</p><h1>Un plan par bit. Un volume qui calcule.</h1></div>
       <div class="rule-choice"><label>Règle <select id="rule"><option value="54">54 · structures mobiles</option><option value="90">90 · XOR gauche / droite</option><option value="150">150 · XOR à trois entrées</option><option value="110">110 · structures complexes</option><option value="30">30 · dynamique chaotique</option></select></label>
@@ -19,14 +19,14 @@
     </header>
     <section class="workspace">
       <div class="volume-panel">
-        <div class="panel-title"><span>VOLUME PHYSIQUE <small>48 plans · 8 × 8 cellules par plan</small></span><span id="cycle-label">Cycle 0</span></div>
+        <div class="panel-title"><span>VOLUME PHYSIQUE <small>48 tranches jointives · 8 × 8 voxels par tranche</small></span><span id="cycle-label">Cycle 0</span></div>
         <div class="volume-view" id="volume-view">
-          <canvas id="volume" aria-label="Volume 3D interactif de plans de mémoire de Toom"></canvas>
-          <div class="volume-modes" role="group" aria-label="Affichage du volume"><button data-mode="context" class="selected">Plans transparents</button><button data-mode="errors">Défauts seuls</button><button data-mode="slice">Tranche seule</button></div>
+          <canvas id="volume" aria-label="Volume 3D interactif de voxels jointifs de mémoire de Toom"></canvas>
+          <div class="volume-modes" role="group" aria-label="Affichage du volume"><button data-mode="context" class="selected">Voxels transparents</button><button data-mode="errors">Défauts seuls</button><button data-mode="slice">Tranche seule</button></div>
           <div class="axis-label">↔ Axe du calcul 1D <span>Dans chaque plan : mémoire torique</span></div>
           <div id="webgl-error" hidden>Le rendu 3D n’a pas pu démarrer. Vérifiez que l’accélération graphique du navigateur est activée.</div>
         </div>
-        <div class="slice-tools"><label>Plan observé <input id="slice" type="range" min="0" max="47" step="1" value="24"><output id="slice-value">24</output></label><button id="camera-reset">Recentrer</button></div>
+        <div class="slice-tools"><label>Tranche observée <input id="slice" type="range" min="0" max="47" step="1" value="24"><output id="slice-value">24</output></label><button id="camera-reset">Recentrer</button></div>
         <div class="volume-foot"><span>Glisser : tourner · Molette : zoomer · Clic droit : déplacer</span><span class="error-key">■ Défaut = écart à la référence idéale</span></div>
       </div>
       <aside class="logical-panel">

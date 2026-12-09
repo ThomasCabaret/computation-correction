@@ -32,6 +32,8 @@ export class VolumeSimulation {
   }
 
   step(probability = 0.003, compute = true) {
+    const before = this.state;
+    const referenceBefore = this.reference;
     const corrected = new Uint8Array(this.state.length);
     for (let x = 0; x < this.length; x++) {
       const start = x * this.area;
@@ -52,9 +54,13 @@ export class VolumeSimulation {
       this.reference = ecaStep(this.reference, this.rule);
       this.generation++;
     }
-    this.state = noiseStep(calculated, probability, this.random).state;
+    const noise = noiseStep(calculated, probability, this.random);
+    this.state = noise.state;
     this.cycle++;
     this.record();
+    // Optional observation for a scripted scene; callers can ignore this return.
+    return { before, corrected, calculated, after: this.state, flipped: noise.flipped,
+      referenceBefore, referenceAfter: this.reference, probability };
   }
 
   decode() {
