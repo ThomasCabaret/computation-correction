@@ -1,0 +1,85 @@
+import { createRequire } from 'node:module';
+import { mkdir } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT_ROOT || 'playwright');
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const base = process.env.BASE_URL || 'http://127.0.0.1:8080';
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto(base);
+  await page.waitForFunction(() => window.toomDemo?.inspect().cycle >= 1);
+  await page.evaluate(() => toomDemo.reset());
+  await page.locator('#noise').fill('0');
+  await page.locator('#noise').dispatchEvent('input');
+  const target = await page.locator('#scene').evaluate(canvas => {
+    const r = canvas.getBoundingClientRect(), scale = Math.min(r.width / 1920, r.height / 1080);
+    return { x: r.left + (r.width - 1920 * scale) / 2 + (168 + 3 * 74 + 32) * scale,
+      y: r.top + (r.height - 1080 * scale) / 2 + (296 + 4 * 74 + 32) * scale };
+  });
+  await page.mouse.click(target.x, target.y);
+  assert.equal(await page.evaluate(() => toomDemo.inspect().errors), 9, 'pinceau réel sur le canvas');
+  await page.evaluate(() => toomDemo.step());
+  assert.ok(await page.evaluate(() => toomDemo.inspect().activeFlashes > 0));
+  await page.waitForTimeout(100);
+  assert.ok(await page.evaluate(() => toomDemo.inspect().activeFlashes > 0), 'flash visible pendant 100 ms');
+  await mkdir('tmp/presentation', { recursive: true });
+  await page.screenshot({ path: 'tmp/presentation/2d-interactive.png' });
+  await page.evaluate(() => toomDemo.step(12));
+  assert.equal(await page.evaluate(() => toomDemo.inspect().errors), 0);
+  await page.locator('#speed').fill('60'); await page.locator('#speed').dispatchEvent('input');
+  const oldCycle = await page.evaluate(() => toomDemo.inspect().cycle);
+  await page.getByRole('button', { name: 'Lecture', exact: true }).click();
+  await page.waitForFunction(before => toomDemo.inspect().cycle >= before + 15, oldCycle);
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
+  assert.equal(await page.evaluate(() => toomDemo.inspect().probability), 0, 'bruit constant sans scénario');
+
+  await page.goto(`${base}/calcul-3d.html`);
+  await page.waitForFunction(() => window.volumeDemo?.inspect().cycle >= 1);
+  await page.evaluate(() => volumeDemo.reset());
+  await page.locator('#noise').fill('0'); await page.locator('#noise').dispatchEvent('input');
+  const ideal = await page.evaluate(() => volumeDemo.step(40));
+  assert.equal(ideal.physicalErrors, 0);
+  assert.equal(ideal.logicalErrors, 0);
+  await page.getByRole('button', { name: 'Amas 3 × 3', exact: true }).click();
+  assert.equal(await page.evaluate(() => volumeDemo.inspect().physicalErrors), 9);
+  await page.getByRole('button', { name: 'Défauts seuls', exact: true }).click();
+  assert.equal(await page.evaluate(() => volumeDemo.inspect().renderedDefects), 9);
+  await page.screenshot({ path: 'tmp/presentation/3d-errors.png' });
+  await page.locator('#compute').uncheck();
+  const recovered = await page.evaluate(() => volumeDemo.step(12));
+  assert.equal(recovered.physicalErrors, 0);
+  assert.equal(recovered.generation, 40);
+  await page.getByRole('button', { name: 'Inverser le plan', exact: true }).click();
+  const lost = await page.evaluate(() => volumeDemo.step(3));
+  assert.equal(lost.logicalErrors, 1);
+  assert.equal(lost.renderedDefects, 64);
+  await page.getByRole('button', { name: 'Tranche seule', exact: true }).click();
+  await page.screenshot({ path: 'tmp/presentation/3d-slice.png' });
+  await page.getByRole('button', { name: 'Plans transparents', exact: true }).click();
+  await page.evaluate(() => volumeDemo.reset());
+  await page.locator('#compute').check();
+  await page.locator('#noise').fill('0.01'); await page.locator('#noise').dispatchEvent('input');
+  await page.evaluate(() => volumeDemo.step(55));
+  await page.screenshot({ path: 'tmp/presentation/3d-context.png' });
+  await page.getByRole('button', { name: 'Défauts seuls', exact: true }).click();
+  await page.screenshot({ path: 'tmp/presentation/3d-error-field.png' });
+  await page.locator('#rule').selectOption('90');
+  await page.locator('#pattern').selectOption('pulses');
+  assert.equal(await page.evaluate(() => volumeDemo.inspect().rule), 90);
+  assert.equal(await page.evaluate(() => volumeDemo.inspect().cycle), 0);
+  await page.locator('#slice').fill('3'); await page.locator('#slice').dispatchEvent('input');
+  assert.equal(await page.evaluate(() => volumeDemo.inspect().selected), 3);
+  const brushBox = await page.locator('#slice-grid').boundingBox();
+  await page.mouse.click(brushBox.x + brushBox.width / 2, brushBox.y + brushBox.height / 2);
+  assert.equal(await page.evaluate(() => volumeDemo.inspect().physicalErrors), 9);
+  for (const width of [1440, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const fit = await page.evaluate(() => ({ width: innerWidth, height: innerHeight, scroll: document.documentElement.scrollWidth, bottom: document.querySelector('.controls').getBoundingClientRect().bottom }));
+    assert.ok(fit.scroll <= width && fit.bottom <= 901, JSON.stringify(fit));
+  }
+  assert.deepEqual(errors, []);
+  console.log('PASS : mémoire 2D, pinceau réel, réparation, flashes, 60 cycles/s ; volume 3D, références, filtres, tranches, perturbations, règles, cadrage ; aucune erreur JavaScript.');
+} finally { await browser.close(); }

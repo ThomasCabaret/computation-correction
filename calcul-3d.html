@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <title>Calcul protégé — laboratoire 3D</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="volume.css">
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+  <main class="volume-app">
+    <div class="view-tabs"><a href="/">← Mémoire 2D</a><a class="active" href="/calcul-3d.html">Calcul 3D</a></div>
+    <header class="volume-header">
+      <div><p class="eyebrow">CALCUL FIABLE / COMPOSANTS FAILLIBLES</p><h1>Un plan par bit. Un volume qui calcule.</h1></div>
+      <div class="rule-choice"><label>Règle <select id="rule"><option value="54">54 · structures mobiles</option><option value="90">90 · XOR gauche / droite</option><option value="150">150 · XOR à trois entrées</option><option value="110">110 · structures complexes</option><option value="30">30 · dynamique chaotique</option></select></label>
+        <label>Départ <select id="pattern"><option value="mixed">Motif mélangé</option><option value="pulses">Impulsions espacées</option><option value="single">Une impulsion</option></select></label></div>
+    </header>
+    <section class="workspace">
+      <div class="volume-panel">
+        <div class="panel-title"><span>VOLUME PHYSIQUE <small>48 plans · 8 × 8 cellules par plan</small></span><span id="cycle-label">Cycle 0</span></div>
+        <div class="volume-view" id="volume-view">
+          <canvas id="volume" aria-label="Volume 3D interactif de plans de mémoire de Toom"></canvas>
+          <div class="volume-modes" role="group" aria-label="Affichage du volume"><button data-mode="context" class="selected">Plans transparents</button><button data-mode="errors">Défauts seuls</button><button data-mode="slice">Tranche seule</button></div>
+          <div class="axis-label">↔ Axe du calcul 1D <span>Dans chaque plan : mémoire torique</span></div>
+          <div id="webgl-error" hidden>Le rendu 3D n’a pas pu démarrer. Vérifiez que l’accélération graphique du navigateur est activée.</div>
+        </div>
+        <div class="slice-tools"><label>Plan observé <input id="slice" type="range" min="0" max="47" step="1" value="24"><output id="slice-value">24</output></label><button id="camera-reset">Recentrer</button></div>
+        <div class="volume-foot"><span>Glisser : tourner · Molette : zoomer · Clic droit : déplacer</span><span class="error-key">■ Défaut = écart à la référence idéale</span></div>
+      </div>
+      <aside class="logical-panel">
+        <div class="panel-title"><span>ÉVOLUTION 1D <small>Une ligne par cycle · le temps descend ↓</small></span></div>
+        <div class="history-labels"><span>Référence sans bruit</span><span>Majorité des plans</span></div>
+        <canvas id="history" width="640" height="590" aria-label="Évolution temporelle comparée de l'automate idéal et de la projection majoritaire du volume"></canvas>
+        <div class="history-footer"><span id="history-range">Cycles 0–0</span><span>Orange : écart / égalité</span></div>
+        <div class="slice-detail">
+          <canvas id="slice-grid" width="192" height="192" aria-label="Tranche sélectionnée : cliquer-glisser pour perturber les cellules"></canvas>
+          <div class="slice-info"><h2 id="slice-title">Plan 24</h2><p id="slice-readout">Référence 0 · majorité 0</p><p>Peindre ici pour injecter un amas.</p><div class="attack-buttons"><button id="local-defect">Amas 3 × 3</button><button id="flip-plane">Inverser le plan</button></div></div>
+        </div>
+      </aside>
+    </section>
+    <div class="metrics"><span id="physical-errors">0 défaut physique</span><span id="logical-errors">0 / 48 erreurs logiques</span><span>Cycle : Toom dans les plans → règle 1D → bruit</span></div>
+    <nav class="controls" aria-label="Commandes du calcul 3D">
+      <div class="buttons"><button id="play" class="primary">Pause</button><button id="step">Un cycle</button><button id="reset">Recommencer</button></div>
+      <label class="slider">Vitesse <input id="speed" type="range" min="0.25" max="40" step="0.25" value="2"><output id="speed-value">2 cycles/s</output></label>
+      <label class="slider">Bruit <input id="noise" type="range" min="0" max="0.15" step="0.001" value="0.003"><output id="noise-value">0,3 %</output></label>
+      <label class="check"><input id="compute" type="checkbox" checked> Calcul 1D actif</label>
+      <button id="fullscreen">Plein écran</button>
+    </nav>
+  </main>
+  <script type="module" src="volume.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+.volume-app { height: 100dvh; min-height: 640px; }
+.volume-header { padding: 18px 30px 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.eyebrow { font-size: 10px; letter-spacing: 1.6px; color: #94a6bb; margin: 0 0 9px; }
+h1 { margin: 0; font-size: clamp(20px, 2.1vw, 36px); font-weight: 600; }
+.rule-choice { display: flex; gap: 14px; align-items: center; }
+.rule-choice label { display: grid; gap: 6px; color: #94a6bb; font-size: 11px; }
+select { font: inherit; font-size: 12px; color: #e8edf4; background: #1b2939; border: 1px solid #35445a; border-radius: 5px; padding: 8px; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(365px, 1fr); gap: 18px; padding: 0 28px; min-height: 0; flex: 1; }
+.volume-panel,.logical-panel { min-height: 0; border: 1px solid #2a394b; border-radius: 10px; overflow: hidden; background: #121b28; display: flex; flex-direction: column; }
+.panel-title { padding: 15px 18px; display: flex; gap: 16px; justify-content: space-between; align-items: start; font-size: 11px; letter-spacing: .6px; color: #d7e3ef; }
+.panel-title small { display: block; color: #94a6bb; font-size: 11px; margin-top: 6px; letter-spacing: 0; }
+#cycle-label { white-space: nowrap; color: #b7ead2; font-variant-numeric: tabular-nums; }
+.volume-view { position: relative; flex: 1; min-height: 170px; overflow: hidden; }
+#volume { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: fill; }
+.volume-modes { position: absolute; top: 5px; left: 15px; right: 15px; display: flex; gap: 5px; pointer-events: none; }
+.volume-modes button { pointer-events: auto; padding: 8px 11px; font-size: 11px; background: #182332e8; }
+.volume-modes button.selected { color: #b7ead2; border-color: #6b9f8b; background: #223b33; }
+.axis-label { position: absolute; left: 20px; bottom: 17px; color: #b7c8db; font-size: 12px; pointer-events: none; }
+.axis-label span { display: block; color: #8194ac; margin-top: 5px; font-size: 11px; }
+.slice-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px; border-top: 1px solid #263346; }
+.slice-tools label { display: flex; align-items: center; gap: 12px; flex: 1; font-size: 12px; }
+.slice-tools input { flex: 1; min-width: 60px; max-width: 370px; }
+.slice-tools output { min-width: 25px; }
+.slice-tools button { font-size: 11px; padding: 7px 10px; }
+.volume-foot { display: flex; justify-content: space-between; gap: 12px; padding: 0 18px 13px; font-size: 10px; color: #94a6bb; }
+.error-key { color: #f0ad79; }
+.history-labels { display: flex; justify-content: space-around; font-size: 11px; color: #a7b9cc; padding: 0 14px 8px; }
+#history { min-height: 60px; width: calc(100% - 28px); height: 0; flex: 1; margin: 0 14px; aspect-ratio: auto; object-fit: fill; image-rendering: pixelated; cursor: crosshair; }
+.history-footer { padding: 7px 16px 10px; font-size: 10px; color: #94a6bb; display: flex; justify-content: space-between; gap: 8px; }
+.slice-detail { padding: 12px 16px; display: flex; align-items: center; gap: 16px; background: #172231; }
+#slice-grid { width: 112px; height: 112px; aspect-ratio: 1; flex-shrink: 0; cursor: crosshair; touch-action: none; }
+.slice-info h2 { font-size: 15px; margin: 0 0 6px; font-weight: 600; }
+.slice-info p { font-size: 11px; line-height: 1.5; color: #a7b9cc; margin: 4px 0; }
+.attack-buttons { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.attack-buttons button { padding: 6px 8px; font-size: 10px; }
+.metrics { display: flex; gap: 24px; align-items: center; justify-content: space-between; padding: 12px 30px; color: #a7b9cc; font-size: 12px; }
+.metrics span:first-child { color: #f0ad79; }
+.metrics span:last-child { font-size: 11px; }
+.volume-app .controls { min-height: 74px; padding: 12px 20px; gap: 18px; }
+.volume-app:fullscreen { width: 100vw; height: 100dvh; background: #101722; }
+#webgl-error { position: absolute; top: 30%; padding: 30px; color: #f0ad79; }
+@media (min-width: 1700px) { #slice-grid { width: 154px; height: 154px; } .slice-info p { font-size: 13px; } .slice-info h2 { font-size: 18px; } }
+@media (max-width: 1000px) { .workspace { grid-template-columns: minmax(0, 1.15fr) minmax(310px, 1fr); padding: 0 14px; gap: 10px; } .volume-header { padding: 12px 18px; } h1 { font-size: 20px; } .rule-choice { gap: 7px; } .metrics { padding: 10px 16px; font-size: 11px; } .metrics span:last-child { display: none; } .volume-foot { flex-direction: column; gap: 5px; } .volume-modes { flex-wrap: wrap; } }
+@media (max-width: 700px) { .volume-app { height: auto; min-height: 100dvh; } .volume-header { align-items: start; flex-direction: column; } .workspace { display: flex; flex-direction: column; flex: none; } .volume-view { min-height: 350px; } .logical-panel { height: 640px; } .metrics { flex-wrap: wrap; gap: 8px; } .controls { margin-top: 10px; } }
