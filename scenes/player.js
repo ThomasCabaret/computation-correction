@@ -1,5 +1,7 @@
 import { getScene, scenes } from './registry.js';
 import { VoxelStage } from './voxel-stage.js';
+import { CircuitStage } from './circuit-stage.js';
+import { ColonyStage } from './colony-stage.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -8,7 +10,12 @@ let scene = definition.create();
 let time = Math.max(0, Math.min(scene.duration, Number(params.get('t')) || 0));
 let playing = !params.has('paused'), annotations = !params.has('no-labels'), lastStamp;
 let frame, stage;
-try { stage = new VoxelStage($('film-3d'), $('film-annotations')); }
+let rendererType = definition.renderer || 'voxel';
+function createStage() {
+  const Stage = definition.renderer === 'colonies' ? ColonyStage : definition.renderer === 'circuit' ? CircuitStage : VoxelStage;
+  return new Stage($('film-3d'), $('film-annotations'));
+}
+try { stage = createStage(); }
 catch (error) { $('load-error').hidden = false; throw error; }
 
 function clock(value) { return `${Math.floor(value / 60)}:${String(Math.floor(value % 60)).padStart(2, '0')}`; }
@@ -47,6 +54,10 @@ $('chapter').addEventListener('change', event => seek(event.target.value));
 $('annotations').addEventListener('change', event => { annotations = event.target.checked; draw(); });
 $('scene-select').addEventListener('change', event => {
   definition = getScene(event.target.value); scene = definition.create(); time = 0; playing = true; lastStamp = undefined;
+  const nextType = definition.renderer || 'voxel';
+  if (nextType !== rendererType) {
+    stage.dispose(); stage = createStage(); rendererType = nextType;
+  }
   populateChapters(); draw();
   const url = new URL(location.href); url.searchParams.set('scene', definition.id); history.replaceState(null, '', url);
 });

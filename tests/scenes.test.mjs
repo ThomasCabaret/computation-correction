@@ -21,6 +21,53 @@ test('le volume répète chaque bit dans 64 voxels jointifs', () => {
   for (const voxel of frame.voxels) assert.equal(voxel.bit, scene.scientific.initialReference[voxel.plane]);
 });
 
+test('le début reste frontal et les transitions graphiques représentent la règle 54', () => {
+  for (const time of [0, 5.6, 14, 16.8]) {
+    const image = scene.sample(time), { camera } = image;
+    assert.equal(camera.position[0], camera.target[0]);
+    assert.equal(camera.position[1], camera.target[1]);
+    assert.equal(camera.centerX, 1 / 3);
+    assert.equal(image.highlights.length, 0);
+    assert.equal(image.axis, null);
+    for (const transition of image.rulePanel2d.transitions) {
+      const code = transition.inputs[0] * 4 + transition.inputs[1] * 2 + transition.inputs[2];
+      assert.equal(transition.output, (54 >> code) & 1);
+    }
+  }
+  assert.equal(scene.sample(17).voxels.length, 32);
+  assert.equal(scene.sample(17).rulePanel2d, undefined);
+  assert.equal(scene.sample(18).camera.centerX, 0.5);
+});
+
+test('les mémoires grandissent depuis un coin fixe, dans les deux dimensions ensemble', () => {
+  let previous = new Set();
+  for (let side = 1; side <= 8; side++) {
+    const image = scene.sample(18 + (side - 1) * 0.4 + 0.001);
+    assert.equal(image.crossSection, side);
+    assert.equal(image.voxels.length, 32 * side * side);
+    assert.ok(Math.abs(Math.max(...image.voxels.map(v => v.y))) < 1e-12);
+    assert.ok(Math.abs(Math.max(...image.voxels.map(v => v.z))) < 1e-12);
+    const current = new Set(image.voxels.map(v => `${v.x},${v.y},${v.z}`));
+    for (const position of previous) assert.ok(current.has(position), 'un ancien voxel ne bouge pas');
+    previous = current;
+  }
+  assert.deepEqual(previous, new Set(scene.sample(24).voxels.map(v => `${v.x},${v.y},${v.z}`)));
+});
+
+test('les gros plans ne portent aucun texte et le calcul retrouve sa règle en cubes', () => {
+  for (let time = 18; time <= 100; time += 0.5) {
+    const image = scene.sample(time);
+    assert.equal(image.title + image.subtitle + image.equation, '');
+    assert.equal(image.labels.length, 0);
+  }
+  const image = scene.sample(51);
+  assert.equal(image.camera.centerX, 1 / 3);
+  assert.deepEqual(image.rulePanel3d.inputs, [0, 0, 1]);
+  assert.equal(image.rulePanel3d.output, 1);
+  assert.equal(image.rulePanel3d.opacity, 1);
+  assert.equal(scene.sample(59).rulePanel3d, undefined);
+});
+
 test('le mur et les mémoires apparaissent exclusivement par voxels entiers', () => {
   const sides = new Set();
   for (let frame = 0; frame < 24 * 60; frame++) {

@@ -1,6 +1,6 @@
 # Calcul fiable — laboratoires interactifs
 
-Double-cliquer sur **`lancer_simulation.bat`**. Le navigateur ouvre la mémoire 2D ; l’onglet **Calcul 3D** donne accès au volume. Le seul prérequis est Node.js. Le lanceur installe Three.js si nécessaire au premier lancement. Garder la console ouverte ; `Ctrl+C` arrête le serveur.
+Double-cliquer sur **`lancer_simulation.bat`**. Le navigateur ouvre le **tableau de bord**, point d’entrée commun aux deux simulations et aux trois scènes d’animation. Le seul prérequis est Node.js. Le lanceur installe les dépendances si nécessaire au premier lancement. Garder la console ouverte ; `Ctrl+C` arrête le serveur.
 
 Depuis un terminal dans ce dossier :
 
@@ -9,7 +9,11 @@ npm ci
 npm start
 ```
 
-Adresses par défaut : [mémoire 2D](http://127.0.0.1:8080/) et [calcul 3D](http://127.0.0.1:8080/calcul-3d.html). Le serveur utilise le prochain port libre entre 8080 et 8090 si nécessaire.
+Adresse à conserver : **[tableau de bord local](http://127.0.0.1:8080/)**. Les accès directs restent disponibles : [mémoire 2D](http://127.0.0.1:8080/memoire-2d.html), [calcul 3D](http://127.0.0.1:8080/calcul-3d.html) et [animations](http://127.0.0.1:8080/scenes.html). Chaque vue propose un retour au tableau de bord. Le serveur utilise le prochain port libre entre 8080 et 8090 si nécessaire.
+
+Le tableau de bord sépare les expériences pilotables des scènes scriptées, avec un aperçu de chacune. Les animations s’ouvrent en pause dans le lecteur ; **Lecture** démarre la scène, **Plein écran** isole le film. La rubrique **Export HD** fournit la commande d’export PNG de chaque scène en 1920 × 1080 à 30 images/s. Le MP4 s’assemble ensuite avec FFmpeg ; l’export MP4 direct depuis le navigateur n’est pas encore implémenté.
+
+`catalog.js` centralise les titres, descriptions et durées pour le tableau de bord et le lecteur. Les aperçus sont des captures locales, sans moteur de simulation actif sur la page d’accueil. Pour les régénérer avec le serveur démarré : `npm run previews`. Le plan de l’épisode est dans `plan_episode.txt` ; les publications et leur index sont dans `publications/`.
 
 ## Mémoire 2D
 
@@ -94,19 +98,20 @@ Le [lecteur de scènes](http://127.0.0.1:8080/scenes.html) est indépendant des 
 
 | Temps | Mise en scène |
 |---|---|
-| 0–15 s | Une rangée de 32 bits ; 24 générations de la règle 54 construisent un mur vers le bas, ligne entière par ligne entière. |
-| 15–24 s | Retour à la rangée initiale ; chaque mémoire grandit par côtés entiers de 1 à 8 voxels, sans étirement des cubes. |
+| 0–15 s | Vue strictement de face : une rangée de pixels et 24 générations de la règle 54 occupent les deux tiers gauches. Quatre transitions en couleurs sont rappelées à droite. |
+| 15–18 s | Retour à la rangée initiale ; à 17 s, les règles s’effacent et la caméra révèle les cubes tout en recentrant la rangée. |
+| 18–24 s | Chaque mémoire grandit par côtés entiers de 1 à 8 voxels depuis le même coin, simultanément vers le bas et l’arrière. La taille 8 × 8 est atteinte à 20,8 s. |
 | 24–36 s | Volume opaque, puis transparence autour d’une tranche et zoom sur sa mémoire. |
-| 36–48 s | Défaut isolé, trois entrées de Toom surlignées, flèches et correction `maj(1,0,0)=0`. À 46 s, apparition de la barre de calcul ; de 46,5 à 48 s, fondu du reste de la tranche. |
-| 48–56 s | Autre angle : les trois voxels de même position des tranches voisines ; calcul `001 → 1` selon la règle 54. |
-| 56–66 s | Bruit à 1,5 % par voxel, inversion visible du voxel étudié, puis dézoom. |
+| 36–48 s | Défaut isolé et voisinage de Toom indiqués uniquement par les wireframes et les flèches, sans titre ni label. À 46 s, apparition de la barre de calcul ; de 46,5 à 48 s, fondu du reste de la tranche. |
+| 48–56 s | Les trois voxels impliqués se placent à gauche ; à droite, trois cubes colorés, une flèche et le cube résultat représentent la transition appliquée, sans chiffres ni texte. |
+| 56–66 s | Bruit à 1,5 % par voxel, inversion visible du voxel étudié sans texte, puis dézoom. |
 | 66–100 s | 60 cycles supplémentaires, tranche opaque dans le volume transparent et mouvements de caméra lents, puis arrêt. |
 
 Les états intermédiaires viennent du même moteur `VolumeSimulation` : correction, calcul et bruit sont effectivement distincts. Le défaut d’exemple est une perturbation contrôlée. La graine du bruit est choisie pour qu’une inversion soit visible sur le voxel étudié ; les tirages restent ceux d’une réalisation fixe du bruit, identique à chaque lecture. La référence idéale sert uniquement à repérer les défauts. La scène initiale du mur est sans bruit.
 
-Les voxels gardent toujours leur taille entière pendant la construction du mur et des mémoires ; seuls les mouvements de caméra restent continus. Pendant les gros plans, les faces de la tranche sont quasi opaques (opacité 97,5 %), avec des arêtes internes très discrètes. Le fondu vers les trois cases de calcul est terminé avant le début du travelling à 48 s. La lecture finale à partir de 66 s conserve le rendu et le rythme précédents.
+Les voxels gardent toujours leur taille entière pendant la construction du mur et des mémoires ; seuls les mouvements de caméra restent continus. La croissance depuis un coin fixe conserve la position de tous les anciens voxels : les deux dimensions augmentent ensemble tous les 0,4 s, toujours du même côté. Pendant les gros plans, les faces de la tranche sont quasi opaques (opacité 97,5 %), avec des arêtes internes très discrètes. Le fondu vers les trois cases de calcul est terminé avant le début du travelling à 48 s. La lecture finale à partir de 66 s conserve le rendu et le rythme précédents.
 
-Les commandes du lecteur sont **hors du cadre du film**. **Plein écran** montre uniquement le film. La case **Textes** masque les annotations rédactionnelles ; les surlignages et les flèches restent visibles. **Image HD** télécharge une image PNG 1920 × 1080, avec les annotations visibles mais sans commandes. La barre temporelle et la liste des chapitres permettent de revoir un passage.
+Les commandes du lecteur sont **hors du cadre du film**. **Plein écran** montre uniquement le film. La case **Textes** peut masquer le nom « Règle 54 » du début ; les règles illustrées, les surlignages et les flèches restent visibles. Aucun titre d’étape, label de cellule ni équation n’est incrusté dans la partie 3D : ces éléments pourront être ajoutés au montage. **Image HD** télécharge une image PNG 1920 × 1080, avec les illustrations visibles mais sans commandes. La barre temporelle et la liste des chapitres permettent de revoir un passage.
 
 Raccourcis : `Espace` lecture/pause, `R` rejouer, `F` plein écran, `H` masquer/afficher le lecteur, flèches gauche/droite pour avancer ou reculer d’une image, `Maj` + flèches pour cinq secondes. Quand le lecteur est masqué, déplacer la souris dans le film le fait revenir. Le mode [film seul](http://127.0.0.1:8080/scenes.html?clean) reste sans commandes jusqu’à `H`.
 
@@ -148,3 +153,37 @@ ffmpeg -framerate 60 -i output/scenes/du-bit-au-volume/frame_%06d.png -c:v libx2
 `scenes/registry.js` déclare les scènes disponibles. Chaque scène possède un identifiant, une fabrique, une durée, des chapitres et une fonction `sample(secondes)` qui décrit son image au temps voulu. La première est dans `scenes/bit-to-volume.js`. Le lecteur commun est `scenes/player.js` ; le rendu de voxels, flèches, surlignages et annotations est dans `scenes/voxel-stage.js`. Ajouter une scène ne demande pas de modifier les simulateurs.
 
 Les tests de scène vérifient la règle utilisée par le mur, la réplication en volume, les deux voisinages, l’ordre des opérations et la reproductibilité. `npm run test:browser` vérifie les simulateurs et le lecteur, dont la capture PNG et l’égalité des images après un retour arrière ; un serveur local doit être actif.
+
+### Von Neumann : multiplexage d’un circuit
+
+Ouvrir **http://127.0.0.1:8080/scenes.html?scene=von-neumann**, ou choisir « Von Neumann · multiplexage » dans le lecteur. Le film dure 100 secondes et utilise les mêmes commandes de lecture, chapitres, plein écran et capture HD que la scène Toom.
+
+Le circuit planaire a 8 entrées, 10 sorties et quatre étages composés de portes ET (bleu) et NAND (violet). Les fils passent du gris au jaune pour 1 et à l’ardoise sombre pour 0. Le circuit est d’abord calculé sans bruit, puis dupliqué en six plans parallèles. Les plans s’écartent verticalement pour accueillir les étages de restauration : brassage puis portes majoritaires à trois entrées (hexagones verts).
+
+Un gros plan isole un seul faisceau : ses six fils représentent **la même valeur logique**. Chaque fil est distribué à trois entrées ; trois permutations fixées à la construction acheminent les copies vers six portes majoritaires. Chaque porte consulte trois sources distinctes et produit un bit : il reste donc six sorties. Le brassage traverse les plans dupliqués, sans connecter des valeurs logiques différentes. Les courbes qui se croisent ne sont reliées qu’aux jonctions explicites.
+
+Le film montre ensuite plusieurs propagations avec une probabilité de défaillance de **4,5 % par porte**, y compris les portes majoritaires. Chaque défaillance inverse le résultat calculé depuis les entrées réelles de la porte. La référence sans bruit sert seulement à l’inspection et au surlignage ; elle n’intervient pas dans la correction. Les permutations et tirages sont déterministes. Une réalisation bruitée est choisie pour le gros plan parce qu’elle contient un faisceau avec une faute isolée effectivement corrigée ; les propagations finales utilisent aussi cinq autres graines, sans imposer leur réussite.
+
+Cette petite réalisation à six copies illustre le multiplexage majoritaire ; elle ne mesure ni le seuil critique ni la fiabilité asymptotique des grands faisceaux de von Neumann. Le principe est une restauration statistique par brassage, à distinguer du voisinage géométriquement local de Toom. Source : sections 9–10 de [von Neumann, 1956](publications/04-circuits-restauration/Von_Neumann_1956_Probabilistic_logics.pdf), notamment les figures 31–32, pages imprimées 72–73.
+
+```powershell
+npm run render -- --scene von-neumann --fps 30
+```
+
+Les images sont écrites dans `output/scenes/von-neumann`. La logique est dans `scenes/multiplexing.js` et son rendu indépendant dans `scenes/circuit-stage.js`. Le film ne contient aucun texte incrusté, afin de laisser les commentaires au montage.
+
+### Métacellules : analogie 2D
+
+Ouvrir **http://127.0.0.1:8080/scenes.html?scene=colonies-2d**, ou choisir « Métacellules · analogie 2D » dans le lecteur. Cette scène de 60 secondes commence au plus près d’un état microscopique. La caméra suit les nouveaux pas de temps et laisse leur histoire défiler vers le haut, puis prend progressivement du recul pendant que le calcul continue. Trois nuances bleues codent la famille logique 0 et trois nuances ocre la famille logique 1. Chaque tuile de **4 cellules × 4 sous-pas** porte un état logique de la **règle 110**.
+
+Le tableau complet contient 40 colonnes et 24 lignes logiques, soit 160 × 96 micro-états. Le dézoom commence à 16 secondes ; le motif macroscopique devient visible par les mêmes six couleurs, conservées jusqu’au bout. Les frontières des métatuiles n’apparaissent discrètement qu’après 42 secondes, lorsque le spectateur a déjà pu reconnaître le motif. Aucune cellule n’est recoloriée pour fabriquer une lecture binaire, et aucune métatuile n’est désignée à l’avance. Le film reste strictement en 2D et sans texte incrusté.
+
+Le motif macroscopique est calculé d’abord. L’habillage utilise un petit automate local à six états construit pour cette illustration : dans chaque groupe spatial de quatre cellules, un marqueur et trois nuances encodent une horloge de période quatre et un bit auxiliaire. Ce bit évolue selon la règle 30 pour animer la texture ; à chaque quatrième sous-pas, le bit logique suit la règle 110. La transition microscopique lit uniquement la ligne précédente dans un rayon de sept cellules, avec bords périodiques. Les tests vérifient que l’évolution ainsi obtenue correspond exactement aux blocs logiques 4 × 4.
+
+Il s’agit d’une **maquette de l’encodage en métacellules**, sans correction d’erreurs, universalité ou autosimulation hiérarchique de Gács. Le modèle et la palette sont dans `scenes/colonies-2d.js` ; le rendu Canvas 2D est dans `scenes/colony-stage.js`. Les deux autres scènes et les simulateurs restent disponibles.
+
+```powershell
+npm run render -- --scene colonies-2d --fps 30
+```
+
+Les images HD sont écrites dans `output/scenes/colonies-2d` ; les captures et retours arrière utilisent le même temps explicite que les autres scènes.

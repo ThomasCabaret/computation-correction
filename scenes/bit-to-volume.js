@@ -5,12 +5,12 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 const mix = (a, b, t) => a + (b - a) * t;
 const lerp3 = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
-const pose = (target, offset, height) => ({ target, position: target.map((v, i) => v + offset[i]), height });
-function blendPose(a, b, t) { return { target: lerp3(a.target, b.target, t), position: lerp3(a.position, b.position, t), height: mix(a.height, b.height, t) }; }
+const pose = (target, offset, height, centerX = 0.5) => ({ target, position: target.map((v, i) => v + offset[i]), height, centerX });
+function blendPose(a, b, t) { return { target: lerp3(a.target, b.target, t), position: lerp3(a.position, b.position, t), height: mix(a.height, b.height, t), centerX: mix(a.centerX, b.centerX, t) }; }
 
 export const chapters = [
   [0, 'La rangée'], [2, 'Le mur du calcul'], [15, 'Retour à la rangée'],
-  [18, 'Du bit à la mémoire'], [27, 'Une tranche dans le volume'], [36, 'La mémoire de Toom'],
+  [17, 'Des pixels aux voxels'], [18, 'Du bit à la mémoire'], [27, 'Une tranche dans le volume'], [36, 'La mémoire de Toom'],
   [41, '1 · Correction locale'], [48, '2 · Calcul entre tranches'], [56, '3 · Perturbation'],
   [61, 'Retour au volume'], [66, 'Le calcul protégé'], [96, 'Dernier état'],
 ].map(([time, title]) => ({ time, title }));
@@ -45,27 +45,34 @@ export function createBitToVolumeScene() {
   const wall = [initialReference];
   for (let i = 0; i < 24; i++) wall.push(ecaStep(wall.at(-1), rule));
 
+  // The initial row is the top/front corner. New rows always grow downwards and
+  // new columns always grow backwards; existing voxels never change position.
+  const origin = [0, -(L - 1) * S / 2, -(L - 1) * S / 2];
   const cells = Array.from({ length: initial.length }, (_, index) => {
     const plane = Math.floor(index / (L * L)), local = index % (L * L);
     return { index, plane, x: (plane - (K - 1) / 2) * S,
-      y: ((L - 1) / 2 - Math.floor(local / L)) * S, z: (local % L - (L - 1) / 2) * S };
+      y: -Math.floor(local / L) * S, z: (local % L - (L - 1)) * S };
   });
   const targetCell = cells[target];
   const selectedX = targetCell.x;
   const focusPoint = [selectedX, targetCell.y, targetCell.z];
-  const wide = pose([0, 0, 0], [22, 13, 26], 15.8);
-  const memoryPose = pose([selectedX, 0, 0], [15, 3.2, 4.5], 7.4);
-  const computePose = pose(focusPoint, [4.5, 3.8, 11], 4.4);
-  const noisePose = pose([selectedX, 0, 0], [15, 3.2, 4.5], 7.4);
+  const pixelPose = pose([0, -7.45, 0], [0, 0, 40], 20.4, 1 / 3);
+  const rowPose = pose([0, 0, 0], [8, 7, 36], 15.8);
+  const wide = pose(origin, [22, 13, 26], 15.8);
+  const memoryPose = pose([selectedX, origin[1], origin[2]], [15, 3.2, 4.5], 7.4);
+  const computePose = pose(focusPoint, [4.5, 3.8, 11], 4.4, 1 / 3);
+  const noisePose = pose([selectedX, origin[1], origin[2]], [15, 3.2, 4.5], 7.4);
+  const transition = code => ({ inputs: [(code >> 2) & 1, (code >> 1) & 1, code & 1], output: (rule >> code) & 1 });
+  const transitionExamples = [0, 2, 3, 1].map(transition);
 
   function box(cell, bit, kind = 'solid', error = false) { return { ...cell, bit, kind, error, sx: S, sy: S, sz: S }; }
   function marker(index, color = 'yellow', scale = 1.055) {
     const cell = cells[index]; return { ...cell, sx: S * scale, sy: S * scale, sz: S * scale, color };
   }
-  function getCamera(t, depth) {
-    const wallPose = pose([0, -depth * S / 2, 0], [8, 7, 36], Math.max(15.8, depth * S + 5.2));
-    if (t < 18) return wallPose;
-    if (t < 24) return blendPose(pose([0, 0, 0], [8, 7, 36], 15.8), wide, ease((t - 18) / 6));
+  function getCamera(t) {
+    if (t < 17) return pixelPose;
+    if (t < 18) return blendPose(pixelPose, rowPose, ease(t - 17));
+    if (t < 21.2) return blendPose(rowPose, wide, ease((t - 18) / 3.2));
     if (t < 31) return wide;
     if (t < 36) return blendPose(wide, memoryPose, ease((t - 31) / 5));
     if (t < 48) return memoryPose;
@@ -75,8 +82,8 @@ export function createBitToVolumeScene() {
     if (t < 61) return noisePose;
     if (t < 66) return blendPose(noisePose, wide, ease((t - 61) / 5));
     const orbit = [
-      [66, wide], [76, pose([0, 0, 0], [18, 15, 29], 14.8)],
-      [86, pose([0, 0, 0], [23, 10, 25], 15.5)], [96, wide], [100, wide],
+      [66, wide], [76, pose(origin, [18, 15, 29], 14.8)],
+      [86, pose(origin, [23, 10, 25], 15.5)], [96, wide], [100, wide],
     ];
     const next = orbit.findIndex(([when]) => when > t);
     if (next < 1) return wide;
@@ -87,13 +94,13 @@ export function createBitToVolumeScene() {
   function sample(seconds) {
     const t = clamp(seconds, 0, 100);
     const chapter = chapters.filter(c => c.time <= t).at(-1);
-    const depth = t < 2 ? 0 : t < 13 ? 24 * ease((t - 2) / 11) : t < 15 ? 24 : t < 18 ? 24 * (1 - ease((t - 15) / 3)) : 0;
-    const frame = { time: t, chapter: chapter.title, camera: getCamera(t, depth), voxels: [],
+    const depth = t < 2 ? 0 : t < 13 ? 24 * ease((t - 2) / 11) : t < 15 ? 24 : t < 17 ? 24 * (1 - ease((t - 15) / 2)) : 0;
+    const frame = { time: t, chapter: chapter.title, camera: getCamera(t), voxels: [],
       highlights: [], labels: [], arrows: [], bounds: [], contextOpacity: 0.028, edgeOpacity: 0.55,
       nearOpacity: 0.975, fadeOpacity: 0, boundaryOpacity: 0.55,
       title: '', subtitle: '', equation: '', errorStyle: 'outline', cycle: 0, phase: 'initial', selectedPlane: selected,
       errorEdgeScope: t >= 31 && t < 66 ? 'selected' : 'all',
-      axis: { from: [-K * S / 2, -3.7, 3.15], to: [K * S / 2, -3.7, 3.15] } };
+      axis: { from: [-K * S / 2, origin[1] - 3.7, origin[2] + 3.15], to: [K * S / 2, origin[1] - 3.7, origin[2] + 3.15] } };
     if (t < 18) {
       const wholeRows = Math.floor(depth + 1e-9);
       for (let row = 0; row <= wholeRows; row++) {
@@ -102,25 +109,21 @@ export function createBitToVolumeScene() {
           bit: wall[row][x], kind: 'solid', error: false });
       }
       frame.phase = t < 15 ? 'wall' : 'rewind';
-      frame.axis.from = [-K * S / 2, 1.25, 0]; frame.axis.to = [K * S / 2, 1.25, 0];
-      if (depth > 2) frame.arrows.push({ from: [-K * S / 2 - 1, 0.4, 0], to: [-K * S / 2 - 1, -depth * S - 0.3, 0], color: 'muted' });
+      frame.axis = null;
+      if (t < 17) frame.rulePanel2d = { rule, transitions: transitionExamples, opacity: 1 - ease((t - 16.5) / 0.5) };
       return frame;
     }
     if (t < 24) {
-      const cross = Math.min(L, 1 + Math.floor((t - 18) / 0.75));
-      const first = Math.floor((L - cross) / 2);
-      // The nested square grows by whole rows and columns. A small translation
-      // centers the completed volume without ever stretching an individual voxel.
-      const alignment = S / 2 * (1 - ease((t - 18) / 6));
-      for (let x = 0; x < K; x++) for (let row = first; row < first + cross; row++) for (let col = first; col < first + cross; col++) {
+      const cross = Math.min(L, 1 + Math.floor((t - 18) / 0.4 + 1e-9));
+      for (let x = 0; x < K; x++) for (let row = 0; row < cross; row++) for (let col = 0; col < cross; col++) {
         frame.voxels.push({ x: (x - (K - 1) / 2) * S,
-          y: ((L - 1) / 2 - row) * S - alignment, z: (col - (L - 1) / 2) * S + alignment,
+          y: -row * S, z: -col * S,
           sx: S, sy: S, sz: S, bit: initialReference[x], kind: 'solid', error: false });
       }
       frame.crossSection = cross;
       frame.phase = 'extrusion';
-      frame.axis.from[1] = -S * cross / 2 - 1; frame.axis.to[1] = -S * cross / 2 - 1;
-      frame.axis.from[2] = S * cross / 2 + 0.4; frame.axis.to[2] = S * cross / 2 + 0.4;
+      frame.axis.from[1] = -S * cross - 0.66; frame.axis.to[1] = -S * cross - 0.66;
+      frame.axis.from[2] = 0.77; frame.axis.to[2] = 0.77;
       return frame;
     }
 
@@ -169,52 +172,39 @@ export function createBitToVolumeScene() {
     if (t >= 31 && t < 36) frame.contextOpacity = mix(0.028, 0.003, ease((t - 31) / 5));
     if (t >= 36 && t < 61) frame.contextOpacity = detailCalculation ? 0.0015 : 0.003;
     if (t >= 61 && t < 66) frame.contextOpacity = mix(0.003, 0.028, ease((t - 61) / 5));
-    if (t < 31 || t >= 66) frame.bounds.push({ x: 0, y: 0, z: 0, sx: K * S, sy: L * S, sz: L * S, color: 'muted' });
+    if (t < 31 || t >= 66) frame.bounds.push({ x: 0, y: origin[1], z: origin[2], sx: K * S, sy: L * S, sz: L * S, color: 'muted' });
     if (t >= 31 && t < 66) frame.axis = null;
-    if (t >= 27 && !detailCalculation) frame.bounds.push({ x: selectedX, y: 0, z: 0, sx: S * 1.008, sy: L * S * 1.008, sz: L * S * 1.008, color: 'green' });
+    if (t >= 27 && !detailCalculation) frame.bounds.push({ x: selectedX, y: origin[1], z: origin[2], sx: S * 1.008, sy: L * S * 1.008, sz: L * S * 1.008, color: 'green' });
     if (prepareCalculation) {
       // The three-cell bar is established while the original slice is still visible.
       for (const index of calculationInputs) frame.highlights.push(marker(index));
     }
     if (t >= 36 && t < 41) {
-      frame.title = 'Une mémoire de Toom';
-      if (t >= 39) { frame.subtitle = 'Un défaut isolé dans la tranche'; frame.highlights.push(marker(target, 'orange')); }
+      if (t >= 39) frame.highlights.push(marker(target, 'orange'));
     }
     if (t >= 41 && t < 48) {
-      frame.title = '1 · Correction locale'; frame.subtitle = 'Cellule, nord et est : une majorité à trois';
-      frame.equation = 'maj(1, 0, 0) = 0';
       if (t < 45) {
         for (const index of toomInputs) frame.highlights.push(marker(index));
         const faceX = selectedX + S * 0.67;
         for (const index of toomInputs.slice(1)) {
           const c = cells[index]; frame.arrows.push({ from: [faceX, c.y, c.z], to: [faceX, targetCell.y, targetCell.z], color: 'yellow', trim: 0.18 });
         }
-        frame.labels.push({ at: [faceX, cells[toomInputs[1]].y, cells[toomInputs[1]].z], text: 'N : 0', offset: [-55, -65], color: 'yellow' },
-          { at: [faceX, cells[toomInputs[2]].y, cells[toomInputs[2]].z], text: 'E : 0', offset: [105, -15], color: 'yellow' });
       }
       frame.highlights.push(marker(target, 'green', 1.015));
-      frame.labels.push({ at: [selectedX + S * 0.67, targetCell.y, targetCell.z], text: t < 45 ? 'Cellule : 1' : 'Cellule : 0', offset: [0, 110], color: 'green' });
     }
     if (t >= 48 && t < 56) {
-      frame.title = '2 · Calcul entre les tranches'; frame.subtitle = 'Même position dans les tranches gauche, centrale et droite';
-      frame.equation = 'Règle 54 : 001 → 1';
+      frame.rulePanel3d = { ...transition(1), opacity: ease((t - 48) / 0.8) * (1 - ease((t - 55.5) / 0.5)) };
       if (t < 53) {
         for (const index of calculationInputs) frame.highlights.push(marker(index));
         const faceZ = targetCell.z + S * 0.7;
         for (const index of [calculationInputs[0], calculationInputs[2]]) {
           const c = cells[index]; frame.arrows.push({ from: [c.x, c.y, faceZ], to: [selectedX, targetCell.y, faceZ], color: 'yellow', trim: 0.18 });
         }
-        frame.labels.push({ at: [cells[calculationInputs[0]].x, targetCell.y, faceZ], text: 'G : 0', offset: [-120, -100], color: 'yellow' },
-          { at: [cells[calculationInputs[2]].x, targetCell.y, faceZ], text: 'D : 1', offset: [120, -90], color: 'yellow' });
       }
       frame.highlights.push(marker(target, 'green', 1.015));
-      frame.labels.push({ at: [selectedX, targetCell.y, targetCell.z + S * 0.7], text: t < 53 ? 'C : 0' : 'Résultat : 1', offset: [0, 115], color: 'green' });
     }
     if (t >= 56 && t < 61) {
-      frame.title = '3 · Perturbation'; frame.subtitle = 'Chaque voxel s’inverse indépendamment avec p = 1,5 %';
-      frame.equation = t < 58.5 ? 'Après le calcul, le bruit.' : 'Un événement de bruit : 1 → 0';
       frame.highlights.push(marker(target, t < 58.5 ? 'green' : 'orange', 1.03));
-      if (t >= 58.5) frame.labels.push({ at: [selectedX + S * 0.67, targetCell.y, targetCell.z], text: '1 → 0', offset: [0, 110], color: 'orange' });
     }
     frame.state = state; frame.reference = reference;
     return frame;

@@ -20,6 +20,21 @@ export class VoxelStage {
     this.dummy = new THREE.Object3D(); this.direction = new THREE.Vector3(); this.projected = new THREE.Vector3();
     this.colors = [new THREE.Color(palette.zero), new THREE.Color(palette.one)];
     this.orange = new THREE.Color(palette.orange);
+    this.ruleScene = new THREE.Scene();
+    this.ruleCamera = new THREE.OrthographicCamera(-3.7, 3.7, 2.6, -2.6, 0.1, 50);
+    this.ruleCamera.position.set(3.2, 2.5, 9); this.ruleCamera.lookAt(0, 0, 0);
+    this.ruleScene.add(new THREE.AmbientLight('#e1eaf0', 2));
+    const ruleLight = new THREE.DirectionalLight('#ffffff', 2.2); ruleLight.position.set(12, 18, 15); this.ruleScene.add(ruleLight);
+    this.ruleCubes = [-2.7, -1.5, -0.3, 2.5].map(x => {
+      const mesh = new THREE.Mesh(this.geometry, new THREE.MeshLambertMaterial({ transparent: true }));
+      mesh.position.x = x; mesh.scale.setScalar(0.9); this.ruleScene.add(mesh);
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(this.geometry), new THREE.LineBasicMaterial({ color: palette.edge, transparent: true }));
+      edges.position.copy(mesh.position); edges.scale.copy(mesh.scale); this.ruleScene.add(edges);
+      return { mesh, edges };
+    });
+    this.ruleArrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0.6, 0, 0), 1.15, palette.muted, 0.22, 0.15);
+    this.ruleScene.add(this.ruleArrow);
+    this.ruleArrow.line.material.transparent = true; this.ruleArrow.cone.material.transparent = true;
     this.meshes = {
       solid: this.createInstances(new THREE.MeshLambertMaterial()),
       glass: this.createInstances(new THREE.MeshLambertMaterial({ transparent: true, opacity: 0.028, depthWrite: false })),
@@ -95,7 +110,9 @@ export class VoxelStage {
     const { camera } = this;
     camera.position.fromArray(frame.camera.position); camera.lookAt(...frame.camera.target);
     camera.top = frame.camera.height / 2; camera.bottom = -camera.top;
-    camera.right = camera.top * 16 / 9; camera.left = -camera.right;
+    const halfWidth = camera.top * 16 / 9;
+    const shift = (0.5 - (frame.camera.centerX ?? 0.5)) * 2 * halfWidth;
+    camera.right = halfWidth + shift; camera.left = -halfWidth + shift;
     camera.updateProjectionMatrix(); camera.updateMatrixWorld(); camera.getWorldDirection(this.direction);
     const solid = [], glass = [], near = [], fade = [], faults = [], errorEdges = [];
     for (const voxel of frame.voxels) {
@@ -139,14 +156,56 @@ export class VoxelStage {
       arrow.setColor(palette[spec.color] || spec.color);
     });
     this.renderer.render(this.scene, camera);
+    if (frame.rulePanel3d?.opacity > 0) this.drawRule3d(frame.rulePanel3d);
     this.drawOverlay(frame, annotations);
     this.lastCounts = { solid: solid.length, glass: glass.length, near: near.length, fade: fade.length,
-      nearOpacity: frame.nearOpacity, fadeOpacity: frame.fadeOpacity, faults: faults.length };
+      nearOpacity: frame.nearOpacity, fadeOpacity: frame.fadeOpacity, faults: faults.length,
+      centerX: frame.camera.centerX ?? 0.5, rule2d: Boolean(frame.rulePanel2d), rule3d: Boolean(frame.rulePanel3d),
+      textLabels: frame.labels.length + Number(Boolean(frame.title)) + Number(Boolean(frame.subtitle)) + Number(Boolean(frame.equation)) };
+  }
+
+  drawRule3d(panel) {
+    const bits = [...panel.inputs, panel.output];
+    this.ruleCubes.forEach(({ mesh, edges }, i) => {
+      mesh.material.color.copy(this.colors[bits[i]]); mesh.material.opacity = panel.opacity;
+      edges.material.opacity = 0.55 * panel.opacity;
+    });
+    this.ruleArrow.line.material.opacity = panel.opacity; this.ruleArrow.cone.material.opacity = panel.opacity;
+    this.renderer.setViewport(1290, 330, 570, 400);
+    this.renderer.setScissor(1290, 330, 570, 400); this.renderer.setScissorTest(true);
+    this.renderer.autoClear = false; this.renderer.clearDepth();
+    this.renderer.render(this.ruleScene, this.ruleCamera);
+    this.renderer.autoClear = true; this.renderer.setScissorTest(false); this.renderer.setViewport(0, 0, 1920, 1080);
+  }
+
+  drawRule2d(panel, textEnabled) {
+    const ctx = this.overlay;
+    ctx.save(); ctx.globalAlpha = panel.opacity;
+    if (textEnabled) {
+      ctx.font = '500 30px "Segoe UI", sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#e1eaf0';
+      ctx.fillText(`Règle ${panel.rule}`, 1375, 210);
+    }
+    for (let row = 0; row < panel.transitions.length; row++) {
+      const transition = panel.transitions[row], y = 275 + row * 120;
+      const square = (x, bit) => {
+        ctx.fillStyle = bit ? palette.one : palette.zero; ctx.fillRect(x, y, 48, 48);
+        ctx.strokeStyle = '#203246'; ctx.lineWidth = 1; ctx.strokeRect(x, y, 48, 48);
+      };
+      transition.inputs.forEach((bit, i) => square(1375 + i * 56, bit));
+      square(1665, transition.output);
+      ctx.strokeStyle = '#94a6bb'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(1560, y + 24); ctx.lineTo(1630, y + 24);
+      ctx.moveTo(1618, y + 17); ctx.lineTo(1630, y + 24); ctx.lineTo(1618, y + 31); ctx.stroke();
+    }
+    ctx.fillStyle = '#94a6bb';
+    for (const x of [1545, 1563, 1581]) { ctx.beginPath(); ctx.arc(x, 805, 2.5, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
   }
 
   drawOverlay(frame, enabled) {
     const ctx = this.overlay;
     ctx.clearRect(0, 0, 1920, 1080);
+    if (frame.rulePanel2d) this.drawRule2d(frame.rulePanel2d, enabled);
     if (!enabled) return;
     ctx.textBaseline = 'alphabetic';
     if (frame.title) {
@@ -177,4 +236,14 @@ export class VoxelStage {
   }
 
   inspect() { return { ...this.lastCounts, width: this.canvas.width, height: this.canvas.height, projection: 'orthographic' }; }
+
+  dispose() {
+    const disposed = new Set();
+    for (const scene of [this.scene, this.ruleScene]) scene.traverse(object => {
+      for (const resource of [object.geometry, ...[].concat(object.material || [])]) {
+        if (resource && !disposed.has(resource)) { resource.dispose(); disposed.add(resource); }
+      }
+    });
+    this.renderer.dispose();
+  }
 }

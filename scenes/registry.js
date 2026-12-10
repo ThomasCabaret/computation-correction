@@ -1,11 +1,15 @@
 import { createBitToVolumeScene } from './bit-to-volume.js';
+import { createMultiplexingScene } from './multiplexing.js';
+import { createColonyScene } from './colonies-2d.js';
+import { animations } from '../catalog.js';
 
 // Every scene owns its scientific data and its timeline. The player and renderer
 // are shared, so further scenes can be added here without changing the simulators.
-export const scenes = [{
-  id: 'du-bit-au-volume',
-  title: 'Du bit au volume',
-  create: createBitToVolumeScene,
-}];
+const implementations = {
+  'du-bit-au-volume': { create: createBitToVolumeScene },
+  'von-neumann': { renderer: 'circuit', create: createMultiplexingScene },
+  'colonies-2d': { renderer: 'colonies', create: createColonyScene },
+};
+export const scenes = animations.map(item => ({ ...item, ...implementations[item.id] }));
 
 export function getScene(id) { return scenes.find(scene => scene.id === id) || scenes[0]; }

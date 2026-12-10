@@ -1,0 +1,17 @@
+PLAN PROVISOIRE - CALCUL FIABLE AVEC DES COMPOSANTS FAILLIBLES
+
+- Mémoire de Toom : règle locale, correction des taches, bruit permanent. Montrer le seuil et l'allongement de la durée de conservation quand on augmente la taille sous le seuil.
+
+- Du stockage au calcul : automate cellulaire 1D dont chaque cellule devient une mémoire de Toom. Construction du volume 3D, correction et calcul entre plans voisins.
+
+- Flashback : von Neumann (conférences de 1952, publication en 1956). Dupliquer un circuit binaire, mélanger les copies d'un même signal, restaurer par majorité. Animation du calcul avec des portes faillibles, correction comprise.
+
+- Intermède historique, pistes à sélectionner : Moore et Shannon (1956), circuits fiables à partir de relais peu fiables ; Taylor (1968) et Kuznetsov (1973), stockage fiable à densité d'information positive ; Spielman (1996), calcul sur des données encodées.
+
+- Gács (1986, 2001) : colonies hiérarchiques et autosimulation en une dimension. Partir de l'évolution microscopique, puis découvrir les métacellules spatiales et temporelles. Présenter l'animation comme une analogie.
+
+- Fiabilité réglable par la profondeur : sous les hypothèses de bruit du modèle, davantage de niveaux pour fiabiliser un calcul donné. Expliquer le coût en espace et en temps, puis l'auto-organisation de la hiérarchie.
+
+- Conclusion possible : ce que ces théorèmes rendent possible, et ce qui sépare encore ces constructions d'une machine pratique.
+
+- Ouvertures facultatives : correction quantique ; parallèle avec l'entretien permanent de l'information dans le vivant.

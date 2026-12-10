@@ -14,11 +14,14 @@ try {
   await page.waitForFunction(() => window.scenePlayer);
   await page.evaluate(() => document.fonts.ready);
   await mkdir('tmp/scenes', { recursive: true });
-  for (const [name, time] of [['row', 0], ['wall-discrete', 5.6], ['wall', 14], ['extrusion', 21], ['opaque', 25], ['slice', 36],
+  for (const [name, time] of [['row', 0], ['wall-discrete', 5.6], ['wall', 14], ['turn-to-3d', 17.5], ['growth-four', 19.25], ['extrusion', 21], ['opaque', 25], ['slice', 36],
     ['correction-inputs', 43], ['corrected', 46], ['slice-fade', 47.25], ['calculation-inputs', 51], ['calculated', 54], ['noise', 59], ['live', 79], ['end', 100]]) {
     const info = await page.evaluate(t => scenePlayer.seek(t), time);
     assert.equal(info.width, 1920); assert.equal(info.height, 1080);
     assert.equal(info.playing, false);
+    assert.equal(info.textLabels, 0);
+    if (time < 17) { assert.equal(info.centerX, 1 / 3); assert.equal(info.rule2d, true); }
+    if (name === 'calculation-inputs') { assert.equal(info.centerX, 1 / 3); assert.equal(info.rule3d, true); }
     if (name === 'correction-inputs' || name === 'noise') { assert.equal(info.nearOpacity, 0.975); assert.equal(info.near, 64); }
     if (name === 'slice-fade') { assert.equal(info.near, 3); assert.equal(info.fade, 63); assert.ok(info.fadeOpacity > 0.0015 && info.fadeOpacity < 0.975); }
     const png = await page.evaluate(() => scenePlayer.png());

@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.webp': 'image/webp', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.pdf': 'application/pdf' };
 const server = http.createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -24,7 +25,7 @@ server.on('error', error => {
 server.on('listening', () => {
   port = server.address().port;
   const url = `http://127.0.0.1:${port}`;
-  console.log(`\nMémoire de Toom : ${url}\nLecture automatique. Ctrl+C pour arrêter le serveur.\n`);
+  console.log(`\nTableau de bord du calcul fiable : ${url}\nSimulations et animations. Ctrl+C pour arrêter le serveur.\n`);
   if (process.argv.includes('--open')) {
     const [command, args] = process.platform === 'win32'
       ? ['powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', `Start-Process '${url}'`]]

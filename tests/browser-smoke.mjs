@@ -9,7 +9,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  await page.goto(base);
+  await page.goto(`${base}/memoire-2d.html`);
   await page.waitForFunction(() => window.toomDemo?.inspect().cycle >= 1);
   await page.evaluate(() => toomDemo.reset());
   await page.locator('#noise').fill('0');

@@ -1,0 +1,690 @@
+{
+  "description": "Bibliographie locale : calcul fiable à partir de composants faillibles.",
+  "updated_on": "2026-12-10",
+  "documents": [
+    {
+      "id": "Gacs2021ToomProof",
+      "title": "A new version of Toom's proof",
+      "authors": [
+        "Péter Gács"
+      ],
+      "themes": [
+        "memoire-toom",
+        "calcul-3d"
+      ],
+      "publication_year": 2021,
+      "downloaded_version": "arXiv:2105.05968v1, 2021-05-12",
+      "source_page": "https://arxiv.org/abs/2105.05968v1",
+      "pdf_url": "https://arxiv.org/pdf/2105.05968v1",
+      "doi": "10.48550/arXiv.2105.05968",
+      "local_file": "01-memoire-toom/Gacs_2021_A_new_version_of_Tooms_proof.pdf",
+      "pdf_pages": 13,
+      "bytes": 300489,
+      "sha256": "bf4589f03d6409c50c5b3c39d21ed65d0084fb3b3584e96894ad8b841dd310fd",
+      "language": "en",
+      "status": "downloaded",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "Gacs2023ToomSurvey",
+      "title": "Probabilistic cellular automata with Andrei Toom",
+      "authors": [
+        "Péter Gács"
+      ],
+      "themes": [
+        "memoire-toom"
+      ],
+      "publication_year": 2023,
+      "downloaded_version": "arXiv:2306.13226v3, 2024-11-11",
+      "source_page": "https://arxiv.org/abs/2306.13226v3",
+      "pdf_url": "https://arxiv.org/pdf/2306.13226v3",
+      "doi": "10.48550/arXiv.2306.13226",
+      "local_file": "01-memoire-toom/Gacs_2023_Probabilistic_cellular_automata_with_Andrei_Toom_revision_2024.pdf",
+      "pdf_pages": 17,
+      "bytes": 390691,
+      "sha256": "fd91c9cba8208563850bcf21a33cc215cece70750c12e070998f9a0f61b3bebe",
+      "language": "en",
+      "status": "downloaded",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "GacsReif1988",
+      "title": "A Simple Three-Dimensional Real-Time Reliable Cellular Array",
+      "authors": [
+        "Péter Gács",
+        "John Reif"
+      ],
+      "themes": [
+        "calcul-3d"
+      ],
+      "publication_year": 1988,
+      "downloaded_version": "Article de revue, copie hébergée par l'auteur",
+      "source_page": "https://doi.org/10.1016/0022-0000(88)90024-4",
+      "pdf_url": "https://cs-web.bu.edu/faculty/gacs/papers/Gacs-Reif88.pdf",
+      "doi": "10.1016/0022-0000(88)90024-4",
+      "local_file": "02-calcul-3d/Gacs_Reif_1988_A_simple_three-dimensional_real-time_reliable_cellular_array.pdf",
+      "pdf_pages": 23,
+      "bytes": 1417616,
+      "sha256": "bb5908ba6d8fa13960bf72e37e32a5aa1c31ed4ef2a83662f29086cb93ecfb5c",
+      "language": "en",
+      "status": "downloaded",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "Gacs1986",
+      "title": "Reliable Computation with Cellular Automata",
+      "authors": [
+        "Péter Gács"
+      ],
+      "themes": [
+        "colonies-1d"
+      ],
+      "publication_year": 1986,
+      "downloaded_version": "Article de revue, copie hébergée par l'auteur",
+      "source_page": "https://doi.org/10.1016/0022-0000(86)90002-4",
+      "pdf_url": "https://cs-web.bu.edu/faculty/gacs/papers/GacsReliableCA86.pdf",
+      "doi": "10.1016/0022-0000(86)90002-4",
+      "local_file": "03-colonies-1d/Gacs_1986_Reliable_computation_with_cellular_automata.pdf",
+      "pdf_pages": 64,
+      "bytes": 3840608,
+      "sha256": "f392f3a461c3684beaeac921a09339a46a8a198bb75acdd48764cc487627fd94",
+      "language": "en",
+      "status": "downloaded",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "Gacs2001SelfOrganization",
+      "title": "Reliable Cellular Automata with Self-Organization",
+      "authors": [
+        "Péter Gács"
+      ],
+      "themes": [
+        "colonies-1d"
+      ],
+      "publication_year": 2001,
+      "downloaded_version": "Version corrigée et renforcée, arXiv:math/0003117v2, déposée le 2024-01-25 ; impression du PDF le 2024-01-26",
+      "source_page": "https://arxiv.org/abs/math/0003117v2",
+      "pdf_url": "https://arxiv.org/pdf/math/0003117v2",
+      "doi": "10.1023/A:1004823720305",
+      "local_file": "03-colonies-1d/Gacs_2001_Self-organization_revision_2024.pdf",
+      "pdf_pages": 231,
+      "bytes": 1644549,
+      "sha256": "125946ee63d14e84532da5f91d374fe300da9a38a0a20d31afc8ffd361dd23e9",
+      "language": "en",
+      "status": "downloaded",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "Masumori2024",
+      "title": "Simulation of Gacs' Automaton",
+      "authors": [
+        "Atsushi Masumori",
+        "Lana Sinapayen",
+        "Takashi Ikegami"
+      ],
+      "publication_year": 2024,
+      "themes": [
+        "colonies-1d"
+      ],
+      "source_page": "https://arxiv.org/abs/2405.04060v1",
+      "downloaded_version": "arXiv:2405.04060v1, déposé le 7 mai 2024",
+      "local_file": "03-colonies-1d/Masumori_Sinapayen_Ikegami_2024_Simulation_of_Gacs_automaton.pdf",
+      "status": "downloaded",
+      "pdf_pages": 6,
+      "pdf_url": "https://arxiv.org/pdf/2405.04060v1",
+      "bytes": 1952519,
+      "sha256": "249a5ef057e49720ebb3723d97c05ce3808abf82d60acbd275d96fe4966d4565",
+      "language": "en",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "VonNeumann1956",
+      "title": "Probabilistic Logics and the Synthesis of Reliable Organisms from Unreliable Components",
+      "authors": [
+        "John von Neumann"
+      ],
+      "publication_year": 1956,
+      "themes": [
+        "circuits-restauration"
+      ],
+      "source_page": "https://fab.cba.mit.edu/classes/862.19/notes/computation/vonNeumann-1956.pdf",
+      "local_file": "04-circuits-restauration/Von_Neumann_1956_Probabilistic_logics.pdf",
+      "status": "downloaded",
+      "pdf_pages": 56,
+      "pdf_url": "https://fab.cba.mit.edu/classes/862.19/notes/computation/vonNeumann-1956.pdf",
+      "bytes": 3615017,
+      "sha256": "6752fae26c2e33e8a7e929e2de70366e8c16a926fba944bc9e5abd252e2f40cc",
+      "language": "en",
+      "downloaded_version": "Scan du texte de 1956, 56 pages ; conférences données en janvier 1952",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "MooreShannon1956",
+      "title": "Reliable Circuits Using Less Reliable Relays, Part I",
+      "authors": [
+        "Edward F. Moore",
+        "Claude E. Shannon"
+      ],
+      "publication_year": 1956,
+      "themes": [
+        "circuits-restauration"
+      ],
+      "source_page": "https://doi.org/10.1016/0016-0032(56)90559-2",
+      "local_file": "04-circuits-restauration/Moore_Shannon_1956_Reliable_circuits_using_less_reliable_relays_Part_I.pdf",
+      "status": "downloaded",
+      "pdf_pages": 18,
+      "pdf_url": "https://cctbio.ece.umn.edu/wiki/images/3/30/Moore_Shannon_Reliable_Circuits_Using_Less_Reliable_Relays.pdf",
+      "bytes": 1133239,
+      "sha256": "7473b8a59cd16edcc92d0e610adf097858557cf0feec2c082d80968cb9e5f60c",
+      "downloaded_version": "Article original, J. Franklin Institute 262(3), 191–208 ; première partie uniquement",
+      "language": "en",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "DobrushinOrtyukov1977Lower",
+      "title": "Lower Bound for the Redundancy of Self-Correcting Arrangements of Unreliable Functional Elements",
+      "authors": [
+        "R. L. Dobrushin",
+        "S. I. Ortyukov"
+      ],
+      "publication_year": 1977,
+      "themes": [
+        "circuits-restauration"
+      ],
+      "language": "ru",
+      "source_page": "https://www.mathnet.ru/eng/ppi1070",
+      "local_file": "04-circuits-restauration/Dobrushin_Ortyukov_1977_Lower_bound_redundancy_RU.pdf",
+      "status": "downloaded",
+      "pdf_pages": 8,
+      "pdf_url": "https://www.mathnet.ru/php/getFT.phtml?jrnid=ppi&paperid=1070&what=fullt&option_lang=eng",
+      "bytes": 876315,
+      "sha256": "0f60ca775730ae120e1bd93e9eb84650803b38b6d7d744640afbfc20aacb84f5",
+      "downloaded_version": "Article original en russe (Math-Net) ; le titre anglais est celui de la notice bibliographique",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "DobrushinOrtyukov1977Upper",
+      "title": "Upper Bound on the Redundancy of Self-Correcting Arrangements of Unreliable Functional Elements",
+      "authors": [
+        "R. L. Dobrushin",
+        "S. I. Ortyukov"
+      ],
+      "publication_year": 1977,
+      "themes": [
+        "circuits-restauration"
+      ],
+      "language": "ru",
+      "source_page": "https://www.mathnet.ru/eng/ppi1095",
+      "local_file": "04-circuits-restauration/Dobrushin_Ortyukov_1977_Upper_bound_redundancy_RU.pdf",
+      "status": "downloaded",
+      "pdf_pages": 21,
+      "pdf_url": "https://www.mathnet.ru/php/getFT.phtml?jrnid=ppi&paperid=1095&what=fullt&option_lang=eng",
+      "bytes": 2229676,
+      "sha256": "2b07658d9a54cfc9e6a32358350507fb4f7b7f0cd6359289823a2f41095152a0",
+      "downloaded_version": "Article original en russe (Math-Net) ; le titre anglais est celui de la notice bibliographique",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "Pippenger1985Networks",
+      "title": "On Networks of Noisy Gates",
+      "authors": [
+        "Nicholas Pippenger"
+      ],
+      "publication_year": 1985,
+      "themes": [
+        "circuits-restauration"
+      ],
+      "source_page": "https://web.mit.edu/6.454/www/papers/pippenger.pdf",
+      "local_file": "04-circuits-restauration/Pippenger_1985_On_networks_of_noisy_gates.pdf",
+      "status": "downloaded",
+      "pdf_pages": 9,
+      "pdf_url": "https://web.mit.edu/6.454/www/papers/pippenger.pdf",
+      "bytes": 819762,
+      "sha256": "c821b388daa0bb1568d9ec666ae0ec3390cb6b0642ac797cdaa4c6c662aa2fb0",
+      "doi": "10.1109/SFCS.1985.41",
+      "downloaded_version": "FOCS 1985, pages 30–38 ; la bibliographie fournie indiquait 1990, mais le PDF cité est celui de 1985",
+      "language": "en",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "Vasilev1969",
+      "title": "Modelling of Voting with Random Error",
+      "authors": [
+        "N. B. Vasil'ev",
+        "M. B. Petrovskaya",
+        "I. I. Pyatetskii-Shapiro"
+      ],
+      "publication_year": 1969,
+      "themes": [
+        "memoire-toom"
+      ],
+      "language": "ru",
+      "source_page": "https://www.mathnet.ru/eng/at10392",
+      "local_file": "01-memoire-toom/Vasilev_Petrovskaya_Pyatetskii_Shapiro_1969_Modelling_voting_random_error_RU.pdf",
+      "pdf_pages": 5,
+      "pdf_url": "https://www.mathnet.ru/php/getFT.phtml?jrnid=at&paperid=10392&what=fullt&option_lang=eng",
+      "bytes": 857568,
+      "sha256": "0ae5a62febcedfcfd16e7963a05f42473cadfece41d708f1e483965fbcdf0306",
+      "status": "downloaded",
+      "downloaded_version": "Article original en russe (Math-Net) ; le titre anglais est celui de la notice bibliographique",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "Toom1974",
+      "title": "Nonergodic Multidimensional System of Automata",
+      "authors": [
+        "Andrei L. Toom"
+      ],
+      "publication_year": 1974,
+      "themes": [
+        "memoire-toom"
+      ],
+      "local_file": "01-memoire-toom/Toom_1974_Nonergodic_multidimensional_system_of_automata_RU.pdf",
+      "pdf_pages": 10,
+      "pdf_url": "https://www.mathnet.ru/php/getFT.phtml?jrnid=ppi&paperid=1044&what=fullt&option_lang=eng",
+      "bytes": 1074451,
+      "sha256": "2ccaebd4f9a309601efb53cd2a57f5c3b45cf6e58e81156325f470b70a9040d8",
+      "status": "downloaded",
+      "language": "ru",
+      "source_page": "https://www.mathnet.ru/eng/ppi1044",
+      "downloaded_version": "Article original en russe (Math-Net) ; le titre anglais est celui de la notice bibliographique",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "HajekWeller1991",
+      "title": "On the Maximum Tolerable Noise for Reliable Computation by Formulas",
+      "authors": [
+        "Bruce Hajek",
+        "Timothy Weller"
+      ],
+      "publication_year": 1991,
+      "themes": [
+        "seuils-critiques"
+      ],
+      "source_page": "https://doi.org/10.1109/18.75261",
+      "doi": "10.1109/18.75261",
+      "local_file": "05-seuils-critiques/Hajek_Weller_1991_Maximum_tolerable_noise.pdf",
+      "pdf_pages": 4,
+      "pdf_url": "https://hajek.ece.illinois.edu/Papers/HajekWeller91.pdf",
+      "bytes": 489910,
+      "sha256": "bcbc28d093f72cac63a3347dcefedc35f49ff6433058e857eb77393f1653cdfb",
+      "status": "downloaded",
+      "language": "en",
+      "downloaded_version": "Article de revue, copie hébergée par Bruce Hajek, 4 pages",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "EvansPippenger1998",
+      "title": "On the Maximum Tolerable Noise for Reliable Computation by Formulas",
+      "authors": [
+        "William Evans",
+        "Nicholas Pippenger"
+      ],
+      "publication_year": 1998,
+      "themes": [
+        "seuils-critiques"
+      ],
+      "source_page": "https://doi.org/10.1109/18.669417",
+      "doi": "10.1109/18.669417",
+      "local_file": "05-seuils-critiques/Evans_Pippenger_1998_Maximum_tolerable_noise.pdf",
+      "status": "downloaded",
+      "downloaded_version": "Prépublication sur le site de William Evans (17 pages), correspondant à l’article de 1998",
+      "pdf_pages": 17,
+      "pdf_url": "https://www.cs.ubc.ca/~will/papers/2input.pdf",
+      "bytes": 157096,
+      "sha256": "55c201ab4a5f14146c404fe09d6c3e3dfdea33f122ee838e8da9a314066ccb42",
+      "language": "en",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "EvansSchulman1999",
+      "title": "Signal Propagation and Noisy Circuits",
+      "authors": [
+        "William S. Evans",
+        "Leonard J. Schulman"
+      ],
+      "publication_year": 1999,
+      "themes": [
+        "seuils-critiques"
+      ],
+      "source_page": "https://users.cms.caltech.edu/~schulman/Papers/evansS99.pdf",
+      "local_file": "05-seuils-critiques/Evans_Schulman_1999_Signal_propagation_and_noisy_circuits.pdf",
+      "status": "downloaded",
+      "pdf_pages": 7,
+      "pdf_url": "https://users.cms.caltech.edu/~schulman/Papers/evansS99.pdf",
+      "bytes": 160148,
+      "sha256": "6ac777dbe2df19ef96f7692117c44f2233e3d0160cd6b64317e35667b55336b1",
+      "language": "en",
+      "downloaded_version": "Article de revue, copie hébergée par Leonard Schulman, 7 pages",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "Unger2008",
+      "title": "Noise Threshold for Universality of Two-Input Gates",
+      "authors": [
+        "Falk Unger"
+      ],
+      "publication_year": 2008,
+      "themes": [
+        "seuils-critiques"
+      ],
+      "source_page": "https://ir.cwi.nl/pub/13657",
+      "local_file": "05-seuils-critiques/Unger_2008_Noise_threshold_two_input_gates.pdf",
+      "status": "downloaded",
+      "pdf_pages": 7,
+      "pdf_url": "https://ir.cwi.nl/pub/13657/13657D.pdf",
+      "bytes": 258451,
+      "sha256": "bb1a35fa0917996fb09146cde4e6aee76fcd4ec14200ceb80384f0d0a85c154b",
+      "language": "en",
+      "downloaded_version": "Version de 7 pages déposée au CWI ; pagination différente des 6 pages de la revue",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "Taylor1968Storage",
+      "title": "Reliable Information Storage in Memories Designed from Unreliable Components",
+      "authors": [
+        "M. G. Taylor"
+      ],
+      "publication_year": 1968,
+      "themes": [
+        "donnees-encodees"
+      ],
+      "source_page": "https://doi.org/10.1002/j.1538-7305.1968.tb01087.x",
+      "doi": "10.1002/j.1538-7305.1968.tb01087.x",
+      "local_file": "06-donnees-encodees/Taylor_1968_Reliable_information_storage.pdf",
+      "pdf_pages": 40,
+      "pdf_url": "https://vtda.org/pubs/BSTJ/vol47-1968/articles/bstj47-10-2299.pdf",
+      "bytes": 21150256,
+      "sha256": "2b1571e74bffacf8ef86586d81cf2183dd016e19feab74262bbe29a0f4c2c3a8",
+      "status": "downloaded",
+      "language": "en",
+      "downloaded_version": "Scan du BSTJ 47(10), 2299–2337 ; 40 pages PDF",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "Taylor1968Computation",
+      "title": "Reliable Computation in Computing Systems Designed from Unreliable Components",
+      "authors": [
+        "M. G. Taylor"
+      ],
+      "publication_year": 1968,
+      "themes": [
+        "donnees-encodees"
+      ],
+      "source_page": "https://doi.org/10.1002/j.1538-7305.1968.tb01088.x",
+      "doi": "10.1002/j.1538-7305.1968.tb01088.x",
+      "local_file": "06-donnees-encodees/Taylor_1968_Reliable_computation.pdf",
+      "pdf_pages": 28,
+      "pdf_url": "https://vtda.org/pubs/BSTJ/vol47-1968/articles/bstj47-10-2339.pdf",
+      "bytes": 14866847,
+      "sha256": "eb6dfa93ff8ff4f21584fc10afd16f2b366dedc4073f7cfa980e119018d3b50d",
+      "status": "downloaded",
+      "language": "en",
+      "downloaded_version": "Scan du BSTJ 47(10), 2339–2366 ; 28 pages PDF",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "Kuznetsov1973",
+      "title": "Information Storage in a Memory Assembled from Unreliable Components",
+      "authors": [
+        "A. V. Kuznetsov"
+      ],
+      "publication_year": 1973,
+      "themes": [
+        "donnees-encodees"
+      ],
+      "language": "ru",
+      "source_page": "https://www.mathnet.ru/eng/ppi913",
+      "local_file": "06-donnees-encodees/Kuznetsov_1973_Information_storage_RU.pdf",
+      "pdf_pages": 15,
+      "pdf_url": "https://www.mathnet.ru/php/getFT.phtml?jrnid=ppi&paperid=913&what=fullt&option_lang=eng",
+      "bytes": 1596558,
+      "sha256": "fcf4c848caf699d76626fbd4d2279f4fedec62a8a5f9d8ec43cd3f738554ad8d",
+      "status": "downloaded",
+      "downloaded_version": "Article original en russe (Math-Net) ; le titre anglais est celui de la notice bibliographique",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "Spielman1996",
+      "title": "Highly Fault-Tolerant Parallel Computation",
+      "authors": [
+        "Daniel A. Spielman"
+      ],
+      "publication_year": 1996,
+      "themes": [
+        "donnees-encodees"
+      ],
+      "source_page": "https://web.mit.edu/6.454/www/papers/focsfault.pdf",
+      "local_file": "06-donnees-encodees/Spielman_1996_Highly_fault_tolerant_parallel_computation.pdf",
+      "status": "downloaded",
+      "pdf_pages": 10,
+      "pdf_url": "https://web.mit.edu/6.454/www/papers/focsfault.pdf",
+      "bytes": 273313,
+      "sha256": "508a9e36032f1389414b085ec3fad90fa62b6772765dd081a5b35e6816000713",
+      "language": "en",
+      "downloaded_version": "Extended Abstract, prépublication MIT de 10 pages",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "ChilappagariVasic2007Extended",
+      "title": "Reliable Memories Built from Unreliable Components Based on Expander Graphs",
+      "authors": [
+        "Shashi Kiran Chilappagari",
+        "Bane Vasić"
+      ],
+      "publication_year": 2007,
+      "themes": [
+        "donnees-encodees"
+      ],
+      "source_page": "https://arxiv.org/abs/0705.0044v1",
+      "downloaded_version": "Prépublication longue apparentée, arXiv:0705.0044v1 ; titre différent du papier ITW 2007 demandé",
+      "local_file": "06-donnees-encodees/Chilappagari_Vasic_2007_Reliable_memories_expander_graphs_arxiv.pdf",
+      "pdf_pages": 21,
+      "pdf_url": "https://arxiv.org/pdf/0705.0044v1",
+      "bytes": 174290,
+      "sha256": "c93272a9cacb4b167196b26b98278de77fa9e190d71468ccfb7e9794b163df83",
+      "status": "downloaded",
+      "language": "en",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    },
+    {
+      "id": "MooreShannon1956PartII",
+      "title": "Reliable Circuits Using Less Reliable Relays, Part II",
+      "authors": [
+        "Edward F. Moore",
+        "Claude E. Shannon"
+      ],
+      "publication_year": 1956,
+      "themes": [
+        "circuits-restauration"
+      ],
+      "source_page": "https://doi.org/10.1016/0016-0032(56)90044-8",
+      "doi": "10.1016/0016-0032(56)90044-8",
+      "downloaded_version": "Réimpression dans Claude Elwood Shannon: Collected Papers (1993), pages 814–830, extraite sans changement du contenu des pages",
+      "pdf_url": "https://www.jonglage.net/theorie/notation/siteswap-avancee/refs/books/Claude%20Shannon%20-%20Collected%20Papers.pdf",
+      "source_pdf_pages": "846–862 (numéros de pages PDF, base 1)",
+      "local_file": "04-circuits-restauration/Moore_Shannon_1956_Reliable_circuits_Part_II_reprint_1993.pdf",
+      "pdf_pages": 17,
+      "bytes": 323696,
+      "sha256": "4329e5330874addc69c1eac5f88281b796685a2e2d4c4c43da3a020dd54c555e",
+      "status": "downloaded",
+      "language": "en",
+      "verification": {
+        "pdf_opened": true,
+        "title_page_visually_checked": true
+      }
+    }
+  ],
+  "identified_but_not_downloaded": [
+    {
+      "id": "Gray2001",
+      "title": "A Reader's Guide to Gacs's Positive Rates Paper",
+      "authors": [
+        "Lawrence F. Gray"
+      ],
+      "publication_year": 2001,
+      "themes": [
+        "colonies-1d"
+      ],
+      "source_page": "https://doi.org/10.1023/A:1004824203467",
+      "doi": "10.1023/A:1004824203467",
+      "status": "not_downloaded",
+      "language": "en",
+      "reason": "Lien PostScript de l’auteur : HTTP 403 ; autre hôte : certificat non vérifiable ; lien éditeur ne renvoyant pas un PDF accessible.",
+      "checked_pdf_urls": [
+        "https://www.math.umn.edu/~gray/postscript/gacs.ps",
+        "https://www-users.cse.umn.edu/~gray/postscript/gacs.ps",
+        "https://link.springer.com/content/pdf/10.1023/A:1004824203467.pdf"
+      ],
+      "download_attempts": [
+        {
+          "url": "https://www.math.umn.edu/~gray/postscript/gacs.ps",
+          "reason": "curl: (22) The requested URL returned error: 403"
+        },
+        {
+          "url": "https://www-users.cse.umn.edu/~gray/postscript/gacs.ps",
+          "reason": "curl: (60) schannel: SEC_E_UNTRUSTED_ROOT (0x80090325) - The certificate chain was issued by an authority that is not trusted.\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore cou"
+        },
+        {
+          "url": "https://link.springer.com/content/pdf/10.1023/A:1004824203467.pdf",
+          "reason": "Not a PDF (HTML, access page or other response)"
+        }
+      ]
+    },
+    {
+      "id": "Toom1980",
+      "title": "Stable and Attractive Trajectories in Multicomponent Systems",
+      "authors": [
+        "Andrei L. Toom"
+      ],
+      "publication_year": 1980,
+      "themes": [
+        "memoire-toom"
+      ],
+      "source_page": "https://mathscinet.ams.org/mathscinet/relay-station?mr=599548",
+      "language": "en",
+      "status": "not_downloaded",
+      "reason": "Lien PDF de la sauvegarde du site de Toom : HTTP 404 ; pas de copie intégrale accessible trouvée.",
+      "checked_pdf_urls": [
+        "https://cs-web.bu.edu/faculty/gacs/toomandre-com-backup/my-articles/engmat/STABLE-E.PDF"
+      ]
+    },
+    {
+      "id": "Pippenger1988",
+      "title": "Reliable Computation by Formulas in the Presence of Noise",
+      "authors": [
+        "Nicholas Pippenger"
+      ],
+      "publication_year": 1988,
+      "themes": [
+        "seuils-critiques"
+      ],
+      "source_page": "https://doi.org/10.1109/18.2628",
+      "doi": "10.1109/18.2628",
+      "status": "not_downloaded",
+      "language": "en",
+      "reason": "Notice institutionnelle trouvée, mais téléchargement du PDF : HTTP 403 ; pas de seconde copie accessible trouvée.",
+      "checked_pdf_urls": [
+        "https://scholarship.claremont.edu/cgi/viewcontent.cgi?article=1574&context=hmc_fac_pub"
+      ],
+      "download_attempts": [
+        {
+          "url": "https://scholarship.claremont.edu/cgi/viewcontent.cgi?article=1574&context=hmc_fac_pub",
+          "reason": "curl: (22) The requested URL returned error: 403"
+        }
+      ]
+    },
+    {
+      "id": "ChilappagariVasic2007",
+      "title": "Fault Tolerant Memories Based on Expander Graphs",
+      "authors": [
+        "Shashi Kiran Chilappagari",
+        "Bane Vasić"
+      ],
+      "publication_year": 2007,
+      "themes": [
+        "donnees-encodees"
+      ],
+      "source_page": "https://doi.org/10.1109/ITW.2007.4313061",
+      "doi": "10.1109/ITW.2007.4313061",
+      "status": "not_downloaded",
+      "language": "en",
+      "reason": "PDF de la communication ITW : lien CiteSeerX HTTP 404. Prépublication longue apparentée conservée séparément sous son vrai titre.",
+      "checked_pdf_urls": [
+        "https://citeseerx.ist.psu.edu/document?doi=7a9c9300bcacf89cd3ea00c235022477662552d6&repid=rep1&type=pdf"
+      ],
+      "download_attempts": [
+        {
+          "url": "https://citeseerx.ist.psu.edu/document?doi=7a9c9300bcacf89cd3ea00c235022477662552d6&repid=rep1&type=pdf",
+          "reason": "curl: (22) The requested URL returned error: 404"
+        }
+      ]
+    }
+  ]
+}
