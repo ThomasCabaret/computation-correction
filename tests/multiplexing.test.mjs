@@ -73,3 +73,42 @@ test('la scène conserve les données lors des retours arrière et brasse seulem
   assert.equal(scene.sample(0).slabs.length, 0); assert.equal(scene.sample(31).slabs.length, 8);
   assert.ok(scene.sample(100).wires.filter(wire => wire.role === 'restored-output').every(wire => wire.progress === 1));
 });
+
+test('la caméra se place avec une seule épaisseur avant les copies en profondeur', () => {
+  const scene = createMultiplexingScene();
+  for (const time of [16, 17, 18, 19, 20]) assert.equal(scene.sample(time).copies, 1);
+  assert.notDeepEqual(scene.sample(16).camera, scene.sample(20).camera);
+  for (const time of [20.1, 21, 22, 23, 24]) assert.deepEqual(scene.sample(time).camera, scene.sample(20).camera);
+  assert.equal(scene.sample(24).copies, 6);
+  assert.equal(scene.sample(24).inserted, 0);
+  assert.equal(scene.sample(31).inserted, 1);
+});
+
+test('le gros plan restaure deux valeurs différentes sans mélanger leurs faisceaux', () => {
+  const scene = createMultiplexingScene(), frame = scene.sample(46);
+  assert.equal(frame.selectedBundles.length, 2);
+  assert.deepEqual(frame.selectedBundles.map(bundle => bundle.restored[0]).sort(), [0, 1]);
+  for (const bundle of frame.selectedBundles) {
+    const expected = scene.scientific.demonstration.reference[bundle.layer + 1][bundle.signal];
+    assert.equal(bundle.raw.filter(bit => bit !== expected).length, 1);
+    assert.ok(bundle.restored.every(bit => bit === expected));
+    const wires = frame.wires.filter(wire => wire.role === 'restored-output' && wire.layer === bundle.layer && wire.signal === bundle.signal);
+    assert.equal(wires.length, COPIES);
+    assert.ok(wires.every(wire => wire.bit === expected && wire.progress === 1 && wire.opacity === 1));
+  }
+});
+
+test('les enveloppes regroupent les copies d’un seul signal et affichent leur majorité réelle', () => {
+  const scene = createMultiplexingScene();
+  const unknown = scene.sample(32);
+  assert.equal(unknown.bundles.length, 18);
+  assert.ok(unknown.bundles.every(box => box.bit === null));
+  const frame = scene.sample(100), run = scene.scientific.runs[frame.cycle];
+  for (const box of frame.bundles) {
+    const values = box.role === 'input' ? Array(COPIES).fill(run.input[box.signal]) : run.layers[3].restored[box.signal];
+    const ones = values.reduce((sum, bit) => sum + bit, 0);
+    assert.equal(box.bit, ones === COPIES / 2 ? null : Number(ones > COPIES / 2));
+    assert.ok(box.sz > (COPIES - 1) * 1.08, 'les six copies sont contenues dans l’enveloppe');
+    assert.equal(box.progress, 1);
+  }
+});

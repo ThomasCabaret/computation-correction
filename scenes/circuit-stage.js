@@ -32,6 +32,10 @@ export class CircuitStage {
     this.renderer.setPixelRatio(1); this.renderer.setSize(1920, 1080, false);
     this.renderer.setClearColor(COLORS.background);
     this.scene = new THREE.Scene();
+    // Local +y follows the blueprint; rotate the complete circuit clockwise so
+    // its inputs are left and outputs right, including gate symbols and boxes.
+    this.content = new THREE.Group(); this.content.rotation.z = -Math.PI / 2;
+    this.scene.add(this.content);
     this.camera = new THREE.OrthographicCamera(-16, 16, 9, -9, 0.1, 200);
     this.scene.add(new THREE.AmbientLight('#ffffff', 2.2));
     const light = new THREE.DirectionalLight('#ffffff', 2.6);
@@ -56,10 +60,17 @@ export class CircuitStage {
     };
     this.slabMeshes = Array.from({ length: 8 }, () => {
       const mesh = new THREE.Mesh(this.geometries.box, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }));
-      mesh.renderOrder = -2; this.scene.add(mesh);
+      mesh.renderOrder = -2; this.content.add(mesh);
       const edges = new THREE.LineSegments(new THREE.EdgesGeometry(this.geometries.box),
         new THREE.LineBasicMaterial({ transparent: true, opacity: 0.15, depthWrite: false }));
-      this.scene.add(edges); return { mesh, edges };
+      this.content.add(edges); return { mesh, edges };
+    });
+    this.bundleMeshes = Array.from({ length: 18 }, () => {
+      const mesh = new THREE.Mesh(this.geometries.box, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }));
+      mesh.renderOrder = -1; this.content.add(mesh);
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(this.geometries.box),
+        new THREE.LineBasicMaterial({ transparent: true, depthWrite: false }));
+      this.content.add(edges); return { mesh, edges };
     });
     this.composite = document.createElement('canvas'); this.composite.width = 1920; this.composite.height = 1080;
     this.overlay = annotationCanvas.getContext('2d');
@@ -71,7 +82,7 @@ export class CircuitStage {
       const material = lit ? new THREE.MeshLambertMaterial(options) : new THREE.MeshBasicMaterial(options);
       const mesh = new THREE.InstancedMesh(geometry, material, capacity);
       mesh.count = 0; mesh.frustumCulled = false; mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      this.scene.add(mesh); return { mesh, count: 0, capacity };
+      this.content.add(mesh); return { mesh, count: 0, capacity };
     });
   }
 
@@ -148,6 +159,16 @@ export class CircuitStage {
       edges.position.copy(mesh.position); edges.scale.copy(mesh.scale);
       edges.material.color.set(box.kind === 'compute' ? '#8bb7c8' : '#81baa2'); edges.material.opacity = box.opacity * 0.2;
     });
+    this.bundleMeshes.forEach(({ mesh, edges }, i) => {
+      const box = frame.bundles[i]; mesh.visible = edges.visible = Boolean(box);
+      if (!box) return;
+      mesh.position.set(box.x, box.y, box.z); mesh.scale.set(box.sx, box.sy, box.sz);
+      this.color.copy(this.unknown);
+      if (box.bit !== null) this.color.lerp(this.bitColors[box.bit], box.progress);
+      mesh.material.color.copy(this.color); mesh.material.opacity = box.opacity * 0.16;
+      edges.position.copy(mesh.position); edges.scale.copy(mesh.scale);
+      edges.material.color.copy(this.color); edges.material.opacity = box.opacity * 0.43;
+    });
     for (const bins of Object.values(this.pools)) for (const pool of bins) {
       pool.mesh.count = pool.count;
       pool.mesh.instanceMatrix.needsUpdate = true;
@@ -155,11 +176,14 @@ export class CircuitStage {
     }
     this.renderer.render(this.scene, camera);
     this.overlay.clearRect(0, 0, 1920, 1080);
+    const screenX = point => new THREE.Vector3(...point).applyMatrix4(this.content.matrixWorld).project(camera).x;
     this.lastCounts = { copies: frame.copies, wires: frame.wires.length, gates: frame.gates.length,
       majorityGates: frame.gates.filter(g => g.type === 'MAJ').length,
       slabs: frame.slabs.length, focusWeight: frame.focusWeight, highlightedGates: frame.highlightedGates,
+      bundleBoxes: frame.bundles.length, bundleValues: frame.bundles.map(box => ({ role: box.role, signal: box.signal, bit: box.bit })),
+      inputScreenX: screenX(frame.inputPort), outputScreenX: screenX(frame.outputPort),
       probability: frame.probability, rawErrors: frame.rawErrors, restoredErrors: frame.restoredErrors,
-      decodedErrors: frame.decodedErrors, selectedBundle: frame.selectedBundle, textLabels: 0 };
+      decodedErrors: frame.decodedErrors, selectedBundle: frame.selectedBundle, selectedBundles: frame.selectedBundles, textLabels: 0 };
   }
 
   png() {
