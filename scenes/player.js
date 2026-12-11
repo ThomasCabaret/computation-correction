@@ -2,6 +2,7 @@ import { getScene, scenes } from './registry.js';
 import { VoxelStage } from './voxel-stage.js';
 import { CircuitStage } from './circuit-stage.js';
 import { ColonyStage } from './colony-stage.js';
+import { AsyncStage } from './async-stage.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -12,7 +13,7 @@ let playing = !params.has('paused'), annotations = !params.has('no-labels'), las
 let frame, stage;
 let rendererType = definition.renderer || 'voxel';
 function createStage() {
-  const Stage = definition.renderer === 'colonies' ? ColonyStage : definition.renderer === 'circuit' ? CircuitStage : VoxelStage;
+  const Stage = definition.renderer === 'asynchronous' ? AsyncStage : definition.renderer === 'colonies' ? ColonyStage : definition.renderer === 'circuit' ? CircuitStage : VoxelStage;
   return new Stage($('film-3d'), $('film-annotations'));
 }
 try { stage = createStage(); }

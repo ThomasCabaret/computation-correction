@@ -14,7 +14,7 @@ try {
   await page.goto(base);
   await page.locator('.card').last().waitFor();
   assert.equal(await page.locator('#simulation-cards .card').count(), 2);
-  assert.equal(await page.locator('#animation-cards .card').count(), 3);
+  assert.equal(await page.locator('#animation-cards .card').count(), animations.length);
   await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth === 800));
   assert.equal(await page.locator('canvas').count(), 0, 'aucune simulation ne tourne sur le tableau de bord');
   await mkdir('tmp/dashboard', { recursive: true });
@@ -55,5 +55,5 @@ try {
     assert.equal(response.status(), 200, path);
   }
   assert.deepEqual(errors, []);
-  console.log('PASS : catalogue, aperçus, mobile, liens aller-retour, lecture et plein écran des trois scènes, commande d’export et ressources locales.');
+  console.log('PASS : catalogue, aperçus, mobile, liens aller-retour, lecture et plein écran de chaque scène, commande d’export et ressources locales.');
 } finally { await browser.close(); }

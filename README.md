@@ -1,6 +1,6 @@
 # Calcul fiable — laboratoires interactifs
 
-Double-cliquer sur **`lancer_simulation.bat`**. Le navigateur ouvre le **tableau de bord**, point d’entrée commun aux deux simulations et aux trois scènes d’animation. Le seul prérequis est Node.js. Le lanceur installe les dépendances si nécessaire au premier lancement. Garder la console ouverte ; `Ctrl+C` arrête le serveur.
+Double-cliquer sur **`lancer_simulation.bat`**. Le navigateur ouvre le **tableau de bord**, point d’entrée commun aux deux simulations et aux quatre scènes d’animation. Le seul prérequis est Node.js. Le lanceur installe les dépendances si nécessaire au premier lancement. Garder la console ouverte ; `Ctrl+C` arrête le serveur.
 
 Depuis un terminal dans ce dossier :
 
@@ -180,10 +180,28 @@ Le tableau complet contient 40 colonnes et 24 lignes logiques, soit 160 × 96 mi
 
 Le motif macroscopique est calculé d’abord. L’habillage utilise un petit automate local à six états construit pour cette illustration : dans chaque groupe spatial de quatre cellules, un marqueur et trois nuances encodent une horloge de période quatre et un bit auxiliaire. Ce bit évolue selon la règle 30 pour animer la texture ; à chaque quatrième sous-pas, le bit logique suit la règle 110. La transition microscopique lit uniquement la ligne précédente dans un rayon de sept cellules, avec bords périodiques. Les tests vérifient que l’évolution ainsi obtenue correspond exactement aux blocs logiques 4 × 4.
 
-Il s’agit d’une **maquette de l’encodage en métacellules**, sans correction d’erreurs, universalité ou autosimulation hiérarchique de Gács. Le modèle et la palette sont dans `scenes/colonies-2d.js` ; le rendu Canvas 2D est dans `scenes/colony-stage.js`. Les deux autres scènes et les simulateurs restent disponibles.
+Il s’agit d’une **maquette de l’encodage en métacellules**, sans correction d’erreurs, universalité ou autosimulation hiérarchique de Gács. Le modèle et la palette sont dans `scenes/colonies-2d.js` ; le rendu Canvas 2D est dans `scenes/colony-stage.js`. Les autres scènes et les simulateurs restent disponibles.
 
 ```powershell
 npm run render -- --scene colonies-2d --fps 30
 ```
 
 Les images HD sont écrites dans `output/scenes/colonies-2d` ; les captures et retours arrière utilisent le même temps explicite que les autres scènes.
+
+### Un calcul sans horloge globale
+
+Ouvrir **http://127.0.0.1:8080/scenes.html?scene=asynchrone-2d**, ou choisir cette scène depuis le tableau de bord. Le film dure **60 secondes**, en 2D et sans texte incrusté. Les 64 cellules initiales sont visibles en haut, puis un gros plan montre une mise à jour, une tentative bloquée et la lecture d’une mémoire précédente. Le cadre s’élargit ensuite pour suivre un front irrégulier. Les carrés apparaissent entiers, colonne par colonne. La dernière valeur de chaque cellule reste vive, sa valeur précédente est atténuée, et les valeurs plus anciennes sont davantage grisées. Le contour vert trace le front courant. Pendant le gros plan, les trois valeurs effectivement lues sont encadrées en jaune ; le résultat est encadré en vert.
+
+Le mécanisme **marching soldiers** conserve, par cellule, un état courant, un état précédent et une phase modulo 3 : **12 états locaux** pour simuler un automate binaire. Initialement, les phases sont toutes à zéro. Une cellule n’avance pas si un voisin est en retard. Sinon, elle lit l’état courant des voisins de même phase et l’état précédent des voisins en avance, applique la règle 54, sauvegarde son ancienne valeur et incrémente sa phase. Les voisins restent ainsi séparés d’au plus un pas logique, même si le front entier peut présenter de grands écarts. Une activation suffisamment équitable est nécessaire à la progression ; une cellule jamais activée peut retenir ses voisines.
+
+Source du mécanisme : [Péter Gács, Deterministic computations whose history is independent of the order of asynchronous updating, section 3](https://www.cs.bu.edu/faculty/gacs/papers/commut.pdf). Cette scène traite des retards de mise à jour, sans introduire de fautes dans les valeurs.
+
+`async-simulation.js` calcule les transitions à partir des seuls trois champs locaux, avec bords périodiques. Les âges absolus et l’histoire dessinée servent uniquement à la présentation. Le calendrier contient cinq activations choisies pour le gros plan, puis des activations pseudo-aléatoires reproductibles. Une zone est volontairement moins souvent activée entre 24 et 34 secondes pour montrer l’attente locale ; elle reprend ensuite. L’histoire exacte de chaque colonne est vérifiée contre le calcul synchrone. Les anciennes cases du dessin sont des traces de visualisation : seule la précédente reste dans la mémoire de l’automate, pas toute la colonne.
+
+Le scénario est dans `scenes/asynchronous.js` ; son rendu Canvas est dans `scenes/async-stage.js`. Le lecteur, les chapitres, le plein écran et la capture HD sont partagés avec les autres scènes. Export :
+
+```powershell
+npm run render -- --scene asynchrone-2d --fps 30
+```
+
+Les PNG 1920 × 1080 sont écrits dans `output/scenes/asynchrone-2d`.

@@ -21,4 +21,8 @@ export const animations = [{
   id: 'colonies-2d', title: 'Métacellules · analogie 2D', duration: 60,
   format: '2D · règle 110 en tuiles 4 × 4', preview: 'colonies-2d',
   description: 'Découvrir un motif logique dans l’évolution de micro-états colorés. Une analogie visuelle des métacellules.',
+}, {
+  id: 'asynchrone-2d', title: 'Un calcul sans horloge globale', duration: 60,
+  format: '2D · règle 54 · horloges locales', preview: 'asynchrone-2d',
+  description: 'Un front irrégulier avance cellule par cellule. Une courte mémoire locale préserve le calcul synchrone.',
 }];

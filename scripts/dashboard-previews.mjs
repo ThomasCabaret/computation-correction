@@ -25,10 +25,10 @@ try {
   await page.evaluate(() => { volumeDemo.reset(); volumeDemo.step(8); });
   const volume = await page.locator('#volume').screenshot();
   await save('calcul-3d', `data:image/png;base64,${volume.toString('base64')}`);
-  for (const [id, time] of [['du-bit-au-volume', 32], ['von-neumann', 76], ['colonies-2d', 50]]) {
+  for (const [id, time] of [['du-bit-au-volume', 32], ['von-neumann', 76], ['colonies-2d', 50], ['asynchrone-2d', 34]]) {
     await page.goto(`${base}/scenes.html?scene=${id}&paused&clean`);
     await page.waitForFunction(() => window.scenePlayer);
     await save(id, await page.evaluate(t => { scenePlayer.seek(t); return scenePlayer.png(); }, time));
   }
-  console.log('5 aperçus créés dans assets/previews.');
+  console.log('Aperçus créés dans assets/previews.');
 } finally { await browser.close(); }
