@@ -10,7 +10,7 @@ PLAN PROVISOIRE - CALCUL FIABLE AVEC DES COMPOSANTS FAILLIBLES
 
 - Puis : borne suffisante de von Neumann (une construction fonctionne), suivie de la question inverse et d'une borne nécessaire dans le même modèle. Evans-Schulman : impossibilité au-delà de 14,64 % pour les portes à deux entrées. L'optimum est encadré, pas déterminé par ces deux résultats.
 
-- Suggestion à creuser : coût matériel de la fiabilité, surcoût logarithmique (Dobrushin-Ortyukov ; Gács-Gál). Comprendre précisément les hypothèses, les bornes et le rôle de l'encodage avant de décider de l'inclure.
+- Coût matériel et durée de vie (Dobrushin-Ortyukov 1977 ; Pippenger 1985) : **« Il existe des architectures pour lesquelles ajouter toujours la même quantité de composants suffit à multiplier chaque fois par dix la durée de fonctionnement fiable. »** À fonction et probabilité de succès fixées, sous un bruit suffisamment faible ; boucle sur les faisceaux encodés. Loi de dimensionnement de la durée garantie. Puis rappeler le résultat O(L log L) pour une fonction de taille variable.
 
 - Intermède historique, pistes à sélectionner : Moore et Shannon (1956), circuits fiables à partir de relais peu fiables ; Taylor (1968) et Kuznetsov (1973), stockage fiable à densité d'information positive ; Spielman (1996), calcul sur des données encodées.
 

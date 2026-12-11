@@ -1,8 +1,10 @@
 # Bibliographie — calcul fiable à partir de composants faillibles
 
-**24 PDF locaux vérifiés**. Les références sont classées selon les cinq thèmes de la bibliographie fournie. Les cinq PDF de la sélection initiale sont conservés sans modification.
+**25 PDF locaux vérifiés**. Les références sont classées selon les cinq thèmes de la bibliographie fournie. Les cinq PDF de la sélection initiale sont conservés sans modification.
 
 [Manifeste des sources et empreintes SHA-256](sources.json) · [Références BibTeX](references.bib) · [Notes de lecture initiales sur Toom et Gács](NOTES_TOOM_GACS.md)
+
+[Vérification : surcoût matériel et durée de fonctionnement fiable](NOTES_SURCOUT_DUREE_VIE.md) : propriété des modules de Pippenger, adaptation au calcul récurrent et formulation retenue pour l'épisode.
 
 Les liens **PDF local** ouvrent les fichiers téléchargés. Une notice en anglais peut proposer un PDF en russe : ces cinq cas sont signalés. Les prépublications, réimpressions et documents apparentés ne sont pas présentés comme des copies identiques aux éditions citées.
 
@@ -27,12 +29,15 @@ La copie locale de Gács 2001 est la **révision corrigée et renforcée de 2024
 | R. L. Dobrushin, S. I. Ortyukov (1977). **Lower Bound for the Redundancy of Self-Correcting Arrangements of Unreliable Functional Elements** — [source](https://www.mathnet.ru/eng/ppi1070) | [PDF local](04-circuits-restauration/Dobrushin_Ortyukov_1977_Lower_bound_redundancy_RU.pdf) — 8 p. | Article original en russe (Math-Net) ; le titre anglais est celui de la notice bibliographique |
 | R. L. Dobrushin, S. I. Ortyukov (1977). **Upper Bound on the Redundancy of Self-Correcting Arrangements of Unreliable Functional Elements** — [source](https://www.mathnet.ru/eng/ppi1095) | [PDF local](04-circuits-restauration/Dobrushin_Ortyukov_1977_Upper_bound_redundancy_RU.pdf) — 21 p. | Article original en russe (Math-Net) ; le titre anglais est celui de la notice bibliographique |
 | Nicholas Pippenger (1985). **On Networks of Noisy Gates** — [source](https://web.mit.edu/6.454/www/papers/pippenger.pdf) | [PDF local](04-circuits-restauration/Pippenger_1985_On_networks_of_noisy_gates.pdf) — 9 p. | FOCS 1985, pages 30–38 ; la bibliographie fournie indiquait 1990, mais le PDF cité est celui de 1985 |
+| Nicholas Pippenger (1990). **Developments in “The Synthesis of Reliable Organisms from Unreliable Components”** — [source](https://web.stanford.edu/class/cs379c/archive/2012/suggested_reading_list/supplements/documents/PippengerSPM-90.pdf) | [PDF local](04-circuits-restauration/Pippenger_1990_Developments_in_the_synthesis_of_reliable_organisms.pdf) — 8 p. PDF | Synthèse, Proceedings of Symposia in Pure Mathematics, volume 50, pages 311–324 ; scan de doubles pages |
 
 **Repères d’animation demandés pour von Neumann :** sections 9 et 10 (multiplexage, duplication, brassage et restauration), puis section 11 (topologie du brassage).
 
 **Moore–Shannon :** les deux parties sont présentes. La seconde a été extraite des pages PDF 846–862 du recueil *Claude Elwood Shannon: Collected Papers* (1993), correspondant aux pages imprimées 814–830. Le contenu des pages est conservé ; le recueil complet temporaire n’est pas inclus.
 
 **Correction bibliographique :** *On Networks of Noisy Gates* et le PDF MIT fourni correspondent à **FOCS 1985**, pages 30–38, DOI 10.1109/SFCS.1985.41. La date 1990 de la liste initiale ne correspond pas à ce fichier.
+
+La synthèse de **1990**, ajoutée le 11 décembre 2026, porte le titre **Developments in “The Synthesis of Reliable Organisms from Unreliable Components”**. Elle ne constitue pas une seconde version homonyme du texte FOCS 1985.
 
 ## 3. Toom : mémoire stable et calcul cellulaire 3D
 
@@ -81,4 +86,4 @@ Gray 2001 ; Pippenger 1988 ; Toom 1980 ; communication ITW 2007 de Chilappagari�
 
 ## Vérification
 
-Chaque PDF a été ouvert, ses pages comptées et sa page de titre inspectée visuellement. Les fichiers téléchargés sont conservés tels quels, sauf la seconde partie de Moore–Shannon, extraite explicitement d’un recueil. Les différences de pagination PDF / revue sont indiquées. Vérification initiale du dossier : 10 décembre 2026 ; ajout Polyanskiy–Wu vérifié le 11 décembre 2026.
+Chaque PDF a été ouvert, ses pages comptées et sa page de titre inspectée visuellement. Les fichiers téléchargés sont conservés tels quels, sauf la seconde partie de Moore–Shannon, extraite explicitement d’un recueil. Les différences de pagination PDF / revue sont indiquées. Vérification initiale du dossier : 10 décembre 2026 ; ajouts Polyanskiy–Wu et Pippenger 1990 vérifiés le 11 décembre 2026.
