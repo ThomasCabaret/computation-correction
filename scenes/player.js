@@ -3,6 +3,7 @@ import { VoxelStage } from './voxel-stage.js';
 import { CircuitStage } from './circuit-stage.js';
 import { ColonyStage } from './colony-stage.js';
 import { AsyncStage } from './async-stage.js';
+import { RecursiveStage } from './recursive-stage.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -13,7 +14,7 @@ let playing = !params.has('paused'), annotations = !params.has('no-labels'), las
 let frame, stage;
 let rendererType = definition.renderer || 'voxel';
 function createStage() {
-  const Stage = definition.renderer === 'asynchronous' ? AsyncStage : definition.renderer === 'colonies' ? ColonyStage : definition.renderer === 'circuit' ? CircuitStage : VoxelStage;
+  const Stage = definition.renderer === 'recursive' ? RecursiveStage : definition.renderer === 'asynchronous' ? AsyncStage : definition.renderer === 'colonies' ? ColonyStage : definition.renderer === 'circuit' ? CircuitStage : VoxelStage;
   return new Stage($('film-3d'), $('film-annotations'));
 }
 try { stage = createStage(); }
@@ -93,7 +94,7 @@ window.scenePlayer = {
   },
   inspect() {
     return { id: scene.id, time, duration: scene.duration, playing, annotations, chapter: frame.chapter, phase: frame.phase,
-      cycle: frame.cycle, rule: scene.metadata.rule, targetBit: frame.state?.[scene.metadata.target] ?? null,
+      cycle: frame.cycle, rule: scene.metadata.rule, looping: Boolean(scene.loop), targetBit: frame.state?.[scene.metadata.target] ?? null,
       highlights: frame.highlights.length, ...stage.inspect() };
   },
   png() { draw(); return stage.png(); },
@@ -101,8 +102,9 @@ window.scenePlayer = {
 
 function animate(stamp) {
   if (lastStamp !== undefined && playing && !document.hidden) {
-    time = Math.min(scene.duration, time + (stamp - lastStamp) / 1000);
-    if (time >= scene.duration) playing = false;
+    const next = time + (stamp - lastStamp) / 1000;
+    time = scene.loop ? next % scene.duration : Math.min(scene.duration, next);
+    if (!scene.loop && time >= scene.duration) playing = false;
     draw();
   }
   lastStamp = stamp; requestAnimationFrame(animate);

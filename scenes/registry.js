@@ -2,6 +2,7 @@ import { createBitToVolumeScene } from './bit-to-volume.js';
 import { createMultiplexingScene } from './multiplexing.js';
 import { createColonyScene } from './colonies-2d.js';
 import { createAsynchronousScene } from './asynchronous.js';
+import { createRecursiveScene } from './recursive-colonies.js';
 import { animations } from '../catalog.js';
 
 // Every scene owns its scientific data and its timeline. The player and renderer
@@ -11,6 +12,7 @@ const implementations = {
   'von-neumann': { renderer: 'circuit', create: createMultiplexingScene },
   'colonies-2d': { renderer: 'colonies', create: createColonyScene },
   'asynchrone-2d': { renderer: 'asynchronous', create: createAsynchronousScene },
+  'colonies-recursives': { renderer: 'recursive', create: createRecursiveScene },
 };
 export const scenes = animations.map(item => ({ ...item, ...implementations[item.id] }));
 

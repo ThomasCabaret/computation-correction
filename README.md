@@ -1,6 +1,6 @@
 # Calcul fiable — laboratoires interactifs
 
-Double-cliquer sur **`lancer_simulation.bat`**. Le navigateur ouvre le **tableau de bord**, point d’entrée commun aux deux simulations et aux quatre scènes d’animation. Le seul prérequis est Node.js. Le lanceur installe les dépendances si nécessaire au premier lancement. Garder la console ouverte ; `Ctrl+C` arrête le serveur.
+Double-cliquer sur **`lancer_simulation.bat`**. Le navigateur ouvre le **tableau de bord**, point d’entrée commun aux deux simulations et aux cinq scènes d’animation. Le seul prérequis est Node.js. Le lanceur installe les dépendances si nécessaire au premier lancement. Garder la console ouverte ; `Ctrl+C` arrête le serveur.
 
 Depuis un terminal dans ce dossier :
 
@@ -207,3 +207,19 @@ npm run render -- --scene asynchrone-2d --fps 30
 ```
 
 Les PNG 1920 × 1080 sont écrits dans `output/scenes/asynchrone-2d`.
+
+### Une émulation dans l’émulation : dézoom récursif
+
+Ouvrir **http://127.0.0.1:8080/scenes.html?scene=colonies-recursives**, ou choisir « Une émulation dans l’émulation » depuis le tableau de bord. Cette nouvelle scène ne remplace pas l’analogie 2D précédente. Elle comporte **quatre passages de 24 secondes**, soit 96 secondes exportables ; la lecture redémarre automatiquement à la fin pour poursuivre le dézoom. Les autres scènes gardent leur arrêt final.
+
+Le calcul semble se dérouler ligne par ligne pendant que le cadre prend du recul. À chaque passage, une tuile de **8 × 8** devient une cellule ; l’échelle spatiale et l’échelle temporelle changent ensemble d’un facteur huit. Les deux familles de trois couleurs restent bleues et ocres. Les contours des métatuiles apparaissent légèrement, puis un fondu remplace leur texture par les cellules du niveau supérieur. Le raccord de chaque passage est identique au pixel près à son départ : on retrouve le même motif et le même cadrage, un niveau plus haut. Aucun texte n’est incrusté.
+
+La construction est volontairement **illustrative**. Un petit motif provient de huit pas de la règle 54 ; un champ récursif le répète ou le complémente selon l’état parent. Le motif comporte 24 cases à 1 sur 64 : la famille majoritaire de chaque bloc restitue donc le bit parent. La superposition finale restaure le contraste et permet le raccord, comme autorisé pour cette analogie. L’ensemble n’est ni l’évolution d’un automate local d’autosimulation, ni une implémentation des colonies correctrices de Gács.
+
+Le générateur et les deux échelles sont dans `scenes/recursive-colonies.js` ; le rendu Canvas et le fondu sont dans `scenes/recursive-stage.js`. Le temps explicite permet de revenir à n’importe quelle frame sans changer l’image.
+
+```powershell
+npm run render -- --scene colonies-recursives --end 24 --fps 30
+```
+
+Cette commande exporte un passage complet en PNG 1920 × 1080 dans `output/scenes/colonies-recursives`. Sans `--end 24`, elle exporte les quatre passages. L’exporteur utilise une durée finie, même si le lecteur tourne en boucle.

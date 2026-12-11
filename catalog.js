@@ -25,4 +25,8 @@ export const animations = [{
   id: 'asynchrone-2d', title: 'Un calcul sans horloge globale', duration: 60,
   format: '2D · règle 54 · horloges locales', preview: 'asynchrone-2d',
   description: 'Un front irrégulier avance cellule par cellule. Une courte mémoire locale préserve le calcul synchrone.',
+}, {
+  id: 'colonies-recursives', title: 'Une émulation dans l’émulation', duration: 96,
+  format: '2D · dézoom récursif · lecture en boucle', preview: 'colonies-recursives',
+  description: 'Reculer dans l’espace et le temps, découvrir des métacellules, puis recommencer à l’échelle suivante.',
 }];
