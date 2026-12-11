@@ -1,6 +1,6 @@
 # Bibliographie — calcul fiable à partir de composants faillibles
 
-**23 PDF locaux vérifiés**, dont 18 ajoutés à la sélection initiale. Les références sont classées selon les cinq thèmes de la bibliographie fournie. Les cinq PDF déjà présents sont conservés sans modification.
+**24 PDF locaux vérifiés**. Les références sont classées selon les cinq thèmes de la bibliographie fournie. Les cinq PDF de la sélection initiale sont conservés sans modification.
 
 [Manifeste des sources et empreintes SHA-256](sources.json) · [Références BibTeX](references.bib) · [Notes de lecture initiales sur Toom et Gács](NOTES_TOOM_GACS.md)
 
@@ -56,6 +56,9 @@ La pagination de Toom 1980 varie selon les notices : **549–575** dans MathSciN
 | William Evans, Nicholas Pippenger (1998). **On the Maximum Tolerable Noise for Reliable Computation by Formulas** — [source](https://doi.org/10.1109/18.669417) | [PDF local](05-seuils-critiques/Evans_Pippenger_1998_Maximum_tolerable_noise.pdf) — 17 p. | Prépublication sur le site de William Evans (17 pages), correspondant à l’article de 1998 |
 | William S. Evans, Leonard J. Schulman (1999). **Signal Propagation and Noisy Circuits** — [source](https://users.cms.caltech.edu/~schulman/Papers/evansS99.pdf) | [PDF local](05-seuils-critiques/Evans_Schulman_1999_Signal_propagation_and_noisy_circuits.pdf) — 7 p. | Article de revue, copie hébergée par Leonard Schulman, 7 pages |
 | Falk Unger (2008). **Noise Threshold for Universality of Two-Input Gates** — [source](https://ir.cwi.nl/pub/13657) | [PDF local](05-seuils-critiques/Unger_2008_Noise_threshold_two_input_gates.pdf) — 7 p. | Version de 7 pages déposée au CWI ; pagination différente des 6 pages de la revue |
+| Yury Polyanskiy, Yihong Wu (2017). **Strong Data-Processing Inequalities for Channels and Bayesian Networks** — [publication](https://doi.org/10.1007/978-1-4939-7005-6_7), [arXiv](https://arxiv.org/abs/1508.06025v4) | [PDF local](05-seuils-critiques/Polyanskiy_Wu_2017_Strong_data_processing_inequalities_arxiv_2016.pdf) — 32 p. | Prépublication arXiv v4 du 28 juillet 2016 ; chapitre publié en 2017 dans Convexity and Concentration, volume 161, pages 211–249 |
+
+**Ajout du 11 décembre 2026 :** Polyanskiy–Wu complète Evans–Schulman par l’étude des inégalités fortes de traitement des données dans les canaux et réseaux bayésiens. La date 2017 désigne la publication ; le fichier téléchargé est explicitement la version arXiv de 2016. Les autres références nommées dans les nouvelles notes figurent déjà dans cet index. Le brainstorming de plan reste à discuter séparément.
 
 ## 5. Données encodées, densité positive et graphes expanseurs
 
@@ -78,4 +81,4 @@ Gray 2001 ; Pippenger 1988 ; Toom 1980 ; communication ITW 2007 de Chilappagari�
 
 ## Vérification
 
-Chaque PDF a été ouvert, ses pages comptées et sa page de titre inspectée visuellement. Les fichiers téléchargés sont conservés tels quels, sauf la seconde partie de Moore–Shannon, extraite explicitement d’un recueil. Les différences de pagination PDF / revue sont indiquées. Vérification du dossier : 10 décembre 2026.
+Chaque PDF a été ouvert, ses pages comptées et sa page de titre inspectée visuellement. Les fichiers téléchargés sont conservés tels quels, sauf la seconde partie de Moore–Shannon, extraite explicitement d’un recueil. Les différences de pagination PDF / revue sont indiquées. Vérification initiale du dossier : 10 décembre 2026 ; ajout Polyanskiy–Wu vérifié le 11 décembre 2026.

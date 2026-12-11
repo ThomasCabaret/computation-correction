@@ -1,7 +1,29 @@
 {
   "description": "Bibliographie locale : calcul fiable à partir de composants faillibles.",
-  "updated_on": "2026-12-10",
+  "updated_on": "2026-12-11",
   "documents": [
+    {
+      "id": "PolyanskiyWu2017",
+      "title": "Strong Data-Processing Inequalities for Channels and Bayesian Networks",
+      "authors": ["Yury Polyanskiy", "Yihong Wu"],
+      "publication_year": 2017,
+      "themes": ["seuils-critiques"],
+      "source_page": "https://arxiv.org/abs/1508.06025v4",
+      "publisher_page": "https://doi.org/10.1007/978-1-4939-7005-6_7",
+      "metadata_source": "https://dspace.mit.edu/entities/publication/47c8e0bc-4dff-436f-a2f4-e091e5095bf4",
+      "doi": "10.1007/978-1-4939-7005-6_7",
+      "publication": "Convexity and Concentration, The IMA Volumes in Mathematics and its Applications, volume 161, pages 211–249",
+      "downloaded_version": "Prépublication arXiv:1508.06025v4, 2016-07-28 ; distincte de la mise en page du chapitre publié en 2017",
+      "pdf_url": "https://arxiv.org/pdf/1508.06025v4",
+      "downloaded_on": "2026-12-11",
+      "local_file": "05-seuils-critiques/Polyanskiy_Wu_2017_Strong_data_processing_inequalities_arxiv_2016.pdf",
+      "pdf_pages": 32,
+      "bytes": 401591,
+      "sha256": "85b32f8645ab72dc69e09540bf9e2eda5757b724ed6d1ae3f1e7dbced02ac33b",
+      "language": "en",
+      "status": "downloaded",
+      "verification": {"pdf_opened": true, "title_page_visually_checked": true}
+    },
     {
       "id": "Gacs2021ToomProof",
       "title": "A new version of Toom's proof",
