@@ -179,6 +179,9 @@ export class CircuitStage {
     const screenX = point => new THREE.Vector3(...point).applyMatrix4(this.content.matrixWorld).project(camera).x;
     this.lastCounts = { copies: frame.copies, wires: frame.wires.length, gates: frame.gates.length,
       majorityGates: frame.gates.filter(g => g.type === 'MAJ').length,
+      visibleComputeGates: frame.gates.filter(g => g.type !== 'MAJ' && g.opacity === 1).length,
+      visibleComputeTypes: [...new Set(frame.gates.filter(g => g.type !== 'MAJ' && g.opacity === 1).map(g => g.type))],
+      wiringMix: frame.wiringMix,
       slabs: frame.slabs.length, focusWeight: frame.focusWeight, highlightedGates: frame.highlightedGates,
       bundleBoxes: frame.bundles.length, bundleValues: frame.bundles.map(box => ({ role: box.role, signal: box.signal, bit: box.bit })),
       inputScreenX: screenX(frame.inputPort), outputScreenX: screenX(frame.outputPort),

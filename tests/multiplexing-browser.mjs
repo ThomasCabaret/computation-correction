@@ -13,7 +13,7 @@ try {
   await page.waitForFunction(() => window.scenePlayer);
   await mkdir('tmp/multiplexing', { recursive: true });
   for (const [name, time] of [['circuit', 1], ['values', 10.5], ['positioning', 18], ['single-3d', 20], ['copies', 24], ['restoration', 32],
-    ['detail-before', 37.5], ['shuffle', 41], ['majority', 46], ['wide', 56], ['noisy', 71.5], ['final', 100]]) {
+    ['detail-regular', 35.9], ['detail-before', 37.5], ['compute-faults', 40], ['shuffle', 43.8], ['majority', 46], ['wide', 56], ['noisy', 71.5], ['final', 100]]) {
     const info = await page.evaluate(t => scenePlayer.seek(t), time);
     assert.equal(info.id, 'von-neumann'); assert.equal(info.width, 1920); assert.equal(info.height, 1080);
     assert.equal(info.textLabels, 0); assert.equal(info.playing, false);
@@ -26,8 +26,12 @@ try {
       assert.ok(info.bundleValues.every(box => box.bit === null), 'faisceaux gris avant la propagation');
     }
     if (time === 46) {
-      assert.deepEqual(info.selectedBundles.map(bundle => bundle.restored[0]).sort(), [0, 1]);
-      assert.ok(info.selectedBundles.every(bundle => bundle.raw.includes(0) && bundle.raw.includes(1)));
+      assert.equal(info.selectedBundles.length, 1);
+      assert.equal(info.selectedBundle.raw.filter(Boolean).length, 2);
+      assert.equal(info.selectedBundle.restored.filter(Boolean).length, 1);
+      assert.equal(info.visibleComputeGates, 6);
+      assert.equal(info.visibleComputeTypes.length, 1);
+      assert.equal(info.wiringMix, 1);
     }
     if (time === 100) assert.ok(info.bundleValues.some(box => box.bit === 1));
     const png = await page.evaluate(() => scenePlayer.png());

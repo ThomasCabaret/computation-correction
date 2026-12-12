@@ -65,8 +65,8 @@ test('la scène conserve les données lors des retours arrière et brasse seulem
   const { layer, signal } = scene.metadata.focus;
   const row = scene.scientific.demonstration.layers[layer];
   const correct = scene.scientific.demonstration.reference[layer + 1][signal];
-  assert.equal(row.raw[signal].filter(bit => bit !== correct).length, 1);
-  assert.ok(row.restored[signal].every(bit => bit === correct));
+  assert.equal(row.raw[signal].filter(bit => bit !== correct).length, 2);
+  assert.equal(row.restored[signal].filter(bit => bit !== correct).length, 1);
   const shuffled = scene.sample(41).wires.filter(wire => wire.role === 'shuffle');
   for (const wire of shuffled) assert.ok(wire.points.every(point => Math.abs(point[0] - wire.points[0][0]) < 0.4), 'aucune connexion vers un autre signal logique');
   assert.equal(scene.sample(0).copies, 1); assert.equal(scene.sample(24).copies, 6);
@@ -84,17 +84,36 @@ test('la caméra se place avec une seule épaisseur avant les copies en profonde
   assert.equal(scene.sample(31).inserted, 1);
 });
 
-test('le gros plan restaure deux valeurs différentes sans mélanger leurs faisceaux', () => {
+test('le gros plan isole un faisceau et conserve une erreur issue de deux entrées fautives', () => {
   const scene = createMultiplexingScene(), frame = scene.sample(46);
-  assert.equal(frame.selectedBundles.length, 2);
-  assert.deepEqual(frame.selectedBundles.map(bundle => bundle.restored[0]).sort(), [0, 1]);
+  assert.equal(frame.selectedBundles.length, 1);
   for (const bundle of frame.selectedBundles) {
     const expected = scene.scientific.demonstration.reference[bundle.layer + 1][bundle.signal];
-    assert.equal(bundle.raw.filter(bit => bit !== expected).length, 1);
-    assert.ok(bundle.restored.every(bit => bit === expected));
+    assert.equal(expected, 0);
+    assert.equal(bundle.raw.filter(bit => bit !== expected).length, 2);
+    assert.equal(bundle.restored.filter(bit => bit !== expected).length, 1);
+    const row = scene.scientific.demonstration.layers[bundle.layer];
+    const gate = CIRCUIT[bundle.layer][bundle.signal];
+    assert.ok(gate.inputs.every(source => row.before[source].every(bit => bit === scene.scientific.demonstration.reference[bundle.layer][source])));
+    assert.equal(row.computeFaults[bundle.signal].filter(Boolean).length, 2);
+    assert.ok(row.restorationFaults[bundle.signal].every(fault => !fault));
+    const badOutput = bundle.restored.findIndex(bit => bit !== expected);
+    const sources = scene.scientific.wiring[bundle.layer][bundle.signal][badOutput];
+    assert.equal(sources.filter(source => bundle.raw[source] !== expected).length, 2);
     const wires = frame.wires.filter(wire => wire.role === 'restored-output' && wire.layer === bundle.layer && wire.signal === bundle.signal);
     assert.equal(wires.length, COPIES);
-    assert.ok(wires.every(wire => wire.bit === expected && wire.progress === 1 && wire.opacity === 1));
+    assert.deepEqual(wires.map(wire => wire.bit), bundle.restored);
+    assert.ok(wires.every(wire => wire.progress === 1 && wire.opacity === 1));
+    assert.ok(frame.wires.filter(wire => wire.opacity > 0).every(wire => wire.layer === bundle.layer && wire.signal === bundle.signal));
+  }
+  assert.equal(frame.gates.filter(gate => gate.type !== 'MAJ' && gate.opacity === 1).length, COPIES);
+  assert.equal(new Set(frame.gates.filter(gate => gate.type !== 'MAJ' && gate.opacity === 1).map(gate => gate.type)).size, 1);
+  assert.equal(scene.sample(35).wiringMix, 0);
+  assert.equal(scene.sample(37.5).wiringMix, 0.5);
+  assert.equal(scene.sample(39).wiringMix, 1);
+  assert.ok(scene.sample(37.5).wires.filter(wire => wire.role === 'shuffle').every(wire => wire.progress === 0));
+  for (const wire of scene.sample(43).wires.filter(wire => wire.role === 'shuffle')) {
+    assert.ok(Math.abs(wire.points[0][2] + wire.sourceReplica * 1.08) < 1e-10);
   }
 });
 
