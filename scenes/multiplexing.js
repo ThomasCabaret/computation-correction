@@ -144,11 +144,14 @@ export function createMultiplexingScene() {
   const rowY = (layer, inserted) => 0.6 + layer * (2.45 + 3.0 * inserted);
   const pose = (target, offset, height) => ({ target, position: target.map((value, i) => value + offset[i]), height });
   const originalPose = pose([0, 4.1, 0], [0, 0, 32], 12.4);
-  const copiesPose = pose([0, 4.1, -2.7], [13, 9, 32], 14.4);
-  const widePose = pose([0, 10.1, -2.7], [13, 9, 32], 16.8);
+  // After the clockwise layout rotation, local -x is world up and local -y
+  // faces the inputs. View from that upper/input side so gates expose their
+  // top edges rather than reading as plates seen from underneath.
+  const copiesPose = pose([0, 4.1, -2.7], [-13, -9, 32], 14.4);
+  const widePose = pose([0, 10.1, -2.7], [-13, -9, 32], 16.8);
   const focusedY = rowY(focus.layer, 1);
   const focusX = focus.signals.reduce((sum, signal) => sum + positionX(signal, CIRCUIT[focus.layer].length), 0) / focus.signals.length;
-  const detailPose = pose([focusX, focusedY + 1.65, -2.7], [9, 4, 12], 7.2);
+  const detailPose = pose([focusX, focusedY + 1.65, -2.7], [-9, -4, 12], 7.2);
   const cameraBlend = (a, b, t) => ({ target: blend(a.target, b.target, t), position: blend(a.position, b.position, t), height: mix(a.height, b.height, t) });
   const horizontal = camera => ({ ...camera, target: [camera.target[1], -camera.target[0], camera.target[2]],
     position: [camera.position[1], -camera.position[0], camera.position[2]] });
@@ -168,7 +171,7 @@ export function createMultiplexingScene() {
       : cameraBlend(copiesPose, widePose, inserted);
     if (t >= 33 && t < 57) camera = cameraBlend(widePose, detailPose, focusWeight);
     if (t >= 57) {
-      camera = cameraBlend(widePose, pose([0, 10.1, -2.7], [10, 6, 35], 16.4), 0.42 * Math.sin((t - 57) / 43 * Math.PI));
+      camera = cameraBlend(widePose, pose([0, 10.1, -2.7], [-10, -6, 35], 16.4), 0.42 * Math.sin((t - 57) / 43 * Math.PI));
     }
     const waveIndex = t < 77 ? 0 : Math.min(runs.length - 1, 1 + Math.floor((t - 77) / 4));
     const run = runs[waveIndex];
