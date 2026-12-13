@@ -1,0 +1,50 @@
+name: Publier le labo sur GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      invitation:
+        description: Afficher la question avant d’ouvrir le labo
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - name: Préparer le labo avec invitation
+        if: inputs.invitation
+        run: npm run build:pages
+      - name: Préparer le labo en accès libre
+        if: ${{ !inputs.invitation }}
+        run: npm run build:pages -- --open
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: output/pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v5
+        id: deployment

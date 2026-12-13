@@ -15,6 +15,16 @@ Le tableau de bord sépare les expériences pilotables des scènes scriptées, a
 
 `catalog.js` centralise les titres, descriptions et durées pour le tableau de bord et le lecteur. Les aperçus sont des captures locales, sans moteur de simulation actif sur la page d’accueil. Pour les régénérer avec le serveur démarré : `npm run previews`. Le plan de l’épisode est dans `plan_episode.txt` ; les publications et leur index sont dans `publications/`.
 
+## GitHub Pages
+
+1. Sur GitHub, ouvrir **Settings → Pages**, puis choisir **GitHub Actions** comme **Source**.
+2. Dans **Actions**, ouvrir **Publier le labo sur GitHub Pages**, cliquer sur **Run workflow** et choisir la branche `main`. Laisser l’invitation cochée pour l’aperçu avant l’épisode. Pour passer en accès libre, relancer le déploiement avec l’invitation décochée.
+3. Après le déploiement, ouvrir **https://thomascabaret.github.io/computation-correction/**. Le lancement est manuel : un push ne redéploie pas le site.
+
+L’invitation demande le nom du projet avant d’afficher le tableau de bord, les simulations ou le lecteur. La réponse est mémorisée dans l’onglet le temps de la session. Ces pages demandent aux moteurs de ne pas les indexer. L’invitation est un filtre de visite : le contenu reste accessible dans le dépôt public.
+
+`npm run build:pages` génère le site dans `output/pages` avec Three.js inclus. Ajouter `-- --open` pour préparer la version en accès libre. L’export des séquences HD reste local.
+
 ## Mémoire 2D
 
 Une grille torique **8 × 8** mémorise initialement **0** (bleu) ; **1** est clair. À chaque cycle : majorité de **la cellule, son voisin nord et son voisin est**, calculée simultanément pour toutes les cellules depuis le même état, puis inversion indépendante de chaque bit avec probabilité `p`.

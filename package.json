@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node scripts/serve.mjs --open",
     "serve": "node scripts/serve.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
     "test": "node --test tests/*.test.mjs",
     "analyze": "node scripts/analyze-reliability.mjs",
     "render": "node scripts/render-scene.mjs",

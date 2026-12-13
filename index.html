@@ -10,15 +10,15 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Accueil du calcul fiable"><span class="brand-mark" aria-hidden="true">▦</span> CALCUL FIABLE</a>
+    <a class="brand" href="./" aria-label="Accueil du calcul fiable"><span class="brand-mark" aria-hidden="true">▦</span> CALCUL FIABLE</a>
     <nav aria-label="Sections du tableau de bord"><a href="#simulations">Simulations</a><a href="#animations">Animations</a><a href="#export">Export HD ↗</a></nav>
   </header>
   <main>
     <header class="intro">
-      <p class="eyebrow">ATELIER LOCAL / COMPOSANTS FAILLIBLES</p>
+      <p class="eyebrow">ATELIER / COMPOSANTS FAILLIBLES</p>
       <h1>Expérimenter.<br><span>Mettre en scène.</span></h1>
       <p class="lede">Les simulations pour explorer les mécanismes. Les animations pour les raconter.</p>
-      <div class="inventory"><span id="simulation-count"></span><span id="animation-count"></span><span class="local-dot">Tout fonctionne en local</span></div>
+      <div class="inventory"><span id="simulation-count"></span><span id="animation-count"></span><span class="local-dot">Calcul dans le navigateur</span></div>
     </header>
     <section id="simulations" aria-labelledby="simulations-title">
       <div class="section-heading"><div><p class="eyebrow">01 / EXPLORER</p><h2 id="simulations-title">Simulations</h2></div><p>Vitesse, bruit, perturbations : à vous de jouer.</p></div>
@@ -30,10 +30,10 @@
     </section>
     <section class="export-panel" id="export" aria-labelledby="export-title">
       <div><p class="eyebrow">03 / PRÉPARER LE MONTAGE</p><h2 id="export-title">Export en haute définition</h2><p>Les scènes s’exportent en séquences PNG 1920 × 1080, sans les commandes du lecteur. Une image seule se télécharge aussi avec « Image HD » dans le lecteur.</p><p class="muted">Pour un MP4, assembler ensuite les images avec FFmpeg. L’export MP4 direct depuis le navigateur reste à ajouter.</p></div>
-      <div class="export-tools"><label for="export-scene">Scène à exporter</label><select id="export-scene"></select><p class="command-help">Depuis un terminal dans le dossier du projet :</p><code id="export-command"></code><button id="copy-export" type="button">Copier la commande</button><span id="copy-status" role="status" aria-live="polite"></span><a class="text-link" href="/README.md" target="_blank" rel="noopener">Instructions et assemblage MP4 ↗</a></div>
+      <div class="export-tools"><label for="export-scene">Scène à exporter</label><select id="export-scene"></select><p class="command-help">Depuis un terminal dans le dossier du projet :</p><code id="export-command"></code><button id="copy-export" type="button">Copier la commande</button><span id="copy-status" role="status" aria-live="polite"></span><a class="text-link" href="./README.md" target="_blank" rel="noopener">Instructions et assemblage MP4 ↗</a></div>
     </section>
-    <footer><span>Notes de préparation</span><a href="/plan_episode.txt" target="_blank" rel="noopener">Plan de l’épisode ↗</a><a href="/publications/README.md" target="_blank" rel="noopener">Bibliographie et publications ↗</a></footer>
-    <noscript>Activez JavaScript pour afficher le catalogue. Accès direct : <a href="/memoire-2d.html">mémoire 2D</a>, <a href="/calcul-3d.html">calcul 3D</a>, <a href="/scenes.html">animations</a>.</noscript>
+    <footer><span>Notes de préparation</span><a href="./plan_episode.txt" target="_blank" rel="noopener">Plan de l’épisode ↗</a><a href="./publications/README.md" target="_blank" rel="noopener">Bibliographie et publications ↗</a></footer>
+    <noscript>Activez JavaScript pour afficher le catalogue. Accès direct : <a href="./memoire-2d.html">mémoire 2D</a>, <a href="./calcul-3d.html">calcul 3D</a>, <a href="./scenes.html">animations</a>.</noscript>
   </main>
   <script type="module" src="dashboard.js"></script>
 </body>

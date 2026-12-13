@@ -1,0 +1,66 @@
+.lab-entrance {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 6vw, 48px);
+  color-scheme: dark;
+  background: #101722;
+  color: #e8edf4;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+.lab-entrance form {
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  padding: clamp(24px, 6vw, 44px);
+  border: 1px solid #3b4e65;
+  border-radius: 12px;
+  background: #151f2d;
+}
+
+.lab-entrance label {
+  display: block;
+  margin-bottom: 20px;
+  font-size: clamp(22px, 5vw, 30px);
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.lab-entrance input,
+.lab-entrance button {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #526882;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.lab-entrance input {
+  background: #101722;
+  color: inherit;
+}
+
+.lab-entrance button {
+  border-color: #b7ead2;
+  background: #b7ead2;
+  color: #101722;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.lab-entrance :is(input, button):focus-visible {
+  outline: 2px solid #e8cc6f;
+  outline-offset: 3px;
+}
+
+#lab-feedback {
+  min-height: 1.5em;
+  margin: 8px 0;
+  color: #ffc4b6;
+}

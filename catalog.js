@@ -1,10 +1,10 @@
 // Lightweight catalogue shared by the dashboard and the scene registry.
 export const simulations = [{
-  id: 'memoire-2d', title: 'Mémoire de Toom', href: '/memoire-2d.html',
+  id: 'memoire-2d', title: 'Mémoire de Toom', href: './memoire-2d.html',
   format: '2D · grille torique 8 × 8', preview: 'memoire-2d',
   description: 'Peindre des défauts, régler le bruit et observer la réparation par la règle de majorité locale.',
 }, {
-  id: 'calcul-3d', title: 'Un volume qui calcule', href: '/calcul-3d.html',
+  id: 'calcul-3d', title: 'Un volume qui calcule', href: './calcul-3d.html',
   format: '3D · 48 mémoires de Toom', preview: 'calcul-3d',
   description: 'Explorer le calcul protégé, sélectionner une tranche et comparer les erreurs à la trajectoire idéale.',
 }];
