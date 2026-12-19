@@ -1,4 +1,5 @@
 import { createRandom } from '../simulation.js';
+import { boardTopology } from './board-topology.js';
 
 export const TURING_DURATION = 21;
 export const ARCHITECTURE_DURATION = 20;
@@ -138,18 +139,20 @@ export function createArchitectureScene() {
 export const CARD_COLUMNS = 15;
 export const CARD_ROWS = 10;
 
-export function componentHistory(faultDensity = 1) {
+export function componentHistory({ modern = false } = {}) {
   const random = createRandom(91637);
   const chips = Array.from({ length: CARD_COLUMNS * CARD_ROWS }, (_, index) => {
     const col = index % CARD_COLUMNS, row = Math.floor(index / CARD_COLUMNS);
     return { index, col, row, x: (col - (CARD_COLUMNS - 1) / 2) * 99,
       y: (row - (CARD_ROWS - 1) / 2) * 83, kind: Math.floor(random() * 4) };
   });
-  const connections = [];
+  const gridConnections = [];
   for (const chip of chips) {
-    if (chip.col + 1 < CARD_COLUMNS) connections.push([chip, chips[chip.index + 1]]);
-    if (chip.row + 1 < CARD_ROWS) connections.push([chip, chips[chip.index + CARD_COLUMNS]]);
+    if (chip.col + 1 < CARD_COLUMNS) gridConnections.push([chip, chips[chip.index + 1]]);
+    if (chip.row + 1 < CARD_ROWS) gridConnections.push([chip, chips[chip.index + CARD_COLUMNS]]);
   }
+  const { connections, exits } = modern ? boardTopology(chips, gridConnections) : { connections: gridConnections, exits: [] };
+  const faultDensity = modern ? 3 : 1;
   const pulses = [], faults = [];
   for (let start = -0.5; start < COMPONENTS_DURATION; start += 0.007 + 0.016 * random()) {
     const index = Math.floor(random() * connections.length);
@@ -162,12 +165,12 @@ export function componentHistory(faultDensity = 1) {
   // The first flashes are inside the close-up. Later faults span the card.
   faults.push({ index: 6 + 4 * CARD_COLUMNS, start: 4.52, end: 5.18 },
     { index: 8 + 5 * CARD_COLUMNS, start: 5.21, end: 5.87 });
-  return { chips, connections, pulses, faults };
+  return { chips, connections, exits, pulses, faults };
 }
 
 export function createComponentsScene({ style } = {}) {
   const modern = style === 'circuit-moderne';
-  const history = componentHistory(modern ? 3 : 1);
+  const history = componentHistory({ modern });
   return film('composants-faillibles', 'Des composants faillibles', COMPONENTS_DURATION, [
     [0, 'Des composants échangent des signaux'], [4.35, 'Des erreurs locales apparaissent'],
     [7, 'Dézoom sur la carte'], [17, 'L’ensemble continue de fonctionner'],

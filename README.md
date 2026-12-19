@@ -34,7 +34,7 @@ L’invitation demande le nom du projet avant d’afficher le tableau de bord, l
 - **Architecture de von Neumann** (`architecture-von-neumann`, 20 s). Un seul espace mémoire contient le programme et les données. Le processeur charge 7, ajoute 3, écrit 10 en mémoire et boucle. Le cadrage reste fixe pour permettre un recadrage au montage.
 - **Des composants faillibles** (`composants-faillibles`, 23 s). Le dézoom révèle les bords d’une carte de 15 × 10 composants. Les impulsions et les défauts transitoires illustrent le contraste entre l’activité locale et le fonctionnement d’ensemble, signalé par le contour vert.
 
-Le menu **Style** est disponible à côté de **Lecture**, y compris en plein écran. **Tour de contrôle** et **Circuit moderne** sont les styles affichés à l’ouverture de leurs vignettes. L’export PNG 1920 × 1080 suit le style par défaut de la scène, ou celui choisi avec `--style`.
+Le menu **Style** est disponible à côté de **Lecture**, y compris en plein écran. Les vignettes montrent les styles affichés à l’ouverture : **Palette années 80**, **Tour de contrôle**, **Plan technique** et **Circuit moderne**. L’export PNG 1920 × 1080 suit le style par défaut de la scène, ou celui choisi avec `--style`.
 
 ```powershell
 npm run render -- --scene machine-turing --style retro-80 --fps 30

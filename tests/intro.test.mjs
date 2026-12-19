@@ -3,7 +3,7 @@ import test from 'node:test';
 import { getScene } from '../scenes/registry.js';
 import { architectureHistory, turingHistory } from '../scenes/intro-scenes.js';
 import { additionHistory } from '../scenes/terminal-addition.js';
-import { modernWiring } from '../scenes/modern-wiring.js';
+import { BOARD_H, BOARD_W, modernWiring } from '../scenes/modern-wiring.js';
 
 test('la bande de la machine s’arrête sur le résultat de Brady', () => {
   const history = turingHistory();
@@ -75,37 +75,68 @@ test('la tour de contrôle avance ses automates et conserve le détail lors d’
   assert.deepEqual(scene.sample(5), earlier);
 });
 
-test('la carte moderne garde ses impulsions et révèle le résultat en un flash', () => {
+test('la carte moderne envoie ses impulsions sur ses connexions et révèle le résultat en un flash', () => {
   const { create } = getScene('composants-faillibles');
   const original = create().sample(20.25);
   const modern = create({ style: 'circuit-moderne' });
   const ending = modern.sample(20.25);
   assert.deepEqual(ending.layout.chips, original.layout.chips);
-  assert.deepEqual(ending.pulses, original.pulses);
+  assert.ok(ending.pulses.length > 0);
+  assert.ok(ending.layout.pulses.every(pulse => ending.layout.connections[pulse.index]));
   assert.ok(ending.layout.faults.length > original.layout.faults.length * 2);
   assert.equal(modern.sample(17.44).glow, 0);
   assert.equal(modern.sample(17.6).glow, 1);
   assert.ok(ending.faults.length > 0);
 });
 
-test('chaque broche de la carte moderne rejoint une piste, et chaque piste rejoint une broche ou un via', () => {
-  const { layout } = getScene('composants-faillibles').create().sample(0);
-  const { footprints, traces, vias, paths, reverse } = modernWiring(layout);
-  const pads = footprints.flatMap(footprint => footprint.pads.flat());
-  const padTips = new Set(pads.map(pad => String(pad.tip)));
-  const terminals = new Set([...padTips, ...vias.map(String)]);
+test('les boîtiers sont orientés par un graphe connecté de degré deux à quatre', () => {
+  const { layout } = getScene('composants-faillibles').create({ style: 'circuit-moderne' }).sample(0);
+  const { footprints, paths, reverse } = modernWiring(layout);
+  const neighbors = layout.chips.map(() => []);
+  const directions = layout.chips.map(() => new Set());
+  assert.equal(paths.length, layout.connections.length);
+  for (const [i, [a, b]] of layout.connections.entries()) {
+    const sideA = a.row === b.row ? 1 : 2, sideB = (sideA + 2) % 4;
+    neighbors[a.index].push(b.index);
+    neighbors[b.index].push(a.index);
+    directions[a.index].add(sideA);
+    directions[b.index].add(sideB);
+    const first = footprints[a.index].pads[sideA], second = footprints[b.index].pads[sideB];
+    assert.ok(first.length > 0);
+    assert.equal(first.length, second.length);
+    assert.deepEqual(paths[i].points[0], first[Math.floor(first.length / 2)].tip);
+    assert.deepEqual(paths[i].points.at(-1), second[Math.floor(second.length / 2)].tip);
+    assert.deepEqual(reverse[i].points, paths[i].points.toReversed());
+  }
+  assert.deepEqual(new Set(neighbors.map(adjacent => adjacent.length)), new Set([2, 3, 4]));
+  const reached = new Set([0]);
+  for (const index of reached) for (const neighbor of neighbors[index]) reached.add(neighbor);
+  assert.equal(reached.size, layout.chips.length);
+  for (const { chip, side } of layout.exits) directions[chip.index].add(side);
+  const patterns = directions.map(sides => [...sides].sort().join(''));
+  for (const pattern of ['01', '02', '13', '012', '013', '023', '123', '0123']) assert.ok(patterns.includes(pattern));
+  for (const [i, part] of footprints.entries()) {
+    const sides = part.pads.flatMap((pads, side) => pads.length ? [side] : []);
+    assert.deepEqual(sides.join(''), patterns[i]);
+  }
+});
+
+test('les pistes relient des broches et seuls les départs du pourtour finissent au bord', () => {
+  const { layout } = getScene('composants-faillibles').create({ style: 'circuit-moderne' }).sample(0);
+  const { footprints, traces, edgeTraces } = modernWiring(layout);
+  const padTips = new Set(footprints.flatMap(footprint => footprint.pads.flat().map(pad => String(pad.tip))));
   const endpoints = new Set();
   for (const { points } of traces) {
     const start = String(points[0]), end = String(points.at(-1));
-    assert.ok(terminals.has(start) && terminals.has(end));
-    assert.ok(padTips.has(start) || padTips.has(end));
+    assert.ok(padTips.has(start) && padTips.has(end));
     endpoints.add(start).add(end);
   }
-  assert.ok([...padTips].every(tip => endpoints.has(tip)));
-  assert.equal(footprints.find(part => part.type === 'transistor').pads.flat().length, 3);
-  assert.equal(footprints.find(part => part.type === 'rectifier').pads.flat().length, 4);
-  assert.equal(paths.length, layout.connections.length);
-  for (const [i, path] of paths.entries()) {
-    assert.deepEqual(reverse[i]?.points, path?.points.toReversed());
+  assert.ok(edgeTraces.length > 0);
+  for (const { points, axis } of edgeTraces) {
+    const start = String(points[0]);
+    assert.ok(padTips.has(start) && !endpoints.has(start));
+    assert.equal(Math.abs(points.at(-1)[axis]), (axis === 0 ? BOARD_W : BOARD_H) / 2);
+    endpoints.add(start);
   }
+  assert.deepEqual(endpoints, padTips);
 });

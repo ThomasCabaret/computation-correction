@@ -1,8 +1,6 @@
 import { smooth } from './intro-scenes.js';
 import { WIDTH, HEIGHT, box, lamp, pulse, radial, trace } from './intro-graphics.js';
-import { modernWiring } from './modern-wiring.js';
-
-const BOARD_W = 1602, BOARD_H = 899;
+import { BOARD_W, BOARD_H, modernWiring } from './modern-wiring.js';
 
 function aluminum(ctx, x, y, width, height, ridged = false) {
   box(ctx, x + 1.4, y + 2.4, width, height, 0, '#060a12');
@@ -37,7 +35,7 @@ function packageBody(ctx, { x, y, width, height, turn, type }) {
   const l = -width / 2, t = -height / 2;
   ctx.save();
   ctx.translate(x, y);
-  if (turn) ctx.rotate(Math.PI / 2);
+  ctx.rotate(turn * Math.PI / 2);
   box(ctx, l + 1.5, t + 2.7, width, height, 2, '#050711');
   if (type === 'passive') {
     box(ctx, l, t, width, height, 1.8, '#b8c5cb', '#e4eff3', .8);
@@ -71,6 +69,10 @@ function packageBody(ctx, { x, y, width, height, turn, type }) {
     trace(ctx, [[-15, 0], [-10, 0]], '#98bce0', 1);
     trace(ctx, [[1, 0], [10, 0]], '#98bce0', 1);
     lamp(ctx, 10, 0, '#7ab3df', 1.75);
+  } else if (type === 'coupler') {
+    box(ctx, -8, -8, 16, 16, 2, '#364b65', '#6885a4', .75);
+    trace(ctx, [[0, -6.5], [0, -2], [2, 0], [6.5, 0]], '#c6d9e8', 2);
+    lamp(ctx, 0, -6.5, '#acc7db', 1.25);
   } else {
     box(ctx, -6.5, -8.5, 13, 3.6, 1, '#8799b0', '#c4d6e4', .55);
     box(ctx, -8, .5, 16, 5.8, 1.6, '#151b25', '#526984', .6);
@@ -79,7 +81,21 @@ function packageBody(ctx, { x, y, width, height, turn, type }) {
   ctx.restore();
 }
 
-function boardSurface(ctx, { footprints, traces, vias }) {
+function edgeFeed(ctx, { points, axis }) {
+  const start = points[0][axis], end = points.at(-1)[axis];
+  const gradient = (opaque, clear) => {
+    const color = axis === 0 ? ctx.createLinearGradient(start, 0, end, 0) : ctx.createLinearGradient(0, start, 0, end);
+    color.addColorStop(0, opaque);
+    color.addColorStop(.46, opaque);
+    color.addColorStop(1, clear);
+    return color;
+  };
+  trace(ctx, points, gradient('#081629', '#08162900'), 5.8);
+  trace(ctx, points, gradient('#18519aaf', '#18519a00'), 3.2);
+  trace(ctx, points, gradient('#379df9', '#379df900'), 1.4);
+}
+
+function boardSurface(ctx, { footprints, traces, edgeTraces }) {
   const l = -BOARD_W / 2, t = -BOARD_H / 2;
   const ground = ctx.createLinearGradient(l, t, -l, -t);
   ground.addColorStop(0, '#10172a');
@@ -95,10 +111,7 @@ function boardSurface(ctx, { footprints, traces, vias }) {
     trace(ctx, points, '#18519aaf', active ? 3.2 : 2.55);
     trace(ctx, points, active ? '#379df9' : '#548fc6', active ? 1.4 : 1);
   }
-  for (const [x, y] of vias) {
-    lamp(ctx, x, y, '#5e9dd5', 1.45);
-    lamp(ctx, x, y, '#0a192d', .68);
-  }
+  for (const lead of edgeTraces) edgeFeed(ctx, lead);
   for (const part of footprints) {
     contacts(ctx, part);
     packageBody(ctx, part);
@@ -131,13 +144,12 @@ export function modernBoard(ctx, frame, cache) {
   ctx.drawImage(surface, -BOARD_W / 2 - 16, -BOARD_H / 2 - 16, BOARD_W + 32, BOARD_H + 32);
   for (const event of frame.pulses) {
     const path = (event.reverse ? reverse : paths)[event.index];
-    if (!path) continue;
     const progress = (frame.time - event.start) / (event.end - event.start);
     pulse(ctx, path, progress, { color: event.tint === 'warm' ? '#7a8eff' : '#35caff', radius: 3.2, spacing: .25 });
   }
   for (const fault of frame.faults) {
     const { x, y, width, height, turn } = footprints[fault.index];
-    const w = turn ? height : width, h = turn ? width : height;
+    const w = turn % 2 ? height : width, h = turn % 2 ? width : height;
     const progress = (frame.time - fault.start) / (fault.end - fault.start);
     ctx.save();
     ctx.globalAlpha = smooth(progress / .07) * (1 - smooth((progress - .38) / .62));

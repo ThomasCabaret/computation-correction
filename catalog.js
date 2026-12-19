@@ -32,7 +32,7 @@ export const animations = [{
 }, {
   id: 'machine-turing', title: 'Machine de Turing', duration: 21,
   format: 'Introduction · bande et transitions', preview: 'machine-turing',
-  styles: [{ id: 'original', title: 'Original' }, { id: 'retro-80', title: 'Palette années 80' }],
+  styles: [{ id: 'retro-80', title: 'Palette années 80' }, { id: 'original', title: 'Original' }],
   description: 'Suivre la tête de lecture, les écritures sur la bande et les règles qui commandent ses déplacements.',
 }, {
   id: 'automate-terminal', title: 'Automates cellulaires', duration: 20,
@@ -42,7 +42,7 @@ export const animations = [{
 }, {
   id: 'architecture-von-neumann', title: 'Architecture de von Neumann', duration: 20,
   format: 'Introduction · programme enregistré', preview: 'architecture-von-neumann',
-  styles: [{ id: 'original', title: 'Original' }, { id: 'plan-technique', title: 'Plan technique' }],
+  styles: [{ id: 'plan-technique', title: 'Plan technique' }, { id: 'original', title: 'Original' }],
   description: 'Suivre les instructions et les données entre une mémoire commune, les registres et l’unité de calcul.',
 }, {
   id: 'composants-faillibles', title: 'Des composants faillibles', duration: 23,

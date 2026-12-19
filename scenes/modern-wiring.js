@@ -1,22 +1,35 @@
 import { route } from './intro-graphics.js';
 
+export const BOARD_W = 1602;
+export const BOARD_H = 899;
+
 const SIDES = [
   { axis: 1, sign: -1 }, { axis: 0, sign: 1 }, { axis: 1, sign: 1 }, { axis: 0, sign: -1 },
 ];
 const PACKAGES = {
-  processor: { width: 52, height: 45, leads: [[-14, 0, 14], [-12, 0, 12], [-14, 0, 14], [-12, 0, 12]] },
-  logic: { width: 51, height: 29, leads: [[-16, -5, 5, 16], [], [-16, -5, 5, 16], []] },
-  rectifier: { width: 35, height: 25, leads: [[], [-7, 7], [], [-7, 7]] },
-  driver: { width: 39, height: 21, leads: [[-12, 0, 12], [], [-8, 8], []] },
-  transistor: { width: 33, height: 21, leads: [[0], [], [-9, 9], []] },
-  passive: { width: 30, height: 14, leads: [[], [0], [], [0]] },
+  processor: { width: 52, height: 45 },
+  logic: { width: 49, height: 31 },
+  rectifier: { width: 35, height: 28 },
+  driver: { width: 39, height: 25 },
+  transistor: { width: 34, height: 24 },
+  coupler: { width: 23, height: 23 },
+  passive: { width: 30, height: 14 },
 };
 
-function packageKind({ kind, index }) {
-  if (kind === 0) return 'processor';
-  if (kind === 1) return 'logic';
-  if (kind === 2) return index % 3 === 0 ? 'driver' : 'rectifier';
-  return index % 4 === 0 ? 'passive' : 'transistor';
+function packageFor(chip, ports) {
+  const degree = ports.filter(Boolean).length;
+  if (degree === 4) {
+    const type = chip.kind === 1 ? 'logic' : chip.kind === 3 ? 'rectifier' : 'processor';
+    return { type, turn: (chip.row + chip.col) % 2 };
+  }
+  if (degree === 3) {
+    // Both three-sided bodies face north, east and south in their local coordinates.
+    return { type: chip.kind === 2 ? 'driver' : 'transistor', turn: (ports.indexOf(0) + 1) % 4 };
+  }
+  if (ports[0] && ports[2]) return { type: 'passive', turn: 1 };
+  if (ports[1] && ports[3]) return { type: 'passive', turn: 0 };
+  const turn = ports.findIndex((port, side) => port && ports[(side + 1) % 4]);
+  return { type: 'coupler', turn };
 }
 
 function onSide({ x, y }, side, distance, offset) {
@@ -24,90 +37,84 @@ function onSide({ x, y }, side, distance, offset) {
   return axis === 0 ? [x + sign * distance, y + offset] : [x + offset, y + sign * distance];
 }
 
-function footprint(chip) {
-  const type = packageKind(chip);
-  const { width, height, leads } = PACKAGES[type];
-  const turn = type !== 'processor' && (chip.col + 3 * chip.row) % 4 < 2;
-  const pads = SIDES.map(() => []);
-  for (const [side, offsets] of leads.entries()) {
-    const worldSide = (side + Number(turn)) % SIDES.length;
-    const depth = (side % 2 ? width : height) / 2;
-    for (const offset of offsets) {
-      const tangent = turn && side % 2 ? -offset : offset;
-      pads[worldSide].push({
-        offset: tangent, depth: depth + 5.5,
-        heel: onSide(chip, worldSide, depth - .6, tangent),
-        tip: onSide(chip, worldSide, depth + 5.5, tangent),
-      });
-    }
-    pads[worldSide].sort((a, b) => a.offset - b.offset);
-  }
-  return { ...chip, type, width, height, turn, pads };
-}
-
-function fanOut(chip, side, laneCount, bias) {
-  const pads = chip.pads[side];
-  const laneForPad = new Map(pads.map((pad, i) => [
-    Math.round((i + 1) * (laneCount + 1) / (pads.length + 1) - 1), pad,
-  ]));
-  const depth = SIDES[side].axis === 0 ? 39.5 : 33.5;
-  return Array.from({ length: laneCount }, (_, i) => {
-    const offset = (i - (laneCount - 1) / 2) * 3.2 + bias;
-    const junction = onSide(chip, side, depth, offset);
-    const pad = laneForPad.get(i);
-    if (pad) {
-      const bend = onSide(chip, side, pad.depth + 1.5, pad.offset);
-      return { points: [pad.tip, bend, junction], pad };
-    }
-    const via = onSide(chip, side, depth - 3.5, offset);
-    return { points: [via, junction], via };
+function footprint(part, lanes) {
+  const { width, height } = PACKAGES[part.type];
+  const w = part.turn % 2 ? height : width, h = part.turn % 2 ? width : height;
+  const pads = lanes.map((count, side) => {
+    const depth = (side % 2 ? w : h) / 2;
+    return Array.from({ length: count }, (_, i) => {
+      const offset = (i - (count - 1) / 2) * 11;
+      return {
+        offset, depth: depth + 5.5,
+        heel: onSide(part, side, depth - .6, offset),
+        tip: onSide(part, side, depth + 5.5, offset),
+      };
+    });
   });
+  return { ...part, width, height, pads };
 }
 
-export function modernWiring({ chips, connections }) {
-  const footprints = chips.map(footprint);
-  const used = footprints.map(() => new Set());
-  const traces = [], vias = [], paths = [], reverse = [];
-  for (const [a, b] of connections) {
-    const horizontal = a.row === b.row;
-    const sideA = horizontal ? 1 : 2, sideB = (sideA + 2) % SIDES.length;
-    const first = footprints[a.index], second = footprints[b.index];
-    const laneCount = Math.max(first.pads[sideA].length, second.pads[sideB].length);
-    if (laneCount === 0) {
-      paths.push(null);
-      reverse.push(null);
-      continue;
+function fanOut(part, side, lane, bias) {
+  const pads = part.pads[side], pad = pads[lane];
+  const offset = (lane - (pads.length - 1) / 2) * 3.2;
+  const depth = SIDES[side].axis === 0 ? 39.5 : 33.5;
+  const bend = onSide(part, side, pad.depth + 1.5, pad.offset);
+  return [pad.tip, bend, onSide(part, side, depth, offset + bias)];
+}
+
+function acceptsBundle(part) {
+  return part.type === 'processor' || part.type === 'logic';
+}
+
+export function modernWiring({ chips, connections, exits }) {
+  const lanes = chips.map(() => [0, 0, 0, 0]);
+  const edges = connections.map(([a, b]) => {
+    const sideA = a.row === b.row ? 1 : 2, sideB = (sideA + 2) % 4;
+    lanes[a.index][sideA] = lanes[b.index][sideB] = 1;
+    return { a, b, sideA, sideB };
+  });
+  for (const { chip, side } of exits) lanes[chip.index][side] = 1;
+  const parts = chips.map(chip => ({ ...chip, ...packageFor(chip, lanes[chip.index]) }));
+
+  // Neighbors agree on the number of copper lanes before either package gets its pins.
+  for (const { a, b, sideA, sideB } of edges) {
+    if (acceptsBundle(parts[a.index]) && acceptsBundle(parts[b.index])) {
+      lanes[a.index][sideA] = lanes[b.index][sideB] = 2 + (a.index + b.kind) % 2;
     }
-    const bias = (horizontal ? a.row : a.col) % 2 ? -2.6 : 2.6;
-    const start = fanOut(first, sideA, laneCount, bias);
-    const end = fanOut(second, sideB, laneCount, -bias);
-    used[a.index].add(sideA);
-    used[b.index].add(sideB);
-    let active = Math.floor(laneCount / 2);
-    const connected = start.findIndex((lane, i) => lane.pad && end[i].pad);
-    if (connected !== -1) active = connected;
-    for (const [i, lane] of start.entries()) {
-      const destination = end[i];
-      const points = [...lane.points, ...destination.points.toReversed()];
-      traces.push({ points, active: i === active });
-      if (lane.via) vias.push(lane.via);
-      if (destination.via) vias.push(destination.via);
-      if (i === active) {
+  }
+  for (const { chip, side } of exits) {
+    if (acceptsBundle(parts[chip.index])) lanes[chip.index][side] = 3;
+  }
+
+  const footprints = parts.map(part => footprint(part, lanes[part.index]));
+  const traces = [], paths = [], reverse = [];
+  for (const { a, b, sideA, sideB } of edges) {
+    const first = footprints[a.index], second = footprints[b.index];
+    const laneCount = lanes[a.index][sideA], activeLane = Math.floor(laneCount / 2);
+    const bias = (sideA === 1 ? a.row : a.col) % 2 ? -2.6 : 2.6;
+    for (let lane = 0; lane < laneCount; lane++) {
+      const start = fanOut(first, sideA, lane, bias);
+      const end = fanOut(second, sideB, lane, -bias);
+      const points = [...start, ...end.toReversed()];
+      const active = lane === activeLane;
+      traces.push({ points, active });
+      if (active) {
         paths.push(route(points));
         reverse.push(route(points.toReversed()));
       }
     }
   }
-  // Edge pins also leave the package on copper, then drop to an inner layer.
-  for (const chip of footprints) {
-    for (const [side, pads] of chip.pads.entries()) {
-      if (used[chip.index].has(side) || !pads.length) continue;
-      for (const pad of pads) {
-        const via = onSide(chip, side, pad.depth + 6, pad.offset * .73);
-        vias.push(via);
-        traces.push({ points: [pad.tip, via], active: false });
-      }
+
+  const edgeTraces = [];
+  for (const { chip, side } of exits) {
+    const part = footprints[chip.index], { axis, sign } = SIDES[side];
+    const depth = axis === 0 ? BOARD_W / 2 - sign * chip.x : BOARD_H / 2 - sign * chip.y;
+    const count = lanes[chip.index][side];
+    for (let lane = 0; lane < count; lane++) {
+      const offset = lane - (count - 1) / 2;
+      const end = onSide(part, side, depth, offset * 2.25);
+      edgeTraces.push({ points: [...fanOut(part, side, lane, 0), end], axis });
     }
   }
-  return { footprints, traces, vias, paths, reverse };
+  return { footprints, traces, edgeTraces, paths, reverse };
 }
