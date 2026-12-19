@@ -83,7 +83,7 @@ try {
     await page.getByRole('link', { name: '← Tableau de bord', exact: true }).click();
     await page.locator('.card').last().waitFor();
   }
-  for (const path of ['README.md', 'plan_episode.txt', 'publications/README.md']) {
+  for (const path of ['README.md', 'user/plan_episode.txt', 'publications/README.md']) {
     assert.equal((await page.request.get(base + path)).status(), 200, path);
   }
   assert.deepEqual(errors, []);

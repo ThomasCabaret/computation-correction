@@ -12,7 +12,7 @@ const pages = ['index.html', 'memoire-2d.html', 'calcul-3d.html', 'scenes.html']
 const resources = [
   'app.js', 'async-simulation.js', 'catalog.js', 'dashboard.css', 'dashboard.js',
   'simulation.js', 'style.css', 'volume-simulation.js', 'volume.css', 'volume.js',
-  'assets/previews', 'scenes', 'README.md', 'plan_episode.txt', 'publications',
+  'assets/previews', 'scenes', 'README.md', 'user/plan_episode.txt', 'publications',
   'notice_calcul_fiable_toom_3d_topologies.pdf',
 ];
 const threeFiles = [

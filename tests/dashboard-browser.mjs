@@ -50,7 +50,7 @@ try {
     await page.getByRole('link', { name: '← Tableau de bord', exact: true }).click();
     await page.locator('.card').last().waitFor();
   }
-  for (const path of ['/plan_episode.txt', '/publications/README.md', '/README.md', '/publications/01-memoire-toom/Gacs_2021_A_new_version_of_Tooms_proof.pdf']) {
+  for (const path of ['/user/plan_episode.txt', '/publications/README.md', '/README.md', '/publications/01-memoire-toom/Gacs_2021_A_new_version_of_Tooms_proof.pdf']) {
     const response = await page.request.get(`${base}${path}`);
     assert.equal(response.status(), 200, path);
   }

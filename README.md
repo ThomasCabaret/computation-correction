@@ -13,7 +13,9 @@ Adresse à conserver : **[tableau de bord local](http://127.0.0.1:8080/)**. Les 
 
 Le tableau de bord sépare les expériences pilotables des scènes scriptées, avec un aperçu de chacune. Les animations s’ouvrent en pause dans le lecteur ; **Lecture** démarre la scène, **Plein écran** isole le film. La rubrique **Export HD** fournit la commande d’export PNG de chaque scène en 1920 × 1080 à 30 images/s. Le MP4 s’assemble ensuite avec FFmpeg ; l’export MP4 direct depuis le navigateur n’est pas encore implémenté.
 
-`catalog.js` centralise les titres, descriptions et durées pour le tableau de bord et le lecteur. Les aperçus sont des captures locales, sans moteur de simulation actif sur la page d’accueil. Pour les régénérer avec le serveur démarré : `npm run previews`. Le plan de l’épisode est dans `plan_episode.txt` ; les publications et leur index sont dans `publications/`.
+`catalog.js` centralise les titres, descriptions et durées pour le tableau de bord et le lecteur. Les aperçus sont des captures locales, sans moteur de simulation actif sur la page d’accueil. Pour les régénérer avec le serveur démarré : `npm run previews`.
+
+Le dossier `user/` rassemble les fichiers de préparation de l’épisode, dont le [plan](user/plan_episode.txt), le [script en cours](user/ScriptSave.txt) et les images de référence. Les publications et leur index sont dans `publications/`.
 
 ## GitHub Pages
 
