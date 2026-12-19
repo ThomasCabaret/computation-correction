@@ -60,6 +60,20 @@ test('les deux additions calculent localement un nouveau bit par cycle', () => {
   }
 });
 
+test('la tour de contrôle avance ses automates et conserve le détail lors d’un retour arrière', () => {
+  const scene = getScene('automate-terminal').create({ style: 'monitoring' });
+  const earlier = scene.sample(5);
+  const later = scene.sample(scene.duration);
+  assert.equal(earlier.tapes.length, 3);
+  assert.ok(later.tapes.every((tape, i) => tape.step > earlier.tapes[i].step && tape.rows[tape.step]));
+  assert.notDeepEqual(later.wave.grid, scene.sample(scene.duration - 1 / 9).wave.grid);
+  assert.notDeepEqual(later.brain.grid, earlier.brain.grid);
+  assert.notDeepEqual(later.ant.grid, earlier.ant.grid);
+  assert.ok(later.detail.x + later.detail.width <= later.wave.width);
+  assert.ok(later.detail.y + later.detail.height <= later.wave.height);
+  assert.deepEqual(scene.sample(5), earlier);
+});
+
 test('la carte moderne garde ses impulsions et révèle le résultat en un flash', () => {
   const { create } = getScene('composants-faillibles');
   const original = create().sample(20.25);

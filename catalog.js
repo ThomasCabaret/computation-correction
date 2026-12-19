@@ -35,9 +35,10 @@ export const animations = [{
   styles: [{ id: 'original', title: 'Original' }, { id: 'retro-80', title: 'Palette années 80' }],
   description: 'Suivre la tête de lecture, les écritures sur la bande et les règles qui commandent ses déplacements.',
 }, {
-  id: 'automate-terminal', title: 'Automate cellulaire · additions binaires', duration: 20,
-  format: 'Introduction · calcul local en parallèle', preview: 'automate-terminal',
-  description: 'Deux additions binaires progressent côte à côte, au rythme des retenues transmises entre cellules voisines.',
+  id: 'automate-terminal', title: 'Automates cellulaires', duration: 20,
+  format: 'Introduction · automates 1D et 2D', preview: 'automate-terminal',
+  styles: [{ id: 'original', title: 'Terminal · additions binaires' }, { id: 'monitoring', title: 'Tour de contrôle' }],
+  description: 'Suivre deux additions binaires ou observer six automates en parallèle dans la tour de contrôle.',
 }, {
   id: 'architecture-von-neumann', title: 'Architecture de von Neumann', duration: 20,
   format: 'Introduction · programme enregistré', preview: 'architecture-von-neumann',

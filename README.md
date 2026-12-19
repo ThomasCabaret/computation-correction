@@ -30,14 +30,15 @@ L’invitation demande le nom du projet avant d’afficher le tableau de bord, l
 ## Les scènes d’introduction
 
 - **Machine de Turing** (`machine-turing`, 21 s). La tête suit les huit transitions du [*busy beaver* à quatre états de Brady](https://bbchallenge.org/~pascal.michel/bbc.html). Sur la bande vierge, la machine s’arrête après 107 pas. La ligne active de la table indique l’état courant et le symbole lu, puis le symbole écrit, le sens et l’état suivant.
-- **Automate cellulaire · additions binaires** (`automate-terminal`, 20 s). Deux additions progressent en parallèle. Chaque cellule attend la retenue de sa voisine de droite, puis produit son bit de somme et sa propre retenue.
+- **Automates cellulaires** (`automate-terminal`, 20 s). Le terminal déroule deux additions binaires en parallèle. Le style **Tour de contrôle** montre les règles 30, 54 et 90, un milieu excitable avec un détail en relief, la fourmi de Langton et Brian’s Brain.
 - **Architecture de von Neumann** (`architecture-von-neumann`, 20 s). Un seul espace mémoire contient le programme et les données. Le processeur charge 7, ajoute 3, écrit 10 en mémoire et boucle. Le cadrage reste fixe pour permettre un recadrage au montage.
 - **Des composants faillibles** (`composants-faillibles`, 23 s). Le dézoom révèle les bords d’une carte de 15 × 10 composants. Les impulsions et les défauts transitoires illustrent le contraste entre l’activité locale et le fonctionnement d’ensemble, signalé par le contour vert.
 
-Le menu **Style** est disponible à côté de **Lecture**, y compris en plein écran. Les variantes des trois scènes existantes s’exportent en PNG 1920 × 1080 avec `--style`.
+Le menu **Style** est disponible à côté de **Lecture**, y compris en plein écran. Les variantes s’exportent en PNG 1920 × 1080 avec `--style`.
 
 ```powershell
 npm run render -- --scene machine-turing --style retro-80 --fps 30
+npm run render -- --scene automate-terminal --style monitoring --fps 30
 npm run render -- --scene architecture-von-neumann --style plan-technique --fps 30
 npm run render -- --scene composants-faillibles --style circuit-moderne --fps 30
 ```

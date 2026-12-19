@@ -52,6 +52,7 @@ try {
       assert.equal(variant.style, alternate);
       assert.equal(variant.time, 5);
       assert.equal(variant.playing, false);
+      assert.equal(await page.locator('#chapter option:checked').textContent(), variant.chapter);
       assert.equal(new URL(page.url()).searchParams.get('style'), alternate);
       assert.notEqual(await page.evaluate(() => scenePlayer.png()), originalFrame);
       await page.locator('#fullscreen-controls #play').click();

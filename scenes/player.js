@@ -79,6 +79,7 @@ $('style-select').addEventListener('change', event => {
   scene = definition.create({ style });
   lastStamp = undefined;
   updateLocation();
+  populateChapters();
   draw();
 });
 $('scene-select').addEventListener('change', event => {

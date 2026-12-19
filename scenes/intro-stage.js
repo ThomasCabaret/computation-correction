@@ -2,6 +2,7 @@ import { program, smooth, turingRules } from './intro-scenes.js';
 import { WIDTH, HEIGHT, INK, DIM, MINT, AMBER, box, trace, label, radial, lamp, route, pulse } from './intro-graphics.js';
 import { retroTuring, technicalArchitecture } from './intro-variants.js';
 import { terminalAddition } from './terminal-stage.js';
+import { automataMonitor } from './monitor-stage.js';
 import { modernBoard } from './modern-board.js';
 
 function background(ctx) {
@@ -288,6 +289,7 @@ export class IntroStage {
     if (style === 'retro-80') retroTuring(ctx, frame);
     else if (style === 'plan-technique') technicalArchitecture(ctx, frame);
     else if (style === 'circuit-moderne') modernBoard(ctx, frame, this.cache);
+    else if (style === 'monitoring') automataMonitor(ctx, frame);
     else if (frame.kind === 'automate-terminal') terminalAddition(ctx, frame);
     else {
       ctx.drawImage(this.backdrop, 0, 0);

@@ -167,7 +167,7 @@ export function componentHistory(faultDensity = 1) {
 
 export function createComponentsScene({ style } = {}) {
   const modern = style === 'circuit-moderne';
-  const history = componentHistory(modern ? 2.4 : 1);
+  const history = componentHistory(modern ? 3 : 1);
   return film('composants-faillibles', 'Des composants faillibles', COMPONENTS_DURATION, [
     [0, 'Des composants échangent des signaux'], [4.35, 'Des erreurs locales apparaissent'],
     [7, 'Dézoom sur la carte'], [17, 'L’ensemble continue de fonctionner'],
