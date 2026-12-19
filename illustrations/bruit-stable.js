@@ -1,12 +1,10 @@
+import { chip, DOT, INK, LINE, path, RED } from './clipart.js';
+
 const WIDTH = 1920;
 const HEIGHT = 1080;
 const DOTS = 24;
 const ROWS = [188, 430, 672, 914];
 const RECOVERY_ROWS = [172, 278, 384, 490, 596, 702, 808, 914];
-const INK = '#161e29';
-const LINE = '#344b60';
-const DOT = '#66849a';
-const RED = '#d54b52';
 
 const corrected = {
   id: 'avec-correction',
@@ -32,10 +30,6 @@ const recovery = {
     [4, 8, 15, 20],
   ],
 };
-
-function path(d, width, color = LINE) {
-  return `<path d="${d}" stroke="${color}" stroke-width="${width}"/>`;
-}
 
 function heading(x, title) {
   return `<text x="${x}" y="96" font-size="35" font-weight="650" text-anchor="middle">${title}</text>`;
@@ -65,17 +59,8 @@ function arrow(x, top, bottom) {
 
 function circuit(x, incoming, outgoing) {
   const y = (incoming + outgoing) / 2;
-  const body = 'M -48 -30 h 96 a 5 5 0 0 1 5 5 v 50 a 5 5 0 0 1 -5 5 h -96 a 5 5 0 0 1 -5 -5 v -50 a 5 5 0 0 1 5 -5 Z';
-  const pins = 'M -53 -13 h -9 m 9 13 h -9 m 9 13 h -9 M 53 -13 h 9 m -9 13 h 9 m -9 13 h 9';
-  const traces = 'M -25 -11 h 12 l 12 11 h 26 M -25 11 h 12 l 12 -11';
   return `${arrow(x, incoming + 41, y - 41)}
-    <g transform="translate(${x} ${y})" aria-label="Passage dans le circuit">
-      ${path(body + ' ' + pins, 3.2, INK)}
-      ${path(traces, 2.5)}
-      <g fill="${DOT}" stroke="${LINE}" stroke-width="1.5">
-        <circle cx="-25" cy="-11" r="3.7"/><circle cx="-25" cy="11" r="3.7"/><circle cx="25" r="3.7"/>
-      </g>
-    </g>
+    ${chip(x, y, 1, 'Passage dans le circuit')}
     ${arrow(x, y + 40, outgoing - 39)}`;
 }
 

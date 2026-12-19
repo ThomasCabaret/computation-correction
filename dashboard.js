@@ -15,8 +15,8 @@ function card(item, type) {
     link.href = `./illustrations.html?id=${item.id}`;
     link.classList.add('illustration-card');
     preview = svgUrl(item.render(item.previewSlide ?? item.slides.at(-1).number, { thumbnail: true }));
-    format = 'Incrustation · cadre HD';
-    badge = `${item.slides.length} planches`;
+    format = item.format ?? 'Incrustation · cadre HD';
+    badge = item.slides.length === 1 ? '1 planche' : `${item.slides.length} planches`;
     action = 'Ouvrir les planches';
   } else {
     link.href = item.href;

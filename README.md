@@ -19,6 +19,8 @@ Le dossier `user/` rassemble les fichiers de préparation de l’épisode, dont 
 
 La section **Illustrations** contient les planches fixes pour le montage. Ouvrir [Le bruit au fil des cycles](http://127.0.0.1:8080/illustrations.html?id=bruit-stable), choisir une planche, puis télécharger son **SVG éditable** ou son **PNG transparent** en 1920 × 1080. La comparaison et la résorption d’un pic de bruit partagent le même cadrage avec la moitié gauche libre pour la caméra.
 
+La planche [Durée de vie du calcul](http://127.0.0.1:8080/illustrations.html?id=duree-de-vie) accompagne le passage filmé en plan serré. Les deux colonnes tiennent dans les quarts extérieurs du cadre.
+
 ## GitHub Pages
 
 1. Sur GitHub, ouvrir **Settings → Pages**, puis choisir **GitHub Actions** comme **Source**.

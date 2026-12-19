@@ -11,7 +11,8 @@ let current;
 
 document.getElementById('illustration-title').textContent = illustration.title;
 document.title = `${illustration.title} — Calcul fiable`;
-for (const slide of illustration.slides) {
+preview.closest('figure').dataset.framing = illustration.framing ?? 'wide';
+for (const slide of illustration.slides.length > 1 ? illustration.slides : []) {
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = slide.title;

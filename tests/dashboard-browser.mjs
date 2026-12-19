@@ -5,6 +5,32 @@ import { animations, defaultAnimationStyle } from '../catalog.js';
 import { illustrations } from '../illustrations/catalog.js';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:8080';
+async function downloadIllustration(page, format) {
+  const control = format === 'svg'
+    ? page.getByRole('link', { name: 'SVG éditable' })
+    : page.getByRole('button', { name: 'PNG transparent' });
+  const [download] = await Promise.all([page.waitForEvent('download'), control.click()]);
+  const path = `tmp/dashboard/illustrations/${download.suggestedFilename()}`;
+  await download.saveAs(path);
+  return readFile(path);
+}
+
+async function pngInk(page, png, spans) {
+  return page.evaluate(async ({ data, spans }) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${data}`;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(image, 0, 0);
+    const ink = spans.map(([x, width]) => ctx.getImageData(x, 0, width, canvas.height)
+      .data.some((value, i) => i % 4 === 3 && value > 0));
+    return { width: canvas.width, height: canvas.height, ink };
+  }, { data: png.toString('base64'), spans });
+}
+
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, permissions: ['clipboard-read', 'clipboard-write'] });
@@ -40,12 +66,7 @@ try {
   for (const { number, title } of slides) {
     await page.getByRole('button', { name: title, exact: true }).click();
     assert.equal(new URL(page.url()).searchParams.get('slide'), String(number));
-    const [svg] = await Promise.all([
-      page.waitForEvent('download'), page.getByRole('link', { name: 'SVG éditable' }).click(),
-    ]);
-    const svgPath = `tmp/dashboard/illustrations/${svg.suggestedFilename()}`;
-    await svg.saveAs(svgPath);
-    const vector = await readFile(svgPath, 'utf8');
+    const vector = (await downloadIllustration(page, 'svg')).toString('utf8');
     const groups = await page.evaluate(source => {
       const svg = new DOMParser().parseFromString(source, 'image/svg+xml');
       const stable = svg.getElementById('avec-correction');
@@ -71,28 +92,25 @@ try {
       assert.equal(groups.circuits, 0);
     }
 
-    const [png] = await Promise.all([
-      page.waitForEvent('download'), page.getByRole('button', { name: 'PNG transparent' }).click(),
-    ]);
-    const pngPath = `tmp/dashboard/illustrations/${png.suggestedFilename()}`;
-    await png.saveAs(pngPath);
-    const alpha = await page.evaluate(async data => {
-      const image = new Image();
-      image.src = `data:image/png;base64,${data}`;
-      await image.decode();
-      const canvas = document.createElement('canvas');
-      canvas.width = image.naturalWidth;
-      canvas.height = image.naturalHeight;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(image, 0, 0);
-      const inRegion = (x, width) => ctx.getImageData(x, 0, width, canvas.height)
-        .data.some((value, i) => i % 4 === 3 && value > 0);
-      return { width: canvas.width, height: canvas.height, left: inRegion(0, 960),
-        corrected: inRegion(960, 450), comparison: inRegion(1410, 510) };
-    }, (await readFile(pngPath)).toString('base64'));
-    assert.deepEqual(alpha, { width: 1920, height: 1080, left: false, corrected: true, comparison: number > 1 });
+    const alpha = await pngInk(page, await downloadIllustration(page, 'png'), [[0, 960], [960, 450], [1410, 510]]);
+    assert.deepEqual(alpha, { width: 1920, height: 1080, ink: [false, true, number > 1] });
     await page.locator('.illustration-frame').screenshot({ path: `tmp/dashboard/illustration-${number}.png` });
   }
+  await page.getByRole('link', { name: '← Tableau de bord', exact: true }).click();
+  await page.locator('.card').last().waitFor();
+  await page.locator('[data-id="duree-de-vie"]').click();
+  await page.getByRole('heading', { name: 'Durée de vie du calcul' }).waitFor();
+  assert.equal(await page.locator('.illustration-frame').getAttribute('data-framing'), 'close');
+  const lifetime = (await downloadIllustration(page, 'svg')).toString('utf8');
+  const counts = await page.evaluate(source => {
+    const svg = new DOMParser().parseFromString(source, 'image/svg+xml');
+    const gauges = [...svg.querySelectorAll('#fiabilite rect[fill]')].map(bar => Number(bar.getAttribute('width')));
+    return { chips: svg.querySelectorAll('#redondance g[aria-label="Composant"]').length, ratio: gauges[0] / gauges[1] };
+  }, lifetime);
+  assert.deepEqual(counts, { chips: 6, ratio: 2 });
+  const closeAlpha = await pngInk(page, await downloadIllustration(page, 'png'), [[0, 480], [480, 960], [1440, 480]]);
+  assert.deepEqual(closeAlpha, { width: 1920, height: 1080, ink: [true, false, true] });
+  await page.locator('.illustration-frame').screenshot({ path: 'tmp/dashboard/illustration-duree-de-vie.png' });
   await page.getByRole('link', { name: '← Tableau de bord', exact: true }).click();
   await page.locator('.card').last().waitFor();
   for (const [id, api] of [['memoire-2d', 'toomDemo'], ['calcul-3d', 'volumeDemo']]) {
