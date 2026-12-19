@@ -15,6 +15,14 @@ button.primary { color: #14251e; background: #b7ead2; border-color: #b7ead2; min
 button:hover { filter: brightness(1.15); }
 button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #e8cc6f; outline-offset: 3px; }
 label { display: flex; align-items: center; gap: 5px; color: #a7b9cc; }
+#playback-controls, #fullscreen-controls { display: flex; align-items: center; gap: 10px; }
+#style-control[hidden], #fullscreen-controls[hidden] { display: none; }
+#fullscreen-controls {
+  position: absolute; right: 16px; top: 16px; padding: 8px; border-radius: 6px;
+  background: #101722ed; font-size: 13px;
+}
+#fullscreen-controls.playing:not(:hover, :has(:focus-visible)) { opacity: 0; }
+#player.clean #fullscreen-controls { display: none; }
 input { accent-color: #a6cde2; cursor: pointer; }
 .timeline-row { display: flex; gap: 16px; align-items: center; margin-top: 12px; }
 .timeline-row output { min-width: 88px; color: #a7b9cc; font-variant-numeric: tabular-nums; }

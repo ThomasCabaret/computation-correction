@@ -32,14 +32,21 @@ export const animations = [{
 }, {
   id: 'machine-turing', title: 'Machine de Turing', duration: 21,
   format: 'Introduction · bande et transitions', preview: 'machine-turing',
+  styles: [{ id: 'original', title: 'Original' }, { id: 'retro-80', title: 'Palette années 80' }],
   description: 'Suivre la tête de lecture, les écritures sur la bande et les règles qui commandent ses déplacements.',
+}, {
+  id: 'automate-terminal', title: 'Automate cellulaire · additions binaires', duration: 20,
+  format: 'Introduction · calcul local en parallèle', preview: 'automate-terminal',
+  description: 'Deux additions binaires progressent côte à côte, au rythme des retenues transmises entre cellules voisines.',
 }, {
   id: 'architecture-von-neumann', title: 'Architecture de von Neumann', duration: 20,
   format: 'Introduction · programme enregistré', preview: 'architecture-von-neumann',
+  styles: [{ id: 'original', title: 'Original' }, { id: 'plan-technique', title: 'Plan technique' }],
   description: 'Suivre les instructions et les données entre une mémoire commune, les registres et l’unité de calcul.',
 }, {
   id: 'composants-faillibles', title: 'Des composants faillibles', duration: 23,
   format: 'Introduction · carte de 150 composants', preview: 'composants-faillibles',
+  styles: [{ id: 'original', title: 'Original' }, { id: 'circuit-moderne', title: 'Circuit moderne' }],
   description: 'Prendre du recul sur une carte animée par ses signaux, où les défauts locaux apparaissent en rouge.',
 }, {
   id: 'cerveau', title: 'Quel est ce réseau ?', duration: 44,

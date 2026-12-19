@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { getScene } from '../scenes/registry.js';
 import { architectureHistory, turingHistory } from '../scenes/intro-scenes.js';
+import { additionHistory } from '../scenes/terminal-addition.js';
 
 test('la bande de la machine s’arrête sur le résultat de Brady', () => {
   const history = turingHistory();
@@ -44,4 +45,30 @@ test('le dézoom cadre la carte finie alors que des défauts restent visibles', 
   assert.ok(ending.faults.length > 0);
   assert.ok(ending.pulses.length > 0);
   assert.deepEqual(scene.sample(21), ending);
+});
+
+test('les deux additions calculent localement un nouveau bit par cycle', () => {
+  const history = additionHistory();
+  for (const [cycle, blocks] of history.entries()) {
+    for (const cells of blocks) {
+      assert.equal(cells.filter(cell => cell.sum !== null).length, cycle);
+    }
+  }
+  for (const cells of history.at(-1)) {
+    const read = key => parseInt(cells.map(cell => cell[key]).join(''), 2);
+    assert.equal(read('sum'), read('a') + read('b'));
+  }
+});
+
+test('la carte moderne garde ses impulsions et révèle le résultat en un flash', () => {
+  const { create } = getScene('composants-faillibles');
+  const original = create().sample(20.25);
+  const modern = create({ style: 'circuit-moderne' });
+  const ending = modern.sample(20.25);
+  assert.deepEqual(ending.layout.chips, original.layout.chips);
+  assert.deepEqual(ending.pulses, original.pulses);
+  assert.ok(ending.layout.faults.length > original.layout.faults.length * 2);
+  assert.equal(modern.sample(17.44).glow, 0);
+  assert.equal(modern.sample(17.6).glow, 1);
+  assert.ok(ending.faults.length > 0);
 });

@@ -10,7 +10,8 @@ import { BrainStage } from './brain-stage.js';
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 let definition = getScene(params.get('scene'));
-let scene = definition.create();
+let style = definition.styles?.find(item => item.id === params.get('style'))?.id || 'original';
+let scene = definition.create({ style });
 let time = Math.max(0, Math.min(scene.duration, Number(params.get('t')) || 0));
 let playing = !params.has('paused'), annotations = !params.has('no-labels'), lastStamp;
 let frame, stage;
@@ -38,10 +39,23 @@ function populateChapters() {
   for (const chapter of scene.chapters) $('chapter').add(new Option(chapter.title, chapter.time));
   $('timeline').max = scene.duration;
 }
+function populateStyles() {
+  $('style-control').hidden = !definition.styles;
+  $('style-select').replaceChildren(...(definition.styles || []).map(item => new Option(item.title, item.id)));
+  $('style-select').value = style;
+}
+function updateLocation() {
+  const url = new URL(location.href);
+  url.searchParams.set('scene', definition.id);
+  if (style === 'original') url.searchParams.delete('style');
+  else url.searchParams.set('style', style);
+  history.replaceState(null, '', url);
+}
 function draw() {
-  frame = scene.sample(time); stage.render(frame, annotations);
+  frame = scene.sample(time); stage.render(frame, annotations, style);
   $('timeline').value = time; $('time').textContent = `${clock(time)} / ${clock(scene.duration)}`;
   $('play').textContent = playing ? 'Pause' : 'Lecture';
+  $('fullscreen-controls').classList.toggle('playing', playing);
   const chapter = scene.chapters.filter(item => item.time <= time).at(-1);
   $('chapter').value = chapter.time;
 }
@@ -60,17 +74,25 @@ $('restart').addEventListener('click', () => { time = 0; playing = true; lastSta
 $('timeline').addEventListener('input', event => seek(event.target.value));
 $('chapter').addEventListener('change', event => seek(event.target.value));
 $('annotations').addEventListener('change', event => { annotations = event.target.checked; draw(); });
+$('style-select').addEventListener('change', event => {
+  style = event.target.value;
+  scene = definition.create({ style });
+  lastStamp = undefined;
+  updateLocation();
+  draw();
+});
 $('scene-select').addEventListener('change', event => {
-  definition = getScene(event.target.value); scene = definition.create(); time = 0; playing = true; lastStamp = undefined;
+  definition = getScene(event.target.value); style = 'original'; scene = definition.create({ style });
+  time = 0; playing = !definition.styles; lastStamp = undefined;
   const nextType = definition.renderer || 'voxel';
   if (nextType !== rendererType) {
     stage.dispose(); stage = createStage(); rendererType = nextType;
   }
-  populateChapters(); draw();
-  const url = new URL(location.href); url.searchParams.set('scene', definition.id); history.replaceState(null, '', url);
+  populateChapters(); populateStyles(); updateLocation(); draw();
 });
 $('capture').addEventListener('click', () => {
-  const link = document.createElement('a'); link.download = `${scene.id}-${String(Math.round(time * scene.fps)).padStart(6, '0')}.png`;
+  const name = style === 'original' ? scene.id : `${scene.id}-${style}`;
+  const link = document.createElement('a'); link.download = `${name}-${String(Math.round(time * scene.fps)).padStart(6, '0')}.png`;
   link.href = stage.png(); link.click();
 });
 function fullscreen() {
@@ -78,6 +100,13 @@ function fullscreen() {
   action.catch(() => {});
 }
 $('fullscreen').addEventListener('click', fullscreen);
+document.addEventListener('fullscreenchange', () => {
+  const showControls = document.fullscreenElement === $('film') && Boolean(definition.styles);
+  const overlay = $('fullscreen-controls');
+  const host = showControls ? overlay : $('playback-controls');
+  host.append($('style-control'), $('play'));
+  overlay.hidden = !showControls;
+});
 $('hide-ui').addEventListener('click', () => setClean(true));
 $('film').addEventListener('pointermove', () => { if (!params.has('clean') && !document.fullscreenElement) setClean(false); });
 document.addEventListener('keydown', event => {
@@ -99,7 +128,7 @@ window.scenePlayer = {
     seek(index / fps); return this.inspect();
   },
   inspect() {
-    return { id: scene.id, time, duration: scene.duration, playing, annotations, chapter: frame.chapter, phase: frame.phase,
+    return { id: scene.id, style, time, duration: scene.duration, playing, annotations, chapter: frame.chapter, phase: frame.phase,
       cycle: frame.cycle, rule: scene.metadata.rule, looping: Boolean(scene.loop), targetBit: frame.state?.[scene.metadata.target] ?? null,
       highlights: frame.highlights.length, ...stage.inspect() };
   },
@@ -115,4 +144,4 @@ function animate(stamp) {
   }
   lastStamp = stamp; requestAnimationFrame(animate);
 }
-populateChapters(); setClean(params.has('clean')); draw(); requestAnimationFrame(animate);
+populateChapters(); populateStyles(); setClean(params.has('clean')); draw(); requestAnimationFrame(animate);

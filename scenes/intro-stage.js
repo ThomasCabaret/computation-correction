@@ -1,80 +1,8 @@
-import { clamp, mix, program, smooth, turingRules } from './intro-scenes.js';
-
-const WIDTH = 1920, HEIGHT = 1080;
-const INK = '#ecf2f1', DIM = '#a0b2c3', MINT = '#a5efcf', AMBER = '#efc887';
-const MONO = 'ui-monospace, Consolas, monospace';
-const SANS = '"Segoe UI", system-ui, sans-serif';
-
-function box(ctx, x, y, width, height, radius, fill, stroke, weight = 1) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, width, height, radius);
-  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = weight; ctx.stroke(); }
-}
-
-function trace(ctx, points, color, weight = 2) {
-  ctx.beginPath();
-  ctx.moveTo(...points[0]);
-  for (const point of points.slice(1)) ctx.lineTo(...point);
-  ctx.strokeStyle = color;
-  ctx.lineWidth = weight;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.stroke();
-}
-
-function label(ctx, value, x, y, { size = 25, color = INK, align = 'left', mono = false, weight = 550 } = {}) {
-  ctx.fillStyle = color;
-  ctx.font = `${weight} ${size}px ${mono ? MONO : SANS}`;
-  ctx.textAlign = align;
-  ctx.textBaseline = 'middle';
-  ctx.fillText(value, x, y);
-}
-
-function radial(ctx, x, y, radius, color) {
-  const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
-  gradient.addColorStop(0, color);
-  gradient.addColorStop(1, 'transparent');
-  ctx.fillStyle = gradient;
-  ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
-}
-
-function lamp(ctx, x, y, color, radius = 4) {
-  ctx.beginPath();
-  ctx.arc(x, y, radius, 0, Math.PI * 2);
-  ctx.fillStyle = color;
-  ctx.fill();
-}
-
-function route(points) {
-  const lengths = points.slice(1).map(([x, y], i) => Math.hypot(x - points[i][0], y - points[i][1]));
-  return { points, lengths, total: lengths.reduce((sum, length) => sum + length, 0) };
-}
-
-function pointOn(path, progress) {
-  let distance = path.total * clamp(progress);
-  for (let i = 0; i < path.lengths.length; i++) {
-    const length = path.lengths[i];
-    if (distance <= length && length > 0) {
-      return path.points[i].map((value, axis) => mix(value, path.points[i + 1][axis], distance / length));
-    }
-    distance -= length;
-  }
-  return path.points.at(-1);
-}
-
-function pulse(ctx, path, progress, { color = MINT, radius = 4, spacing = 0.075 } = {}) {
-  for (let i = 2; i >= 0; i--) {
-    const p = progress - i * spacing;
-    if (p < 0 || p > 1) continue;
-    const [x, y] = pointOn(path, p);
-    ctx.save();
-    ctx.globalAlpha *= (1 - 0.24 * i) * smooth(p / 0.075) * smooth((1 - p) / 0.11);
-    radial(ctx, x, y, radius * (4.4 - i * 0.6), color);
-    lamp(ctx, x, y, '#f7fff9', radius * (1 - 0.22 * i));
-    ctx.restore();
-  }
-}
+import { program, smooth, turingRules } from './intro-scenes.js';
+import { WIDTH, HEIGHT, INK, DIM, MINT, AMBER, box, trace, label, radial, lamp, route, pulse } from './intro-graphics.js';
+import { retroTuring, technicalArchitecture } from './intro-variants.js';
+import { terminalAddition } from './terminal-stage.js';
+import { modernBoard } from './modern-board.js';
 
 function background(ctx) {
   const gradient = ctx.createRadialGradient(960, 340, 70, 960, 560, 1130);
@@ -294,16 +222,15 @@ function boardSurface(ctx, layout, paths) {
 }
 
 function board(ctx, frame, cache) {
-  if (!cache.board) {
+  if (!cache.canvas) {
     const canvas = document.createElement('canvas');
     canvas.width = WIDTH; canvas.height = HEIGHT;
     const surface = canvas.getContext('2d');
     surface.translate(WIDTH / 2, HEIGHT / 2);
-    const paths = frame.layout.connections.map(([a, b]) => chipRoute(a, b));
-    cache.board = { canvas, paths, reverse: paths.map(path => route([...path.points].reverse())) };
-    boardSurface(surface, frame.layout, paths);
+    boardSurface(surface, frame.layout, cache.paths);
+    cache.canvas = canvas;
   }
-  const { canvas, paths, reverse } = cache.board;
+  const { canvas, paths, reverse } = cache;
   ctx.save();
   ctx.translate(WIDTH / 2, HEIGHT / 2);
   ctx.scale(frame.zoom, frame.zoom);
@@ -352,12 +279,22 @@ export class IntroStage {
     this.cache = {};
   }
 
-  render(frame, annotations) {
+  render(frame, annotations, style) {
     const ctx = this.ctx;
-    ctx.drawImage(this.backdrop, 0, 0);
-    if (frame.kind === 'machine-turing') turing(ctx, frame, annotations);
-    else if (frame.kind === 'architecture-von-neumann') architecture(ctx, frame, annotations);
-    else board(ctx, frame, this.cache);
+    if (frame.kind === 'composants-faillibles' && !this.cache.paths) {
+      const paths = frame.layout.connections.map(([a, b]) => chipRoute(a, b));
+      Object.assign(this.cache, { paths, reverse: paths.map(path => route([...path.points].reverse())) });
+    }
+    if (style === 'retro-80') retroTuring(ctx, frame);
+    else if (style === 'plan-technique') technicalArchitecture(ctx, frame);
+    else if (style === 'circuit-moderne') modernBoard(ctx, frame, this.cache);
+    else if (frame.kind === 'automate-terminal') terminalAddition(ctx, frame);
+    else {
+      ctx.drawImage(this.backdrop, 0, 0);
+      if (frame.kind === 'machine-turing') turing(ctx, frame, annotations);
+      else if (frame.kind === 'architecture-von-neumann') architecture(ctx, frame, annotations);
+      else board(ctx, frame, this.cache);
+    }
     this.details = { width: WIDTH, height: HEIGHT, projection: '2d' };
     if (frame.kind === 'machine-turing') Object.assign(this.details, {
       headPosition: frame.position, headState: frame.state, activeRule: frame.ruleIndex,
@@ -365,7 +302,9 @@ export class IntroStage {
     else if (frame.kind === 'architecture-von-neumann') Object.assign(this.details, {
       activeBus: frame.event.route, address: frame.event.address, storedResult: frame.event.data[12],
     });
-    else Object.assign(this.details, { components: frame.layout.chips.length, faults: frame.faults.length, zoom: frame.zoom, glow: frame.glow });
+    else if (frame.kind === 'composants-faillibles') Object.assign(this.details, {
+      components: frame.layout.chips.length, faults: frame.faults.length, zoom: frame.zoom, glow: frame.glow,
+    });
   }
 
   inspect() { return this.details; }

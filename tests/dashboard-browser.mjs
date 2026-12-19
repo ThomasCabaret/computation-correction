@@ -42,6 +42,28 @@ try {
     const info = await page.evaluate(() => scenePlayer.inspect());
     assert.equal(info.id, scene.id); assert.equal(info.duration, scene.duration);
     assert.equal(info.playing, false);
+    if (scene.styles) {
+      const alternate = scene.styles[1].id;
+      const originalFrame = await page.evaluate(() => { scenePlayer.seek(5); return scenePlayer.png(); });
+      await page.getByRole('button', { name: 'Plein écran', exact: true }).click();
+      const stylePicker = page.locator('#fullscreen-controls #style-select');
+      await stylePicker.selectOption(alternate);
+      const variant = await page.evaluate(() => scenePlayer.inspect());
+      assert.equal(variant.style, alternate);
+      assert.equal(variant.time, 5);
+      assert.equal(variant.playing, false);
+      assert.equal(new URL(page.url()).searchParams.get('style'), alternate);
+      assert.notEqual(await page.evaluate(() => scenePlayer.png()), originalFrame);
+      await page.locator('#fullscreen-controls #play').click();
+      await page.waitForFunction(() => scenePlayer.inspect().time > 5);
+      await page.evaluate(() => document.exitFullscreen());
+      await page.reload();
+      await page.waitForFunction(() => window.scenePlayer);
+      assert.equal(await page.evaluate(() => scenePlayer.inspect().style), alternate);
+      await page.locator('#transport #style-select').selectOption('original');
+      assert.equal(new URL(page.url()).searchParams.get('style'), null);
+      assert.ok(await page.evaluate(original => { scenePlayer.seek(5); return scenePlayer.png() === original; }, originalFrame));
+    }
     await page.getByRole('button', { name: 'Lecture', exact: true }).click();
     await page.waitForFunction(() => scenePlayer.inspect().time > 0);
     await page.getByRole('button', { name: 'Plein écran', exact: true }).click();

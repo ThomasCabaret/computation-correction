@@ -10,7 +10,7 @@ export function smooth(value) {
   return u * u * (3 - 2 * u);
 }
 
-function film(id, title, duration, chapterList, renderState) {
+export function film(id, title, duration, chapterList, renderState) {
   const chapters = chapterList.map(([time, title]) => ({ time, title }));
   return { id, title, duration, fps: 60, chapters, metadata: { rule: null },
     sample(seconds) {
@@ -138,7 +138,7 @@ export function createArchitectureScene() {
 export const CARD_COLUMNS = 15;
 export const CARD_ROWS = 10;
 
-export function componentHistory() {
+export function componentHistory(faultDensity = 1) {
   const random = createRandom(91637);
   const chips = Array.from({ length: CARD_COLUMNS * CARD_ROWS }, (_, index) => {
     const col = index % CARD_COLUMNS, row = Math.floor(index / CARD_COLUMNS);
@@ -156,7 +156,7 @@ export function componentHistory() {
     pulses.push({ index, start, end: start + mix(0.21, 0.63, random()), reverse: random() < 0.5,
       tint: random() < 0.22 ? 'warm' : 'cool' });
   }
-  for (let start = 4.35; start < COMPONENTS_DURATION; start += mix(0.07, 0.29, random())) {
+  for (let start = 4.35; start < COMPONENTS_DURATION; start += mix(0.07, 0.29, random()) / faultDensity) {
     faults.push({ index: Math.floor(random() * chips.length), start, end: start + mix(0.28, 0.64, random()) });
   }
   // The first flashes are inside the close-up. Later faults span the card.
@@ -165,14 +165,15 @@ export function componentHistory() {
   return { chips, connections, pulses, faults };
 }
 
-export function createComponentsScene() {
-  const history = componentHistory();
+export function createComponentsScene({ style } = {}) {
+  const modern = style === 'circuit-moderne';
+  const history = componentHistory(modern ? 2.4 : 1);
   return film('composants-faillibles', 'Des composants faillibles', COMPONENTS_DURATION, [
     [0, 'Des composants échangent des signaux'], [4.35, 'Des erreurs locales apparaissent'],
     [7, 'Dézoom sur la carte'], [17, 'L’ensemble continue de fonctionner'],
   ], time => {
     const zoom = mix(2.42, 1, smooth((time - 6.4) / 11));
-    const glow = smooth((time - 16.4) / 2.8);
+    const glow = modern ? smooth((time - 17.45) / 0.13) : smooth((time - 16.4) / 2.8);
     return { phase: time < 4.35 ? 'signals' : time < 7 ? 'faults' : time < 17 ? 'pullback' : 'whole-board',
       cycle: Math.floor(time * 10), zoom, glow, layout: history,
       pulses: history.pulses.filter(event => event.start <= time && time < event.end),

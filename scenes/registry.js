@@ -4,6 +4,7 @@ import { createColonyScene } from './colonies-2d.js';
 import { createAsynchronousScene } from './asynchronous.js';
 import { createRecursiveScene } from './recursive-colonies.js';
 import { createArchitectureScene, createComponentsScene, createTuringScene } from './intro-scenes.js';
+import { createTerminalScene } from './terminal-addition.js';
 import { createBrainScene } from './brain-finale.js';
 import { animations } from '../catalog.js';
 
@@ -16,6 +17,7 @@ const implementations = {
   'asynchrone-2d': { renderer: 'asynchronous', create: createAsynchronousScene },
   'colonies-recursives': { renderer: 'recursive', create: createRecursiveScene },
   'machine-turing': { renderer: 'intro', create: createTuringScene },
+  'automate-terminal': { renderer: 'intro', create: createTerminalScene },
   'architecture-von-neumann': { renderer: 'intro', create: createArchitectureScene },
   'composants-faillibles': { renderer: 'intro', create: createComponentsScene },
   cerveau: { renderer: 'brain', create: createBrainScene },

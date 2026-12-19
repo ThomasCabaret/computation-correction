@@ -1,6 +1,6 @@
 # Calcul fiable — laboratoires interactifs
 
-Double-cliquer sur **`lancer_simulation.bat`**. Le navigateur ouvre le **tableau de bord**, point d’entrée commun aux deux simulations et aux neuf scènes d’animation. Le seul prérequis est Node.js. Le lanceur installe les dépendances si nécessaire au premier lancement. Garder la console ouverte ; `Ctrl+C` arrête le serveur.
+Double-cliquer sur **`lancer_simulation.bat`**. Le navigateur ouvre le **tableau de bord**, point d’entrée commun aux deux simulations et aux dix scènes d’animation. Le seul prérequis est Node.js. Le lanceur installe les dépendances si nécessaire au premier lancement. Garder la console ouverte ; `Ctrl+C` arrête le serveur.
 
 Depuis un terminal dans ce dossier :
 
@@ -27,16 +27,19 @@ L’invitation demande le nom du projet avant d’afficher le tableau de bord, l
 
 `npm run build:pages` génère le site dans `output/pages` avec Three.js inclus. Ajouter `-- --open` pour préparer la version en accès libre. L’export des séquences HD reste local.
 
-## Les trois scènes d’introduction
+## Les scènes d’introduction
 
 - **Machine de Turing** (`machine-turing`, 21 s). La tête suit les huit transitions du [*busy beaver* à quatre états de Brady](https://bbchallenge.org/~pascal.michel/bbc.html). Sur la bande vierge, la machine s’arrête après 107 pas. La ligne active de la table indique l’état courant et le symbole lu, puis le symbole écrit, le sens et l’état suivant.
+- **Automate cellulaire · additions binaires** (`automate-terminal`, 20 s). Deux additions progressent en parallèle. Chaque cellule attend la retenue de sa voisine de droite, puis produit son bit de somme et sa propre retenue.
 - **Architecture de von Neumann** (`architecture-von-neumann`, 20 s). Un seul espace mémoire contient le programme et les données. Le processeur charge 7, ajoute 3, écrit 10 en mémoire et boucle. Le cadrage reste fixe pour permettre un recadrage au montage.
 - **Des composants faillibles** (`composants-faillibles`, 23 s). Le dézoom révèle les bords d’une carte de 15 × 10 composants. Les impulsions et les défauts transitoires illustrent le contraste entre l’activité locale et le fonctionnement d’ensemble, signalé par le contour vert.
 
-Les trois scènes s’exportent avec le même lecteur. Exemple de séquence PNG 1920 × 1080 :
+Le menu **Style** est disponible à côté de **Lecture**, y compris en plein écran. Les variantes des trois scènes existantes s’exportent en PNG 1920 × 1080 avec `--style`.
 
 ```powershell
-npm run render -- --scene machine-turing --fps 30
+npm run render -- --scene machine-turing --style retro-80 --fps 30
+npm run render -- --scene architecture-von-neumann --style plan-technique --fps 30
+npm run render -- --scene composants-faillibles --style circuit-moderne --fps 30
 ```
 
 ## La scène de conclusion
