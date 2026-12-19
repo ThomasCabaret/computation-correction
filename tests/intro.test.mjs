@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { getScene } from '../scenes/registry.js';
+import { architectureHistory, turingHistory } from '../scenes/intro-scenes.js';
+
+test('la bande de la machine s’arrête sur le résultat de Brady', () => {
+  const history = turingHistory();
+  assert.equal(history.steps.length, 107);
+  assert.equal(history.state, 'H');
+  assert.equal([...history.tape.values()].filter(Boolean).length, 13);
+  assert.deepEqual(history.steps.slice(0, 6).map(step => step.position), [0, 1, 0, -1, -2, -1]);
+  const scene = getScene('machine-turing').create();
+  const first = scene.sample(0.58), writing = scene.sample(0.86);
+  assert.equal(first.ruleIndex, 0);
+  assert.equal(first.tape.get(0) ?? 0, 0);
+  assert.equal(writing.write.rule.write, 1);
+  assert.ok(writing.flash > 0);
+  assert.ok(scene.sample(18).camera.pitch < first.camera.pitch);
+  assert.equal(scene.sample(scene.duration).state, 'H');
+});
+
+test('le processeur lit son programme, additionne et écrit dans la même mémoire', () => {
+  const { events } = architectureHistory();
+  assert.deepEqual(events.filter(event => event.route === 'fetch').map(event => event.address), [0, 1, 2, 3, 0, 1, 2, 3]);
+  const operation = events.find(event => event.route === 'calculate');
+  assert.equal(operation.acc, 7);
+  assert.equal(operation.operand, 3);
+  const store = events.findIndex(event => event.route === 'store');
+  assert.equal(events[store].address, 12);
+  assert.equal(events[store].acc, 10);
+  assert.equal(events[store].data[12], 0);
+  assert.equal(events[store + 1].data[12], 10);
+});
+
+test('le dézoom cadre la carte finie alors que des défauts restent visibles', () => {
+  const scene = getScene('composants-faillibles').create();
+  const opening = scene.sample(0), ending = scene.sample(21);
+  assert.equal(opening.faults.length, 0);
+  assert.equal(ending.layout.chips.length, 150);
+  assert.ok(ending.layout.connections.every(([a, b]) => Math.abs(a.row - b.row) + Math.abs(a.col - b.col) === 1));
+  assert.ok(opening.zoom > 2);
+  assert.equal(ending.zoom, 1);
+  assert.equal(ending.glow, 1);
+  assert.ok(ending.faults.length > 0);
+  assert.ok(ending.pulses.length > 0);
+  assert.deepEqual(scene.sample(21), ending);
+});

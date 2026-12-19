@@ -4,7 +4,10 @@ import { parseArgs } from 'node:util';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:8080';
 const { values } = parseArgs({ options: { scene: { type: 'string' } } });
-const shots = [['du-bit-au-volume', 32], ['von-neumann', 76], ['colonies-2d', 50], ['asynchrone-2d', 34], ['colonies-recursives', 13]];
+const shots = [
+  ['du-bit-au-volume', 32], ['von-neumann', 76], ['colonies-2d', 50], ['asynchrone-2d', 34], ['colonies-recursives', 13],
+  ['machine-turing', 5.2], ['architecture-von-neumann', 5.6], ['composants-faillibles', 20.25],
+];
 if (values.scene && !shots.some(([id]) => id === values.scene)) throw new RangeError(`Scène inconnue : ${values.scene}`);
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 try {

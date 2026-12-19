@@ -29,4 +29,16 @@ export const animations = [{
   id: 'colonies-recursives', title: 'Une émulation dans l’émulation', duration: 108,
   format: '2D · émulateurs imbriqués → terminal bicolore', preview: 'colonies-recursives',
   description: 'Retrouver l’émulateur à plusieurs échelles, puis révéler l’automate bicolore qu’il exécute au dernier niveau.',
+}, {
+  id: 'machine-turing', title: 'Machine de Turing', duration: 21,
+  format: 'Introduction · bande et transitions', preview: 'machine-turing',
+  description: 'Suivre la tête de lecture, les écritures sur la bande et les règles qui commandent ses déplacements.',
+}, {
+  id: 'architecture-von-neumann', title: 'Architecture de von Neumann', duration: 20,
+  format: 'Introduction · programme enregistré', preview: 'architecture-von-neumann',
+  description: 'Suivre les instructions et les données entre une mémoire commune, les registres et l’unité de calcul.',
+}, {
+  id: 'composants-faillibles', title: 'Des composants faillibles', duration: 23,
+  format: 'Introduction · carte de 150 composants', preview: 'composants-faillibles',
+  description: 'Prendre du recul sur une carte animée par ses signaux, où les défauts locaux apparaissent en rouge.',
 }];

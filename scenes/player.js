@@ -4,6 +4,7 @@ import { CircuitStage } from './circuit-stage.js';
 import { ColonyStage } from './colony-stage.js';
 import { AsyncStage } from './async-stage.js';
 import { RecursiveStage } from './recursive-stage.js';
+import { IntroStage } from './intro-stage.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -13,8 +14,12 @@ let time = Math.max(0, Math.min(scene.duration, Number(params.get('t')) || 0));
 let playing = !params.has('paused'), annotations = !params.has('no-labels'), lastStamp;
 let frame, stage;
 let rendererType = definition.renderer || 'voxel';
+const renderers = {
+  voxel: VoxelStage, circuit: CircuitStage, colonies: ColonyStage,
+  asynchronous: AsyncStage, recursive: RecursiveStage, intro: IntroStage,
+};
 function createStage() {
-  const Stage = definition.renderer === 'recursive' ? RecursiveStage : definition.renderer === 'asynchronous' ? AsyncStage : definition.renderer === 'colonies' ? ColonyStage : definition.renderer === 'circuit' ? CircuitStage : VoxelStage;
+  const Stage = renderers[definition.renderer || 'voxel'];
   return new Stage($('film-3d'), $('film-annotations'));
 }
 try { stage = createStage(); }
