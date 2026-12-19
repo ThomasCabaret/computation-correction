@@ -36,9 +36,10 @@ try {
   assert.equal(new URL(page.url()).searchParams.get('slide'), '1');
   await mkdir('tmp/dashboard/illustrations', { recursive: true });
   let corrected;
-  for (const [index, title] of ['Bruit stable', 'Comparaison'].entries()) {
+  const { slides } = illustrations.find(item => item.id === 'bruit-stable');
+  for (const { number, title } of slides) {
     await page.getByRole('button', { name: title, exact: true }).click();
-    assert.equal(new URL(page.url()).searchParams.get('slide'), String(index + 1));
+    assert.equal(new URL(page.url()).searchParams.get('slide'), String(number));
     const [svg] = await Promise.all([
       page.waitForEvent('download'), page.getByRole('link', { name: 'SVG éditable' }).click(),
     ]);
@@ -53,15 +54,21 @@ try {
         errors: state.querySelectorAll('[data-fault="true"]').length,
       }));
       const naive = svg.getElementById('sans-correction');
-      return { stable: stable.outerHTML, corrected: counts(stable), naive: naive ? counts(naive) : null };
+      return { stable: stable.outerHTML, corrected: counts(stable), naive: naive ? counts(naive) : null,
+        gauges: [...svg.querySelectorAll('#taux-erreur [data-errors]')].map(bar => Number(bar.dataset.errors)),
+        circuits: svg.querySelectorAll('[aria-label="Passage dans le circuit"]').length };
     }, vector);
-    assert.deepEqual(groups.corrected, [2, 3, 1, 2].map(errors => ({ dots: 12, errors })));
-    if (index === 0) {
+    const recovering = [5, 4, 11, 9, 7, 6, 5, 4];
+    assert.deepEqual(groups.corrected, (number === 3 ? recovering : [5, 4, 6, 5]).map(errors => ({ dots: 24, errors })));
+    if (number === 1) {
       assert.equal(groups.naive, null);
       corrected = groups.stable;
-    } else {
+    } else if (number === 2) {
       assert.equal(groups.stable, corrected);
-      assert.deepEqual(groups.naive, [0, 2, 5, 7].map(errors => ({ dots: 12, errors })));
+      assert.deepEqual(groups.naive, [0, 4, 10, 14].map(errors => ({ dots: 24, errors })));
+    } else {
+      assert.deepEqual(groups.gauges, recovering);
+      assert.equal(groups.circuits, 0);
     }
 
     const [png] = await Promise.all([
@@ -81,9 +88,10 @@ try {
       const inRegion = (x, width) => ctx.getImageData(x, 0, width, canvas.height)
         .data.some((value, i) => i % 4 === 3 && value > 0);
       return { width: canvas.width, height: canvas.height, left: inRegion(0, 960),
-        corrected: inRegion(960, 450), naive: inRegion(1410, 510) };
+        corrected: inRegion(960, 450), comparison: inRegion(1410, 510) };
     }, (await readFile(pngPath)).toString('base64'));
-    assert.deepEqual(alpha, { width: 1920, height: 1080, left: false, corrected: true, naive: index === 1 });
+    assert.deepEqual(alpha, { width: 1920, height: 1080, left: false, corrected: true, comparison: number > 1 });
+    await page.locator('.illustration-frame').screenshot({ path: `tmp/dashboard/illustration-${number}.png` });
   }
   await page.getByRole('link', { name: '← Tableau de bord', exact: true }).click();
   await page.locator('.card').last().waitFor();

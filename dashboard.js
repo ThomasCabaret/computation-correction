@@ -13,7 +13,8 @@ function card(item, type) {
     action = 'Ouvrir le lecteur';
   } else if (type === 'illustration') {
     link.href = `./illustrations.html?id=${item.id}`;
-    preview = svgUrl(item.render(item.slides.at(-1).number, { thumbnail: true }));
+    link.classList.add('illustration-card');
+    preview = svgUrl(item.render(item.previewSlide ?? item.slides.at(-1).number, { thumbnail: true }));
     format = 'Incrustation · cadre HD';
     badge = `${item.slides.length} planches`;
     action = 'Ouvrir les planches';
