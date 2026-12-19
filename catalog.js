@@ -37,7 +37,7 @@ export const animations = [{
 }, {
   id: 'automate-terminal', title: 'Automates cellulaires', duration: 20,
   format: 'Introduction · automates 1D et 2D', preview: 'automate-terminal',
-  styles: [{ id: 'original', title: 'Terminal · additions binaires' }, { id: 'monitoring', title: 'Tour de contrôle' }],
+  styles: [{ id: 'monitoring', title: 'Tour de contrôle' }, { id: 'original', title: 'Terminal · additions binaires' }],
   description: 'Suivre deux additions binaires ou observer six automates en parallèle dans la tour de contrôle.',
 }, {
   id: 'architecture-von-neumann', title: 'Architecture de von Neumann', duration: 20,
@@ -47,10 +47,14 @@ export const animations = [{
 }, {
   id: 'composants-faillibles', title: 'Des composants faillibles', duration: 23,
   format: 'Introduction · carte de 150 composants', preview: 'composants-faillibles',
-  styles: [{ id: 'original', title: 'Original' }, { id: 'circuit-moderne', title: 'Circuit moderne' }],
+  styles: [{ id: 'circuit-moderne', title: 'Circuit moderne' }, { id: 'original', title: 'Original' }],
   description: 'Prendre du recul sur une carte animée par ses signaux, où les défauts locaux apparaissent en rouge.',
 }, {
   id: 'cerveau', title: 'Quel est ce réseau ?', duration: 44,
   format: 'Conclusion · réseau et fiabilité', preview: 'cerveau',
   description: 'Suivre quatre indices autour d’un réseau de points qui grandit et révèle sa forme.',
 }];
+
+export function defaultAnimationStyle(animation) {
+  return animation.styles?.[0]?.id ?? 'original';
+}

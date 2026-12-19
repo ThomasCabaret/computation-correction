@@ -1,13 +1,8 @@
 import { smooth } from './intro-scenes.js';
 import { WIDTH, HEIGHT, box, lamp, pulse, radial, trace } from './intro-graphics.js';
+import { modernWiring } from './modern-wiring.js';
 
 const BOARD_W = 1602, BOARD_H = 899;
-const PACKAGES = [
-  { width: 51, height: 43, pins: 7, allSides: true },
-  { width: 56, height: 29, pins: 8, allSides: false },
-  { width: 53, height: 43, pins: 5, allSides: true },
-  { width: 43, height: 36, pins: 3, allSides: false },
-];
 
 function aluminum(ctx, x, y, width, height, ridged = false) {
   box(ctx, x + 1.4, y + 2.4, width, height, 0, '#060a12');
@@ -27,52 +22,64 @@ function aluminum(ctx, x, y, width, height, ridged = false) {
   }
 }
 
-function chip(ctx, { x, y, kind }) {
-  const { width, height, pins, allSides } = PACKAGES[kind];
-  const l = x - width / 2, t = y - height / 2;
-  box(ctx, x - 34, y - 26, 68, 52, 0, null, '#4987c43d', .7);
-  const pinsMetal = ctx.createLinearGradient(l, t, l + width, t + height);
-  pinsMetal.addColorStop(0, '#82a5bf');
-  pinsMetal.addColorStop(.5, '#dce8f1');
-  pinsMetal.addColorStop(1, '#5681a7');
-  for (const side of [-1, 1]) {
-    for (let i = 0; i < pins; i++) {
-      const z = i / (pins - 1) - .5;
-      const pin = kind === 3 ? 5 : 2.5;
-      box(ctx, x + z * (width - 10) - pin / 2, side < 0 ? t - 8 : t + height - 1, pin, 9, 0, pinsMetal);
-      if (allSides) box(ctx, side < 0 ? l - 8 : l + width - 1,
-        y + z * (height - 10) - pin / 2, 9, pin, 0, pinsMetal);
-    }
-    // Through vias link the horizontal and vertical traces to the package.
-    lamp(ctx, x + side * 31, y + 7, '#69ace7', 2);
-    lamp(ctx, x + side * 8, y + side * 24, '#6a97bf', 1.5);
+function contacts(ctx, { pads, type }) {
+  const narrow = type === 'processor' || type === 'logic';
+  const pin = narrow ? 3.2 : type === 'passive' ? 8 : 4.7;
+  for (const group of pads) for (const { heel, tip } of group) {
+    trace(ctx, [heel, tip], '#335987', pin + 3.3);
+    trace(ctx, [heel, tip], '#90a9c2', pin);
+    trace(ctx, [heel, tip], '#dce9f2', pin * .47);
+    lamp(ctx, tip[0], tip[1], '#cee7fc', pin * .38);
   }
-  box(ctx, l + 3, t + 4, width, height, 1, '#050711');
-  const layer = ctx.createLinearGradient(l, t, l + width * .4, t + height);
-  layer.addColorStop(0, '#303744');
-  layer.addColorStop(.47, '#151922');
-  layer.addColorStop(1, '#090d16');
-  box(ctx, l, t, width, height, 0, layer, '#536580', .8);
-  box(ctx, l + 2, t + 2, width - 4, 1.4, 0, '#b7ccf02b');
-  if (kind === 0) {
-    aluminum(ctx, x - 18, y - 14, 36, 28, true);
-  } else if (kind === 1) {
-    box(ctx, x - 19, y - 7, 38, 14, 0, '#0f1219', '#3b4658', .75);
-    for (let i = 0; i < 5; i++) box(ctx, x - 14 + i * 6, y + 2, 2.8, 1.3, 0, '#6782a2');
-    box(ctx, x - 14, y - 3, 15, 1.4, 0, '#8194ac');
-  } else if (kind === 2) {
-    aluminum(ctx, x - 19, y - 15, 38, 30);
-    box(ctx, x - 12, y - 2, 24, 4, 0, '#354a6330');
-    for (const u of [-15, 15]) for (const v of [-10, 10]) lamp(ctx, x + u, y + v, '#51647a', 1.15);
-  } else {
-    box(ctx, x - 13, y - 9, 26, 18, 0, '#0b111c', '#50576b', .85);
-    box(ctx, x - 9, y - 5, 18, 1.5, 0, '#8699af');
-    box(ctx, x - 9, y - 1, 10, 1.5, 0, '#566d91');
-  }
-  lamp(ctx, l + 5, t + 5, '#bfdbf6', 1.3);
 }
 
-function boardSurface(ctx, { chips }, paths) {
+function packageBody(ctx, { x, y, width, height, turn, type }) {
+  const l = -width / 2, t = -height / 2;
+  ctx.save();
+  ctx.translate(x, y);
+  if (turn) ctx.rotate(Math.PI / 2);
+  box(ctx, l + 1.5, t + 2.7, width, height, 2, '#050711');
+  if (type === 'passive') {
+    box(ctx, l, t, width, height, 1.8, '#b8c5cb', '#e4eff3', .8);
+    box(ctx, l + 6, t + .5, width - 12, height - 1, .6, '#667e96', '#8ca5b9', .65);
+    box(ctx, l + 7, t + 2, width - 14, 1.4, 0, '#b0c1cb89');
+    ctx.restore();
+    return;
+  }
+  const layer = ctx.createLinearGradient(l, t, l + width * .4, t + height);
+  layer.addColorStop(0, '#343d4c');
+  layer.addColorStop(.47, '#151922');
+  layer.addColorStop(1, '#090d16');
+  const corner = type === 'transistor' ? 3.5 : 1.1;
+  box(ctx, l, t, width, height, corner, layer, '#586c85', .9);
+  box(ctx, l + 4, t + 1.5, width - 8, 1.3, 0, '#b7ccf047');
+  if (type === 'processor') {
+    aluminum(ctx, -18, -14, 36, 28, true);
+    lamp(ctx, l + 4.9, t + 5.2, '#bfdbf6', 1.3);
+  } else if (type === 'logic') {
+    box(ctx, -18, -7, 36, 14, 1, '#0f1420', '#3b4658', .75);
+    for (let i = 0; i < 4; i++) box(ctx, -12 + i * 7, 2.5, 3.4, 1.2, 0, '#6a83a1');
+    box(ctx, -12, -3.2, 18, 1.4, 0, '#8e9db5');
+    lamp(ctx, l + 4, t + 4, '#a3b8cd', 1.2);
+  } else if (type === 'rectifier') {
+    box(ctx, -10.6, -7.5, 21.2, 15, 1.4, '#1b2635', '#637b98', .7);
+    trace(ctx, [[-6, -4], [-6, 4]], '#9aafc4', 1.4);
+    trace(ctx, [[2, -3.5], [2, 3.5]], '#728aa5', 1);
+    trace(ctx, [[-1.5, 0], [5.5, 0]], '#728aa5', 1);
+  } else if (type === 'driver') {
+    trace(ctx, [[-10, -5], [-10, 5], [1, 0], [-10, -5]], '#98bce0', 1.3);
+    trace(ctx, [[-15, 0], [-10, 0]], '#98bce0', 1);
+    trace(ctx, [[1, 0], [10, 0]], '#98bce0', 1);
+    lamp(ctx, 10, 0, '#7ab3df', 1.75);
+  } else {
+    box(ctx, -6.5, -8.5, 13, 3.6, 1, '#8799b0', '#c4d6e4', .55);
+    box(ctx, -8, .5, 16, 5.8, 1.6, '#151b25', '#526984', .6);
+    box(ctx, -4, 2.5, 8, 1.3, 0, '#788da9');
+  }
+  ctx.restore();
+}
+
+function boardSurface(ctx, { footprints, traces, vias }) {
   const l = -BOARD_W / 2, t = -BOARD_H / 2;
   const ground = ctx.createLinearGradient(l, t, -l, -t);
   ground.addColorStop(0, '#10172a');
@@ -83,16 +90,19 @@ function boardSurface(ctx, { chips }, paths) {
   box(ctx, l + 12, t + 12, BOARD_W - 24, BOARD_H - 24, 2, null, '#659bc370');
   ctx.fillStyle = '#89b8f026';
   for (let y = -414; y <= 414; y += 18) for (let x = -768; x <= 768; x += 18) ctx.fillRect(x, y, 1.4, 1.4);
-  for (const [i, { points }] of paths.entries()) {
-    const horizontal = points[0][1] === points[1][1];
-    const rail = offset => points.map(([x, y]) => horizontal ? [x, y + offset] : [x + offset, y]);
-    trace(ctx, points, '#081629', 11);
-    trace(ctx, points, '#145db8aa', 6.5);
-    trace(ctx, points, i % 6 === 0 ? '#3dd6ff' : '#3089eb', 1.65);
-    trace(ctx, rail(3.75), '#4a9ffa99', 1.15);
-    trace(ctx, rail(-3.75), '#296bab', .95);
+  for (const { points } of traces) trace(ctx, points, '#081629', 5.8);
+  for (const { points, active } of traces) {
+    trace(ctx, points, '#18519aaf', active ? 3.2 : 2.55);
+    trace(ctx, points, active ? '#379df9' : '#548fc6', active ? 1.4 : 1);
   }
-  for (const c of chips) chip(ctx, c);
+  for (const [x, y] of vias) {
+    lamp(ctx, x, y, '#5e9dd5', 1.45);
+    lamp(ctx, x, y, '#0a192d', .68);
+  }
+  for (const part of footprints) {
+    contacts(ctx, part);
+    packageBody(ctx, part);
+  }
   for (const x of [-770, 770]) for (const y of [-420, 420]) {
     lamp(ctx, x, y, '#8099b6', 11);
     lamp(ctx, x, y, '#0d1624', 7);
@@ -100,37 +110,42 @@ function boardSurface(ctx, { chips }, paths) {
 }
 
 export function modernBoard(ctx, frame, cache) {
-  if (!cache.surface) {
+  if (!cache.modern) {
     // Use the same board at all zoom levels, sampled above the maximum camera magnification.
+    const wiring = modernWiring(frame.layout);
     const scale = 3;
     const surface = document.createElement('canvas');
     surface.width = (BOARD_W + 32) * scale;
     surface.height = (BOARD_H + 32) * scale;
     const drawing = surface.getContext('2d');
     drawing.setTransform(scale, 0, 0, scale, surface.width / 2, surface.height / 2);
-    boardSurface(drawing, frame.layout, cache.paths);
-    cache.surface = surface;
+    boardSurface(drawing, wiring);
+    cache.modern = { surface, paths: wiring.paths, reverse: wiring.reverse, footprints: wiring.footprints };
   }
+  const { surface, paths, reverse, footprints } = cache.modern;
   ctx.fillStyle = '#0c111d';
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   ctx.save();
   ctx.translate(WIDTH / 2, HEIGHT / 2);
   ctx.scale(frame.zoom, frame.zoom);
-  ctx.drawImage(cache.surface, -BOARD_W / 2 - 16, -BOARD_H / 2 - 16, BOARD_W + 32, BOARD_H + 32);
+  ctx.drawImage(surface, -BOARD_W / 2 - 16, -BOARD_H / 2 - 16, BOARD_W + 32, BOARD_H + 32);
   for (const event of frame.pulses) {
-    const path = (event.reverse ? cache.reverse : cache.paths)[event.index];
+    const path = (event.reverse ? reverse : paths)[event.index];
+    if (!path) continue;
     const progress = (frame.time - event.start) / (event.end - event.start);
     pulse(ctx, path, progress, { color: event.tint === 'warm' ? '#7a8eff' : '#35caff', radius: 3.2, spacing: .25 });
   }
   for (const fault of frame.faults) {
-    const { x, y, kind } = frame.layout.chips[fault.index];
-    const { width, height } = PACKAGES[kind];
+    const { x, y, width, height, turn } = footprints[fault.index];
+    const w = turn ? height : width, h = turn ? width : height;
     const progress = (frame.time - fault.start) / (fault.end - fault.start);
     ctx.save();
     ctx.globalAlpha = smooth(progress / .07) * (1 - smooth((progress - .38) / .62));
     radial(ctx, x, y, 56, '#ff273ce0');
-    box(ctx, x - width / 2, y - height / 2, width, height, 0, '#9b2335e0', '#ff5364', 2);
-    trace(ctx, [[x - 11, y], [x - 4, y], [x + 1, y - 8], [x + 5, y + 5], [x + 12, y + 5]], '#ffd8cb', 1.8);
+    box(ctx, x - w / 2, y - h / 2, w, h, 1, '#9b2335e0', '#ff5364', 1.9);
+    const s = Math.min(1, w / 31, h / 25);
+    const signal = [[-11, 0], [-4, 0], [1, -8], [5, 5], [12, 5]];
+    trace(ctx, signal.map(([dx, dy]) => [x + s * dx, y + s * dy]), '#ffd8cb', 1.8);
     ctx.restore();
   }
   if (frame.glow > 0) {

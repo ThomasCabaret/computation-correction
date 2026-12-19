@@ -1,4 +1,5 @@
 import { getScene, scenes } from './registry.js';
+import { defaultAnimationStyle } from '../catalog.js';
 import { VoxelStage } from './voxel-stage.js';
 import { CircuitStage } from './circuit-stage.js';
 import { ColonyStage } from './colony-stage.js';
@@ -10,7 +11,7 @@ import { BrainStage } from './brain-stage.js';
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 let definition = getScene(params.get('scene'));
-let style = definition.styles?.find(item => item.id === params.get('style'))?.id || 'original';
+let style = definition.styles?.find(item => item.id === params.get('style'))?.id ?? defaultAnimationStyle(definition);
 let scene = definition.create({ style });
 let time = Math.max(0, Math.min(scene.duration, Number(params.get('t')) || 0));
 let playing = !params.has('paused'), annotations = !params.has('no-labels'), lastStamp;
@@ -47,7 +48,7 @@ function populateStyles() {
 function updateLocation() {
   const url = new URL(location.href);
   url.searchParams.set('scene', definition.id);
-  if (style === 'original') url.searchParams.delete('style');
+  if (style === defaultAnimationStyle(definition)) url.searchParams.delete('style');
   else url.searchParams.set('style', style);
   history.replaceState(null, '', url);
 }
@@ -83,7 +84,7 @@ $('style-select').addEventListener('change', event => {
   draw();
 });
 $('scene-select').addEventListener('change', event => {
-  definition = getScene(event.target.value); style = 'original'; scene = definition.create({ style });
+  definition = getScene(event.target.value); style = defaultAnimationStyle(definition); scene = definition.create({ style });
   time = 0; playing = !definition.styles; lastStamp = undefined;
   const nextType = definition.renderer || 'voxel';
   if (nextType !== rendererType) {

@@ -3,6 +3,7 @@ import test from 'node:test';
 import { getScene } from '../scenes/registry.js';
 import { architectureHistory, turingHistory } from '../scenes/intro-scenes.js';
 import { additionHistory } from '../scenes/terminal-addition.js';
+import { modernWiring } from '../scenes/modern-wiring.js';
 
 test('la bande de la machine s’arrête sur le résultat de Brady', () => {
   const history = turingHistory();
@@ -85,4 +86,26 @@ test('la carte moderne garde ses impulsions et révèle le résultat en un flash
   assert.equal(modern.sample(17.44).glow, 0);
   assert.equal(modern.sample(17.6).glow, 1);
   assert.ok(ending.faults.length > 0);
+});
+
+test('chaque broche de la carte moderne rejoint une piste, et chaque piste rejoint une broche ou un via', () => {
+  const { layout } = getScene('composants-faillibles').create().sample(0);
+  const { footprints, traces, vias, paths, reverse } = modernWiring(layout);
+  const pads = footprints.flatMap(footprint => footprint.pads.flat());
+  const padTips = new Set(pads.map(pad => String(pad.tip)));
+  const terminals = new Set([...padTips, ...vias.map(String)]);
+  const endpoints = new Set();
+  for (const { points } of traces) {
+    const start = String(points[0]), end = String(points.at(-1));
+    assert.ok(terminals.has(start) && terminals.has(end));
+    assert.ok(padTips.has(start) || padTips.has(end));
+    endpoints.add(start).add(end);
+  }
+  assert.ok([...padTips].every(tip => endpoints.has(tip)));
+  assert.equal(footprints.find(part => part.type === 'transistor').pads.flat().length, 3);
+  assert.equal(footprints.find(part => part.type === 'rectifier').pads.flat().length, 4);
+  assert.equal(paths.length, layout.connections.length);
+  for (const [i, path] of paths.entries()) {
+    assert.deepEqual(reverse[i]?.points, path?.points.toReversed());
+  }
 });

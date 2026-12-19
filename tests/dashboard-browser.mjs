@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
-import { animations } from '../catalog.js';
+import { animations, defaultAnimationStyle } from '../catalog.js';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:8080';
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -42,9 +42,11 @@ try {
     const info = await page.evaluate(() => scenePlayer.inspect());
     assert.equal(info.id, scene.id); assert.equal(info.duration, scene.duration);
     assert.equal(info.playing, false);
+    const defaultStyle = defaultAnimationStyle(scene);
+    assert.equal(info.style, defaultStyle);
     if (scene.styles) {
-      const alternate = scene.styles[1].id;
-      const originalFrame = await page.evaluate(() => { scenePlayer.seek(5); return scenePlayer.png(); });
+      const alternate = scene.styles.find(style => style.id !== defaultStyle).id;
+      const defaultFrame = await page.evaluate(() => { scenePlayer.seek(5); return scenePlayer.png(); });
       await page.getByRole('button', { name: 'Plein écran', exact: true }).click();
       const stylePicker = page.locator('#fullscreen-controls #style-select');
       await stylePicker.selectOption(alternate);
@@ -54,16 +56,16 @@ try {
       assert.equal(variant.playing, false);
       assert.equal(await page.locator('#chapter option:checked').textContent(), variant.chapter);
       assert.equal(new URL(page.url()).searchParams.get('style'), alternate);
-      assert.notEqual(await page.evaluate(() => scenePlayer.png()), originalFrame);
+      assert.notEqual(await page.evaluate(() => scenePlayer.png()), defaultFrame);
       await page.locator('#fullscreen-controls #play').click();
       await page.waitForFunction(() => scenePlayer.inspect().time > 5);
       await page.evaluate(() => document.exitFullscreen());
       await page.reload();
       await page.waitForFunction(() => window.scenePlayer);
       assert.equal(await page.evaluate(() => scenePlayer.inspect().style), alternate);
-      await page.locator('#transport #style-select').selectOption('original');
+      await page.locator('#transport #style-select').selectOption(defaultStyle);
       assert.equal(new URL(page.url()).searchParams.get('style'), null);
-      assert.ok(await page.evaluate(original => { scenePlayer.seek(5); return scenePlayer.png() === original; }, originalFrame));
+      assert.ok(await page.evaluate(target => { scenePlayer.seek(5); return scenePlayer.png() === target; }, defaultFrame));
     }
     await page.getByRole('button', { name: 'Lecture', exact: true }).click();
     await page.waitForFunction(() => scenePlayer.inspect().time > 0);

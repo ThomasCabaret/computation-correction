@@ -224,12 +224,13 @@ function boardSurface(ctx, layout, paths) {
 
 function board(ctx, frame, cache) {
   if (!cache.canvas) {
+    const paths = frame.layout.connections.map(([a, b]) => chipRoute(a, b));
     const canvas = document.createElement('canvas');
     canvas.width = WIDTH; canvas.height = HEIGHT;
     const surface = canvas.getContext('2d');
     surface.translate(WIDTH / 2, HEIGHT / 2);
-    boardSurface(surface, frame.layout, cache.paths);
-    cache.canvas = canvas;
+    boardSurface(surface, frame.layout, paths);
+    Object.assign(cache, { canvas, paths, reverse: paths.map(path => route([...path.points].reverse())) });
   }
   const { canvas, paths, reverse } = cache;
   ctx.save();
@@ -282,10 +283,6 @@ export class IntroStage {
 
   render(frame, annotations, style) {
     const ctx = this.ctx;
-    if (frame.kind === 'composants-faillibles' && !this.cache.paths) {
-      const paths = frame.layout.connections.map(([a, b]) => chipRoute(a, b));
-      Object.assign(this.cache, { paths, reverse: paths.map(path => route([...path.points].reverse())) });
-    }
     if (style === 'retro-80') retroTuring(ctx, frame);
     else if (style === 'plan-technique') technicalArchitecture(ctx, frame);
     else if (style === 'circuit-moderne') modernBoard(ctx, frame, this.cache);
