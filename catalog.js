@@ -41,4 +41,8 @@ export const animations = [{
   id: 'composants-faillibles', title: 'Des composants faillibles', duration: 23,
   format: 'Introduction · carte de 150 composants', preview: 'composants-faillibles',
   description: 'Prendre du recul sur une carte animée par ses signaux, où les défauts locaux apparaissent en rouge.',
+}, {
+  id: 'cerveau', title: 'Quel est ce réseau ?', duration: 44,
+  format: 'Conclusion · réseau et fiabilité', preview: 'cerveau',
+  description: 'Suivre quatre indices autour d’un réseau de points qui grandit et révèle sa forme.',
 }];

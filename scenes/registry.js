@@ -4,6 +4,7 @@ import { createColonyScene } from './colonies-2d.js';
 import { createAsynchronousScene } from './asynchronous.js';
 import { createRecursiveScene } from './recursive-colonies.js';
 import { createArchitectureScene, createComponentsScene, createTuringScene } from './intro-scenes.js';
+import { createBrainScene } from './brain-finale.js';
 import { animations } from '../catalog.js';
 
 // Every scene owns its scientific data and its timeline. The player and renderer
@@ -17,6 +18,7 @@ const implementations = {
   'machine-turing': { renderer: 'intro', create: createTuringScene },
   'architecture-von-neumann': { renderer: 'intro', create: createArchitectureScene },
   'composants-faillibles': { renderer: 'intro', create: createComponentsScene },
+  cerveau: { renderer: 'brain', create: createBrainScene },
 };
 export const scenes = animations.map(item => ({ ...item, ...implementations[item.id] }));
 

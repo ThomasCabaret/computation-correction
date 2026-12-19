@@ -5,6 +5,7 @@ import { ColonyStage } from './colony-stage.js';
 import { AsyncStage } from './async-stage.js';
 import { RecursiveStage } from './recursive-stage.js';
 import { IntroStage } from './intro-stage.js';
+import { BrainStage } from './brain-stage.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -16,7 +17,7 @@ let frame, stage;
 let rendererType = definition.renderer || 'voxel';
 const renderers = {
   voxel: VoxelStage, circuit: CircuitStage, colonies: ColonyStage,
-  asynchronous: AsyncStage, recursive: RecursiveStage, intro: IntroStage,
+  asynchronous: AsyncStage, recursive: RecursiveStage, intro: IntroStage, brain: BrainStage,
 };
 function createStage() {
   const Stage = renderers[definition.renderer || 'voxel'];

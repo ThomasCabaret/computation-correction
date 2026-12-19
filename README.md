@@ -1,6 +1,6 @@
 # Calcul fiable — laboratoires interactifs
 
-Double-cliquer sur **`lancer_simulation.bat`**. Le navigateur ouvre le **tableau de bord**, point d’entrée commun aux deux simulations et aux huit scènes d’animation. Le seul prérequis est Node.js. Le lanceur installe les dépendances si nécessaire au premier lancement. Garder la console ouverte ; `Ctrl+C` arrête le serveur.
+Double-cliquer sur **`lancer_simulation.bat`**. Le navigateur ouvre le **tableau de bord**, point d’entrée commun aux deux simulations et aux neuf scènes d’animation. Le seul prérequis est Node.js. Le lanceur installe les dépendances si nécessaire au premier lancement. Garder la console ouverte ; `Ctrl+C` arrête le serveur.
 
 Depuis un terminal dans ce dossier :
 
@@ -36,6 +36,10 @@ Les trois scènes s’exportent avec le même lecteur. Exemple de séquence PNG 
 ```powershell
 npm run render -- --scene machine-turing --fps 30
 ```
+
+## La scène de conclusion
+
+**Quel est ce réseau ?** (`cerveau`, 44 s). Le réseau grandit autour d’un point d’interrogation. Quatre pictogrammes apparaissent au fil du récit. Vers 26 s, les mêmes points et connexions se réorganisent en un cerveau de profil. Le réseau s’illumine en blanc à partir de 35 s. Les légendes des pictogrammes peuvent être masquées avec **Textes** dans le lecteur.
 
 ## Mémoire 2D
 
