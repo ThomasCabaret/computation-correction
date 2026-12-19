@@ -1,7 +1,8 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { animations, defaultAnimationStyle } from '../catalog.js';
+import { illustrations } from '../illustrations/catalog.js';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:8080';
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -15,6 +16,7 @@ try {
   await page.locator('.card').last().waitFor();
   assert.equal(await page.locator('#simulation-cards .card').count(), 2);
   assert.equal(await page.locator('#animation-cards .card').count(), animations.length);
+  assert.equal(await page.locator('#illustration-cards .card').count(), illustrations.length);
   await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth === 800));
   assert.equal(await page.locator('canvas').count(), 0, 'aucune simulation ne tourne sur le tableau de bord');
   await mkdir('tmp/dashboard', { recursive: true });
@@ -29,6 +31,62 @@ try {
   assert.match(await page.locator('#export-command').textContent(), /--scene colonies-2d --fps 30$/);
   await page.getByRole('button', { name: 'Copier la commande' }).click();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'npm run render -- --scene colonies-2d --fps 30');
+  await page.locator('[data-id="bruit-stable"]').click();
+  await page.getByRole('heading', { name: 'Le bruit au fil des cycles' }).waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('slide'), '1');
+  await mkdir('tmp/dashboard/illustrations', { recursive: true });
+  let corrected;
+  for (const [index, title] of ['Bruit stable', 'Comparaison'].entries()) {
+    await page.getByRole('button', { name: title, exact: true }).click();
+    assert.equal(new URL(page.url()).searchParams.get('slide'), String(index + 1));
+    const [svg] = await Promise.all([
+      page.waitForEvent('download'), page.getByRole('link', { name: 'SVG éditable' }).click(),
+    ]);
+    const svgPath = `tmp/dashboard/illustrations/${svg.suggestedFilename()}`;
+    await svg.saveAs(svgPath);
+    const vector = await readFile(svgPath, 'utf8');
+    const groups = await page.evaluate(source => {
+      const svg = new DOMParser().parseFromString(source, 'image/svg+xml');
+      const stable = svg.getElementById('avec-correction');
+      const counts = group => [...group.querySelectorAll('g[aria-label^="État"]')].map(state => ({
+        dots: state.querySelectorAll('[data-bit]').length,
+        errors: state.querySelectorAll('[data-fault="true"]').length,
+      }));
+      const naive = svg.getElementById('sans-correction');
+      return { stable: stable.outerHTML, corrected: counts(stable), naive: naive ? counts(naive) : null };
+    }, vector);
+    assert.deepEqual(groups.corrected, [2, 3, 1, 2].map(errors => ({ dots: 12, errors })));
+    if (index === 0) {
+      assert.equal(groups.naive, null);
+      corrected = groups.stable;
+    } else {
+      assert.equal(groups.stable, corrected);
+      assert.deepEqual(groups.naive, [0, 2, 5, 7].map(errors => ({ dots: 12, errors })));
+    }
+
+    const [png] = await Promise.all([
+      page.waitForEvent('download'), page.getByRole('button', { name: 'PNG transparent' }).click(),
+    ]);
+    const pngPath = `tmp/dashboard/illustrations/${png.suggestedFilename()}`;
+    await png.saveAs(pngPath);
+    const alpha = await page.evaluate(async data => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image, 0, 0);
+      const inRegion = (x, width) => ctx.getImageData(x, 0, width, canvas.height)
+        .data.some((value, i) => i % 4 === 3 && value > 0);
+      return { width: canvas.width, height: canvas.height, left: inRegion(0, 960),
+        corrected: inRegion(960, 450), naive: inRegion(1410, 510) };
+    }, (await readFile(pngPath)).toString('base64'));
+    assert.deepEqual(alpha, { width: 1920, height: 1080, left: false, corrected: true, naive: index === 1 });
+  }
+  await page.getByRole('link', { name: '← Tableau de bord', exact: true }).click();
+  await page.locator('.card').last().waitFor();
   for (const [id, api] of [['memoire-2d', 'toomDemo'], ['calcul-3d', 'volumeDemo']]) {
     await page.locator(`[data-id="${id}"]`).click();
     await page.waitForFunction(name => window[name], api);
@@ -80,5 +138,5 @@ try {
     assert.equal(response.status(), 200, path);
   }
   assert.deepEqual(errors, []);
-  console.log('PASS : catalogue, aperçus, mobile, liens aller-retour, lecture et plein écran de chaque scène, commande d’export et ressources locales.');
+  console.log('PASS : catalogue, mobile, planches SVG et PNG alpha, lecture, plein écran et ressources locales.');
 } finally { await browser.close(); }

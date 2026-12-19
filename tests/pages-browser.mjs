@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
 import { animations } from '../catalog.js';
+import { illustrations } from '../illustrations/catalog.js';
 
 const root = resolve('output/pages');
 const prefix = '/computation-correction/';
@@ -43,8 +44,9 @@ try {
   const question = page.getByRole('textbox', { name: /Quel est le nom du projet/ });
   const submit = page.getByRole('button', { name: 'Entrer dans le labo' });
   const playerUrl = `${base}scenes.html?scene=von-neumann&paused`;
+  const illustrationUrl = `${base}illustrations.html?id=bruit-stable&slide=2`;
   if (invited) {
-    for (const url of [base, `${base}memoire-2d.html`, `${base}calcul-3d.html`, playerUrl]) {
+    for (const url of [base, `${base}memoire-2d.html`, `${base}calcul-3d.html`, illustrationUrl, playerUrl]) {
       await page.goto(url);
       await question.waitFor();
       assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex, nofollow');
@@ -69,7 +71,7 @@ try {
   await page.locator('.card').last().waitFor();
   assert.equal(page.url(), base);
   assert.equal(await question.count(), 0);
-  assert.equal(await page.locator('.card').count(), 2 + animations.length);
+  assert.equal(await page.locator('.card').count(), 2 + animations.length + illustrations.length);
   await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
   for (const [id, api] of [['memoire-2d', 'toomDemo'], ['calcul-3d', 'volumeDemo']]) {
     await page.locator(`[data-id="${id}"]`).click();
@@ -83,6 +85,16 @@ try {
     await page.getByRole('link', { name: '← Tableau de bord', exact: true }).click();
     await page.locator('.card').last().waitFor();
   }
+  await page.goto(illustrationUrl);
+  await page.getByRole('heading', { name: 'Le bruit au fil des cycles' }).waitFor();
+  assert.equal(await page.getByRole('button', { name: 'Comparaison' }).getAttribute('aria-pressed'), 'true');
+  assert.ok(await page.evaluate(async () => {
+    const image = document.getElementById('slide-image');
+    await image.decode();
+    return image.naturalWidth === 1920 && document.documentElement.scrollWidth <= innerWidth;
+  }));
+  await page.getByRole('link', { name: '← Tableau de bord', exact: true }).click();
+  await page.locator('.card').last().waitFor();
   for (const path of ['README.md', 'user/plan_episode.txt', 'publications/README.md']) {
     assert.equal((await page.request.get(base + path)).status(), 200, path);
   }

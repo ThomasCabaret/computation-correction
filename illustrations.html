@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <title>Calcul fiable — illustrations</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./dashboard.css">
+  <link rel="stylesheet" href="./illustrations/player.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./">← Tableau de bord</a></header>
+  <main class="illustration-player">
+    <h1 id="illustration-title"></h1>
+    <div class="illustration-controls">
+      <div id="slides" role="group" aria-label="Choisir une planche"></div>
+      <div class="illustration-downloads" role="group" aria-label="Télécharger la planche affichée">
+        <a id="download-svg" download>SVG éditable</a>
+        <button id="download-png" type="button">PNG transparent</button>
+      </div>
+    </div>
+    <figure class="illustration-frame">
+      <img id="slide-image" alt="" width="1920" height="1080">
+    </figure>
+    <p class="illustration-size">1920 × 1080 · fond transparent</p>
+    <p id="download-status" role="status"></p>
+  </main>
+  <script type="module" src="./illustrations/player.js"></script>
+</body>
+</html>

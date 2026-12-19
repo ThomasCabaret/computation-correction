@@ -17,6 +17,8 @@ Le tableau de bord sépare les expériences pilotables des scènes scriptées, a
 
 Le dossier `user/` rassemble les fichiers de préparation de l’épisode, dont le [plan](user/plan_episode.txt), le [script en cours](user/ScriptSave.txt) et les images de référence. Les publications et leur index sont dans `publications/`.
 
+La section **Illustrations** contient les planches fixes pour le montage. Ouvrir [Le bruit au fil des cycles](http://127.0.0.1:8080/illustrations.html?id=bruit-stable), choisir une planche, puis télécharger son **SVG éditable** ou son **PNG transparent** en 1920 × 1080. Les deux planches partagent le même cadrage avec la moitié gauche libre pour la caméra.
+
 ## GitHub Pages
 
 1. Sur GitHub, ouvrir **Settings → Pages**, puis choisir **GitHub Actions** comme **Source**.

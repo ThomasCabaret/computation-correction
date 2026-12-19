@@ -1,0 +1,16 @@
+.illustration-player { padding-top: 30px; padding-bottom: 32px; }
+.illustration-player h1 { font-size: clamp(29px, 4.5vw, 46px); }
+.illustration-controls, #slides, .illustration-downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.illustration-controls { justify-content: space-between; gap: 12px; margin: 20px 0 14px; }
+#slides button[aria-pressed="true"] { border-color: #b7ead2; color: #b7ead2; background: #233740; }
+.illustration-downloads a { color: #b7ead2; font-size: 12px; padding: 9px 11px; }
+.illustration-downloads a:hover { text-decoration: underline; }
+.illustration-frame {
+  position: relative; margin: 0; aspect-ratio: 16 / 9;
+  overflow: hidden; border: 1px solid #35445a; border-radius: 6px;
+  background: conic-gradient(#1b2737 25%, #222f40 0 50%, #1b2737 0 75%, #222f40 0) 0 0 / 24px 24px;
+}
+.illustration-frame::after { position: absolute; inset: 0 50% 0 auto; border-right: 1px dashed #91a4b95c; content: ''; pointer-events: none; }
+.illustration-frame img { display: block; width: 100%; height: auto; }
+.illustration-size, #download-status { margin: 8px 0 0; color: #a7b9cc; font-size: 12px; }
+#download-status:empty { display: none; }
