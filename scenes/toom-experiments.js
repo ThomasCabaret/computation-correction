@@ -1,5 +1,6 @@
-import { createRandom, majorityStep, neighborhood, noiseStep, readMemory } from '../simulation.js';
+import { majorityStep, neighborhood } from '../simulation.js';
 import { mix, smooth } from './intro-scenes.js';
+import { cycleRun, sampledCycle } from './toom-runs.js';
 
 const WEST = -1;
 const SMALL_SIZE = 8;
@@ -22,57 +23,6 @@ export const EXPERIMENT_TIMES = {
 
 function cameraBetween(from, to, progress) {
   return { x: mix(from.x, to.x, progress), y: mix(from.y, to.y, progress), pitch: mix(from.pitch, to.pitch, progress) };
-}
-
-function cycleRun(size, count, dt, seed, probabilityAt) {
-  let state = new Uint8Array(size ** 2);
-  const rng = createRandom(seed);
-  const measurements = [{ time: 0, count: 0 }];
-  const cycles = Array.from({ length: count }, (_, i) => {
-    const probability = probabilityAt(i);
-    const before = state;
-    const { state: corrected, changed } = majorityStep(before, size, WEST);
-    const { state: after, flipped } = noiseStep(corrected, probability, rng);
-    state = after;
-    for (const [phase, grid] of [[.38, corrected], [.68, after]]) {
-      measurements.push({ time: (i + phase) * dt, count: readMemory(grid).ones });
-    }
-    return {
-      before, corrected, after, flipped, probability,
-      repaired: changed.filter(index => corrected[index] === 0),
-      spread: changed.filter(index => corrected[index] === 1),
-    };
-  });
-  return { size, cycles, measurements, dt, duration: count * dt };
-}
-
-function sampledCycle(run, clock, placement, alpha = 1) {
-  const time = Math.max(0, Math.min(run.duration, clock));
-  const index = Math.min(run.cycles.length - 1, Math.floor(time / run.dt));
-  const position = time / run.dt - index;
-  const step = run.cycles[index];
-  const state = position < .38 ? step.before : position < .68 ? step.corrected : step.after;
-  const running = clock >= 0 && clock < run.duration;
-  const flashes = [];
-  let cue, highlights = [], vote = null;
-  if (running) {
-    if (placement === 'side' && position < .38 && step.repaired.length) {
-      const target = step.repaired[index % step.repaired.length];
-      highlights = neighborhood(target, run.size, WEST);
-      cue = { rule: 'toom', target };
-      if (position >= .17) vote = 0;
-    }
-    if (position >= .38 && position < .75) {
-      const intensity = 1 - smooth((position - .38) / .37);
-      flashes.push({ cells: step.repaired, kind: 'correction', intensity }, { cells: step.spread, kind: 'spread', intensity });
-    }
-    if (position >= .68) flashes.push({ cells: step.flipped, kind: 'noise', intensity: 1 - smooth((position - .68) / .32) });
-  }
-  return {
-    cycle: index, size: run.size, state, cue, vote, highlights, flashes,
-    phase: placement === 'side' ? 'monitoring' : 'noise-ramp',
-    monitor: { placement, alpha, time, probability: step.probability, count: readMemory(state).ones, measurements: run.measurements },
-  };
 }
 
 function frameOf(state, size, camera, phase, extra = {}) {

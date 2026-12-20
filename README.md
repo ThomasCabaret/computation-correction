@@ -21,7 +21,9 @@ La section **Illustrations** contient les planches fixes pour le montage. Ouvrir
 
 La planche [Durée de vie du calcul](http://127.0.0.1:8080/illustrations.html?id=duree-de-vie) accompagne le passage filmé en plan serré. Les deux colonnes tiennent dans les quarts extérieurs du cadre.
 
-[Mémoire de Toom · Partie 1](http://127.0.0.1:8080/scenes.html?scene=toom-partie-1&paused) montre la croix, le vote de Toom (centre, haut, gauche), le suivi du bruit et l’érosion d’une colonne devenue segment après agrandissement. La dernière séquence cadre une fenêtre dans une grille torique de 36 × 36. La courbe compte les 1 sur toute cette grille et le chapitre **Bascule vers 1** repère le changement de majorité dans la trajectoire rejouée. L’ouverture et les expériences finales sont scriptées séparément dans `scenes/toom-part-one.js` et `scenes/toom-experiments.js`. L’export en séquence PNG HD s’obtient avec `npm run render -- --scene toom-partie-1 --fps 30`.
+[Mémoire de Toom · Partie 1](http://127.0.0.1:8080/scenes.html?scene=toom-partie-1&paused) montre la croix, le vote de Toom (centre, haut, gauche), le suivi du bruit et l’érosion d’une colonne devenue segment après agrandissement. Le champ recadré compte les 1 sur une grille torique de 36 × 36. La comparaison finale rejoue une grille 8 × 8 à 17 % de bruit et deux grilles de taille différente à 5,7 %, avec une bascule marquée quand la majorité de 1 se maintient sur six cycles. Les blocs scriptés sont dans `scenes/toom-part-one.js`, `scenes/toom-experiments.js` et `scenes/toom-comparison.js`. L’export en séquence PNG HD s’obtient avec `npm run render -- --scene toom-partie-1 --fps 30`.
+
+Le taux affiché est la probabilité d’inversion d’une cellule, identique dans les deux sens. L’amplitude du bruit sur le diagramme de phase vaut la somme de ces deux probabilités. [Diagramme de phase de Toom, figure 12](https://iontrap.duke.edu/files/2025/03/RevModPhys.95.031001.pdf#page=23).
 
 ## GitHub Pages
 

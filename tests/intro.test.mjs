@@ -6,7 +6,7 @@ import { additionHistory } from '../scenes/terminal-addition.js';
 import { BOARD_H, BOARD_W, modernWiring } from '../scenes/modern-wiring.js';
 import { majorityStep } from '../simulation.js';
 import { EXPERIMENT_TIMES } from '../scenes/toom-experiments.js';
-import { OPENING_DURATION } from '../scenes/toom-part-one.js';
+import { COMPARISON_START, OPENING_DURATION } from '../scenes/toom-part-one.js';
 
 test('la bande de la machine s’arrête sur le résultat de Brady', () => {
   const history = turingHistory();
@@ -123,7 +123,7 @@ test('la montée du bruit bascule vers une majorité de 1 sur la trajectoire fin
   const scene = getScene('toom-partie-1').create();
   const ramp = OPENING_DURATION + EXPERIMENT_TIMES.ramp;
   const early = scene.sample(ramp + 6);
-  const late = scene.sample(scene.duration);
+  const late = scene.sample(COMPARISON_START - .1);
   assert.equal(early.size, 36);
   assert.ok(early.camera.crop < 1080);
   assert.ok(early.monitor.probability < late.monitor.probability);
@@ -131,6 +131,28 @@ test('la montée du bruit bascule vers une majorité de 1 sur la trajectoire fin
   assert.equal(late.monitor.count, late.state.filter(bit => bit === 1).length);
   assert.ok(late.monitor.count * 2 > late.state.length);
   assert.equal(late.phase, 'wide-hold');
+});
+
+test('la comparaison lance les tailles ensemble et montre la 7 × 7 basculer en premier', () => {
+  const scene = getScene('toom-partie-1').create();
+  const sample = t => scene.sample(COMPARISON_START + t).comparison;
+  const setup = sample(10);
+  assert.equal(setup.left.size, 8);
+  assert.ok(setup.left.monitor.probability > setup.right[0].monitor.probability);
+  assert.equal(setup.barred, 1);
+  assert.ok(setup.rightAlpha.every(alpha => alpha === 0));
+  const middle = sample(28);
+  const [smaller, larger] = middle.right;
+  assert.deepEqual([smaller.size, larger.size], [7, 8]);
+  assert.equal(smaller.monitor.time, larger.monitor.time);
+  assert.equal(smaller.monitor.probability, larger.monitor.probability);
+  assert.ok(smaller.monitor.count * 2 > smaller.state.length);
+  assert.ok(larger.monitor.count * 2 < larger.state.length);
+  assert.ok(larger.monitor.lossAt - smaller.monitor.lossAt > 10);
+  for (const frame of sample(scene.duration - COMPARISON_START).right) {
+    assert.ok(frame.monitor.count * 2 > frame.state.length);
+    assert.equal(frame.monitor.count, frame.state.filter(bit => bit === 1).length);
+  }
 });
 
 test('le processeur lit son programme, additionne et écrit dans la même mémoire', () => {

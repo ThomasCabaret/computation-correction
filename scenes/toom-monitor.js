@@ -6,12 +6,12 @@ const GRID_LINE = '#364b60';
 const percent = new Intl.NumberFormat('fr-FR', { style: 'percent', maximumFractionDigits: 1 });
 const seconds = value => String(Math.round(value)).concat(' s');
 
-function slider(ctx, x, y, width, rate, compact) {
+export function drawToomSlider(ctx, x, y, width, rate, { compact = false, cap = .15 } = {}) {
   label(ctx, 'Taux de défaillance', x, y, { size: compact ? 27 : 32 });
   label(ctx, percent.format(rate), x + width, y, { size: compact ? 32 : 40, color: CYAN, align: 'right', mono: true });
 
   const py = y + (compact ? 57 : 63);
-  const length = width * Math.min(1, rate / .15);
+  const length = width * Math.min(1, rate / cap);
   box(ctx, x, py - 4, width, 8, 4, GRID_LINE);
   if (length > 0) box(ctx, x, py - 4, length, 8, 4, '#73aacd');
   ctx.beginPath();
@@ -20,11 +20,12 @@ function slider(ctx, x, y, width, rate, compact) {
   ctx.fill();
   const size = compact ? 15 : 18;
   label(ctx, '0 %', x, py + 28, { size, color: C.muted });
-  label(ctx, '15 %', x + width, py + 28, { size, color: C.muted, align: 'right' });
+  label(ctx, percent.format(cap), x + width, py + 28, { size, color: C.muted, align: 'right' });
 }
 
-function chart(ctx, monitor, x, y, w, h, total, compact) {
-  const window = compact ? 12 : 9;
+export function drawToomChart(ctx, monitor, x, y, w, h, total, {
+  compact = false, window = compact ? 12 : 9, title = 'Évolution du nombre de défauts',
+} = {}) {
   const end = Math.max(window, monitor.time);
   const start = end - window;
   const max = compact ? total : Math.max(12, Math.ceil(Math.max(...monitor.measurements.map(point => point.count)) / 4) * 4);
@@ -32,7 +33,7 @@ function chart(ctx, monitor, x, y, w, h, total, compact) {
   const yOf = count => y + h - Math.min(count / max, 1) * h;
   const axisSize = compact ? 14 : 18;
   const captionY = y - (compact ? 29 : 52);
-  label(ctx, 'Évolution du nombre de défauts', x, captionY, { size: compact ? 25 : 31 });
+  label(ctx, title, x, captionY, { size: compact ? 25 : 31 });
   label(ctx, `${monitor.count} / ${total}`, x + w, captionY, {
     size: compact ? 23 : 26, color: monitor.count > total / 2 ? C.yellow : CYAN, align: 'right', mono: true,
   });
@@ -41,11 +42,17 @@ function chart(ctx, monitor, x, y, w, h, total, compact) {
     if (compact && count === max / 2) ctx.setLineDash([6, 6]);
     trace(ctx, [[x, py], [x + w, py]], compact && count === max / 2 ? '#9a7f51' : GRID_LINE, 1.15);
     ctx.setLineDash([]);
-    label(ctx, String(count), x - 11, py, { size: axisSize, color: C.muted, align: 'right', mono: true });
+    label(ctx, count.toLocaleString('fr-FR'), x - 11, py, { size: axisSize, color: C.muted, align: 'right', mono: true });
   }
   trace(ctx, [[x, y], [x, y + h]], GRID_LINE, 1.1);
   label(ctx, seconds(start), x, y + h + 18, { size: axisSize, color: C.muted });
   label(ctx, seconds(end), x + w, y + h + 18, { size: axisSize, color: C.muted, align: 'right' });
+  if (monitor.lossAt != null && monitor.lossAt >= start && monitor.lossAt <= monitor.time) {
+    const marker = xOf(monitor.lossAt);
+    ctx.setLineDash([4, 5]);
+    trace(ctx, [[marker, y], [marker, y + h]], C.yellow, 1.4);
+    ctx.setLineDash([]);
+  }
 
   const first = monitor.measurements.findLastIndex(point => point.time <= start);
   const history = monitor.measurements.slice(Math.max(0, first))
@@ -72,18 +79,18 @@ export function drawToomMonitor(ctx, monitor, size) {
   if (!monitor || monitor.alpha <= 0) return;
   const total = size ** 2;
   ctx.save();
-  ctx.globalAlpha = monitor.alpha;
+  ctx.globalAlpha *= monitor.alpha;
   if (monitor.placement === 'side') {
     box(ctx, 997, 206, 780, 666, 15, C.panel, C.line, 1.4);
-    slider(ctx, 1050, 269, 668, monitor.probability, false);
+    drawToomSlider(ctx, 1050, 269, 668, monitor.probability);
     trace(ctx, [[1046, 403], [1718, 403]], C.line, 1.5);
-    chart(ctx, monitor, 1087, 507, 631, 274, total, false);
+    drawToomChart(ctx, monitor, 1087, 507, 631, 274, total);
   } else {
     box(ctx, 0, 846, WIDTH, HEIGHT - 846, 0, C.panel);
     trace(ctx, [[0, 846], [WIDTH, 846]], GRID_LINE, 2);
-    slider(ctx, 76, 929, 561, monitor.probability, true);
+    drawToomSlider(ctx, 76, 929, 561, monitor.probability, { compact: true });
     trace(ctx, [[718, 884], [718, 1040]], C.line, 1.7);
-    chart(ctx, monitor, 828, 933, 1000, 100, total, true);
+    drawToomChart(ctx, monitor, 828, 933, 1000, 100, total, { compact: true });
   }
   ctx.restore();
 }

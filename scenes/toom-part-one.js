@@ -1,9 +1,11 @@
 import { createRandom, majorityStep, neighborhood } from '../simulation.js';
 import { film, smooth } from './intro-scenes.js';
 import { createToomExperiments, EXPERIMENT_DURATION } from './toom-experiments.js';
+import { COMPARISON_DURATION, createToomComparison } from './toom-comparison.js';
 
 export const TOOM_SIZE = 8;
 export const OPENING_DURATION = 112;
+export const COMPARISON_START = OPENING_DURATION + EXPERIMENT_DURATION;
 const COUNT = TOOM_SIZE ** 2;
 const CELLS = Array.from({ length: COUNT }, (_, index) => index);
 const WEST = -1;
@@ -135,6 +137,7 @@ export function createToomPartOne() {
   if (state.includes(1)) throw new Error('Le défaut de démonstration doit s’éroder entièrement.');
 
   const experiments = createToomExperiments();
+  const comparison = createToomComparison(experiments.sample(EXPERIMENT_DURATION));
   const chapters = [
     [0, 'Grille vide'], [2.4, 'Remplissage'], [7, 'Initialisation à zéro'], [11, 'Perturbations'],
     [20, 'Voisinage en croix'], [29.7, 'Corrections en série'], [41.65, 'Carré stable'],
@@ -142,9 +145,11 @@ export function createToomPartOne() {
     [87.45, 'Propagation par le vote majoritaire'], [firstErosion, 'Érosion du défaut'],
     [restoredAt, 'Grille restaurée'],
     ...experiments.chapters.map(([at, title]) => [OPENING_DURATION + at, title]),
+    ...comparison.chapters.map(([at, title]) => [COMPARISON_START + at, title]),
   ];
 
-  return film('toom-partie-1', 'Mémoire de Toom · Partie 1', OPENING_DURATION + EXPERIMENT_DURATION, chapters, time => {
+  return film('toom-partie-1', 'Mémoire de Toom · Partie 1', COMPARISON_START + COMPARISON_DURATION, chapters, time => {
+    if (time >= COMPARISON_START) return comparison.sample(time - COMPARISON_START);
     if (time >= OPENING_DURATION) return experiments.sample(time - OPENING_DURATION);
     const cycle = snapshots.findLastIndex(snapshot => snapshot.at <= time);
     const cells = snapshots[cycle].state;
