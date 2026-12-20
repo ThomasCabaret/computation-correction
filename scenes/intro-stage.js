@@ -309,7 +309,8 @@ export class IntroStage {
     else if (frame.kind === 'toom-partie-1') Object.assign(this.details, {
       faults: frame.state.filter(bit => bit === 1).length,
       blanks: frame.state.filter(bit => bit === -1).length,
-      neighborhood: frame.cue?.rule ?? null, vote: frame.vote,
+      neighborhood: frame.cue?.rule ?? null, vote: frame.vote, size: Math.sqrt(frame.state.length),
+      probability: frame.monitor?.probability ?? null,
     });
   }
 

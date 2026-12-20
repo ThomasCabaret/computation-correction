@@ -5,6 +5,8 @@ import { architectureHistory, turingHistory } from '../scenes/intro-scenes.js';
 import { additionHistory } from '../scenes/terminal-addition.js';
 import { BOARD_H, BOARD_W, modernWiring } from '../scenes/modern-wiring.js';
 import { majorityStep } from '../simulation.js';
+import { EXPERIMENT_TIMES } from '../scenes/toom-experiments.js';
+import { OPENING_DURATION } from '../scenes/toom-part-one.js';
 
 test('la bande de la machine s’arrête sur le résultat de Brady', () => {
   const history = turingHistory();
@@ -33,7 +35,8 @@ test('la scène de Toom déroule les perturbations et révèle la majorité en c
   const firstVote = scene.sample(25);
   assert.equal(firstVote.highlights.length, 5);
   assert.equal(firstVote.vote, 0);
-  assert.ok(ones(25) > ones(20));
+  assert.deepEqual(firstVote.state, scene.sample(20).state);
+  assert.equal(firstVote.flashes.length, 0);
   assert.equal(scene.sample(26.4).state[firstVote.cue.target], 0);
   assert.equal(ones(38.5), 0);
 });
@@ -64,16 +67,70 @@ test('le défaut irrégulier suit les pas toriques synchrones et la dernière im
   const scene = getScene('toom-partie-1').create();
   let state = scene.sample(86).state;
   assert.equal(state.filter(bit => bit === 1).length, 22);
+  let at = 89;
   for (let step = 0; state.includes(1); step++) {
     assert.ok(step < 16);
-    state = majorityStep(state, 8, -1).state;
-    assert.deepEqual([...scene.sample(88.01 + step * 1.16).state], [...state]);
+    const next = majorityStep(state, 8, -1);
+    const spread = next.changed.filter(index => next.state[index] === 1);
+    const shown = scene.sample(at + .01);
+    assert.deepEqual([...shown.state], [...next.state]);
+    assert.deepEqual(shown.flashes.find(flash => flash.kind === 'spread')?.cells ?? [], spread);
+    if (spread.length) assert.equal(scene.sample(at - .45).vote, 1);
+    state = next.state;
+    at += spread.length ? 2.85 : 1.1;
   }
-  const hold = scene.chapters.at(-1).time;
-  assert.ok(scene.duration - hold > 7);
+  const hold = scene.chapters.find(chapter => chapter.title === 'Grille restaurée').time;
+  assert.ok(OPENING_DURATION - hold > 7);
   assert.ok(scene.sample(hold + 1).state.every(bit => bit === 0));
-  assert.deepEqual(scene.sample(hold + 1).state, scene.sample(scene.duration).state);
-  assert.equal(scene.sample(scene.duration).flashes.length, 0);
+  assert.deepEqual(scene.sample(hold + 1).state, scene.sample(OPENING_DURATION - 1).state);
+  assert.equal(scene.sample(hold + 1).flashes.length, 0);
+});
+
+test('le suivi compte les défauts affichés et se fige avant le retour au centre', () => {
+  const scene = getScene('toom-partie-1').create();
+  const sample = t => scene.sample(OPENING_DURATION + t);
+  const T = EXPERIMENT_TIMES;
+  const counts = Array.from({ length: 60 }, (_, i) => {
+    const frame = sample(T.smallRun + .05 + i * .32);
+    assert.equal(frame.monitor.count, frame.state.filter(bit => bit === 1).length);
+    return frame.monitor.count;
+  });
+  assert.ok(Math.max(...counts) > 3);
+  const stopped = sample(T.smallStop + .2);
+  const fading = sample(T.fade + .5);
+  assert.deepEqual(fading.state, stopped.state);
+  assert.equal(fading.monitor.time, stopped.monitor.time);
+  assert.ok(fading.monitor.alpha < stopped.monitor.alpha);
+  assert.equal(sample(T.shiftBack + 2.7).camera.x, 960);
+});
+
+test('une colonne complète tient, le segment issu de l’agrandissement s’érode', () => {
+  const scene = getScene('toom-partie-1').create();
+  const sample = t => scene.sample(OPENING_DURATION + t);
+  const T = EXPERIMENT_TIMES;
+  const column = sample(T.enlarge - .1).state;
+  assert.deepEqual(majorityStep(column, 8, -1).state, column);
+  const extended = sample(T.segment - .1).state;
+  for (let row = 0; row < 10; row++) for (let col = 0; col < 10; col++) {
+    assert.equal(extended[row * 10 + col], row > 0 && row < 9 && col > 0 && col < 9 ? column[(row - 1) * 8 + col - 1] : 0);
+  }
+  const halfway = sample(T.segment + .59 * 4 + .05);
+  assert.equal(halfway.state.filter(bit => bit === 1).length, 4);
+  assert.ok(sample(T.field - .1).state.every(bit => bit === 0));
+});
+
+test('la montée du bruit bascule vers une majorité de 1 sur la trajectoire finale', () => {
+  const scene = getScene('toom-partie-1').create();
+  const ramp = OPENING_DURATION + EXPERIMENT_TIMES.ramp;
+  const early = scene.sample(ramp + 6);
+  const late = scene.sample(scene.duration);
+  assert.equal(early.size, 36);
+  assert.ok(early.camera.crop < 1080);
+  assert.ok(early.monitor.probability < late.monitor.probability);
+  assert.ok(early.monitor.count * 2 < early.state.length);
+  assert.equal(late.monitor.count, late.state.filter(bit => bit === 1).length);
+  assert.ok(late.monitor.count * 2 > late.state.length);
+  assert.equal(late.phase, 'wide-hold');
 });
 
 test('le processeur lit son programme, additionne et écrit dans la même mémoire', () => {

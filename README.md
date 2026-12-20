@@ -21,7 +21,7 @@ La section **Illustrations** contient les planches fixes pour le montage. Ouvrir
 
 La planche [Durée de vie du calcul](http://127.0.0.1:8080/illustrations.html?id=duree-de-vie) accompagne le passage filmé en plan serré. Les deux colonnes tiennent dans les quarts extérieurs du cadre.
 
-[Mémoire de Toom · Partie 1](http://127.0.0.1:8080/scenes.html?scene=toom-partie-1&paused) déroule l’introduction à la mémoire sur une grille centrée de 8 × 8. Selon le script, le vote de Toom utilise la cellule, celle du haut et celle de gauche. Les chapitres permettent de retrouver les quatre votes du carré, le premier coin érodé et la grille restaurée. L’export en séquence PNG HD s’obtient avec `npm run render -- --scene toom-partie-1 --fps 30`.
+[Mémoire de Toom · Partie 1](http://127.0.0.1:8080/scenes.html?scene=toom-partie-1&paused) montre la croix, le vote de Toom (centre, haut, gauche), le suivi du bruit et l’érosion d’une colonne devenue segment après agrandissement. La dernière séquence cadre une fenêtre dans une grille torique de 36 × 36. La courbe compte les 1 sur toute cette grille et le chapitre **Bascule vers 1** repère le changement de majorité dans la trajectoire rejouée. L’ouverture et les expériences finales sont scriptées séparément dans `scenes/toom-part-one.js` et `scenes/toom-experiments.js`. L’export en séquence PNG HD s’obtient avec `npm run render -- --scene toom-partie-1 --fps 30`.
 
 ## GitHub Pages
 

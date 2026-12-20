@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util';
 const base = process.env.BASE_URL || 'http://127.0.0.1:8080';
 const { values } = parseArgs({ options: { scene: { type: 'string' } } });
 const shots = [
-  ['du-bit-au-volume', 32], ['toom-partie-1', 64], ['von-neumann', 76], ['colonies-2d', 50],
+  ['du-bit-au-volume', 32], ['toom-partie-1', 125.5], ['von-neumann', 76], ['colonies-2d', 50],
   ['asynchrone-2d', 34], ['colonies-recursives', 13],
   ['machine-turing', 5.2], ['automate-terminal', 8],
   ['architecture-von-neumann', 5.6], ['composants-faillibles', 5.55],

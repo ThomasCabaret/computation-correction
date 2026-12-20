@@ -1,7 +1,9 @@
 import { createRandom, majorityStep, neighborhood } from '../simulation.js';
 import { film, smooth } from './intro-scenes.js';
+import { createToomExperiments, EXPERIMENT_DURATION } from './toom-experiments.js';
 
 export const TOOM_SIZE = 8;
+export const OPENING_DURATION = 112;
 const COUNT = TOOM_SIZE ** 2;
 const CELLS = Array.from({ length: COUNT }, (_, index) => index);
 const WEST = -1;
@@ -78,9 +80,7 @@ export function createToomPartOne() {
   for (const time of [15.75, 17.1, 18.15, 19.1]) isolatedFault(time);
 
   lecture(20, 23, 29.15, FOCAL_FAULT, 'cross', 26);
-  for (const time of [21.1, 23.8, 24.15]) isolatedFault(time);
   correct(26, FOCAL_FAULT, 'cross');
-  isolatedFault(27.5);
 
   let nextStart = 29.7;
   for (const target of CELLS.filter(index => state[index] === 1)) {
@@ -114,24 +114,38 @@ export function createToomPartOne() {
     (Math.floor(b / TOOM_SIZE) + b % TOOM_SIZE));
   for (let i = 0; i < orderedBlob.length; i += 5) noise(83.25 + i * .028, orderedBlob.slice(i, i + 5));
 
-  let erosionAt = 88;
+  let erosionAt = 89;
+  let firstErosion, restoredAt;
   for (let step = 0; step < 2 * TOOM_SIZE && state.includes(1); step++) {
     const next = majorityStep(state, TOOM_SIZE, WEST);
-    const target = next.changed.find(index => state[index] === 1);
-    if (target !== undefined) lecture(erosionAt - .42, erosionAt - .25, erosionAt + .39, target, 'toom', erosionAt);
-    write(erosionAt, next.changed, next.state, 'correction', .45);
-    erosionAt += 1.16;
+    const spread = next.changed.filter(index => next.state[index] === 1);
+    const repaired = next.changed.filter(index => next.state[index] === 0);
+    if (spread.length) {
+      lecture(erosionAt - 1.55, erosionAt - .83, erosionAt + 1.05, spread[0], 'toom', erosionAt);
+      marks.push({ at: erosionAt, cells: spread, kind: 'spread', duration: 1.04 });
+    } else {
+      firstErosion ??= erosionAt - .42;
+      if (repaired.length) lecture(erosionAt - .42, erosionAt - .25, erosionAt + .39, repaired[0], 'toom', erosionAt);
+    }
+    write(erosionAt, next.changed, next.state);
+    marks.push({ at: erosionAt, cells: repaired, kind: 'correction', duration: .45 });
+    restoredAt = erosionAt + .55;
+    erosionAt += spread.length ? 2.85 : 1.1;
   }
   if (state.includes(1)) throw new Error('Le défaut de démonstration doit s’éroder entièrement.');
 
+  const experiments = createToomExperiments();
   const chapters = [
     [0, 'Grille vide'], [2.4, 'Remplissage'], [7, 'Initialisation à zéro'], [11, 'Perturbations'],
     [20, 'Voisinage en croix'], [29.7, 'Corrections en série'], [41.65, 'Carré stable'],
     [44, 'Les quatre votes du carré'], [61, 'Règle de Toom'], [83.25, 'Défaut irrégulier'],
-    [87.58, 'Érosion du défaut'], [erosionAt - .61, 'Grille restaurée'],
+    [87.45, 'Propagation par le vote majoritaire'], [firstErosion, 'Érosion du défaut'],
+    [restoredAt, 'Grille restaurée'],
+    ...experiments.chapters.map(([at, title]) => [OPENING_DURATION + at, title]),
   ];
 
-  return film('toom-partie-1', 'Mémoire de Toom · Partie 1', 106, chapters, time => {
+  return film('toom-partie-1', 'Mémoire de Toom · Partie 1', OPENING_DURATION + EXPERIMENT_DURATION, chapters, time => {
+    if (time >= OPENING_DURATION) return experiments.sample(time - OPENING_DURATION);
     const cycle = snapshots.findLastIndex(snapshot => snapshot.at <= time);
     const cells = snapshots[cycle].state;
     const cue = cues.find(({ start, end }) => start <= time && time < end);

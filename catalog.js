@@ -14,9 +14,9 @@ export const animations = [{
   format: '2D → 3D · règle 54', preview: 'du-bit-au-volume',
   description: 'Du chronogramme d’un automate 1D aux mémoires de Toom : construction, correction, calcul et bruit.',
 }, {
-  id: 'toom-partie-1', title: 'Mémoire de Toom · Partie 1', duration: 106,
-  format: '2D · grille torique 8 × 8', preview: 'toom-partie-1',
-  description: 'La majorité en croix laisse un carré intact. Le voisinage de Toom ouvre un coin et érode le défaut.',
+  id: 'toom-partie-1', title: 'Mémoire de Toom · Partie 1', duration: 204,
+  format: '2D · votes locaux, bruit et érosion', preview: 'toom-partie-1',
+  description: 'Observer la règle de Toom, suivre le bruit dans la mémoire, puis comparer une colonne stable à un segment qui s’érode.',
 }, {
   id: 'von-neumann', title: 'Von Neumann · multiplexage', duration: 100,
   format: '3D · circuits binaires', preview: 'von-neumann',
