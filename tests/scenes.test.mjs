@@ -8,10 +8,31 @@ const scene = createBitToVolumeScene();
 test('le mur représente exactement les générations de la règle 54', () => {
   const { wall } = scene.scientific;
   for (let t = 1; t < wall.length; t++) assert.deepEqual(wall[t], ecaStep(wall[t - 1], 54));
-  const start = scene.sample(0), complete = scene.sample(14), rewind = scene.sample(18);
+  const start = scene.sample(0), complete = scene.sample(14), rewind = scene.sample(17);
   assert.equal(start.voxels.length, 32);
   assert.equal(complete.voxels.length, 32 * 25);
   assert.equal(rewind.voxels.length, 32);
+});
+
+test('la règle mise en évidence produit d’abord la seule cellule centrale de la génération 1', () => {
+  const { selected } = scene.metadata;
+  const { wall } = scene.scientific;
+  const rule = scene.sample(3.5);
+  const inputs = scene.sample(5);
+  const example = scene.sample(6);
+  assert.equal(scene.sample(0).rulePanel2d.rulesOpacity, 0);
+  assert.equal(rule.rulePanel2d.activeCode, 1);
+  assert.equal(rule.wallCue, undefined);
+  assert.deepEqual(inputs.wallCue.inputs.map(cell => cell.bit), [...wall[0].slice(selected - 1, selected + 2)]);
+  assert.equal(inputs.wallCue.result, null);
+  assert.equal(example.voxels.length, 33);
+  assert.deepEqual(example.voxels.at(-1), example.wallCue.result);
+  assert.equal(example.wallCue.result.x, example.wallCue.inputs[1].x);
+  assert.equal(example.wallCue.result.bit, wall[1][selected]);
+  assert.equal(example.wallCue.lensOpacity, 1);
+  assert.ok(scene.sample(7.1).wallCue.lensOpacity < .25);
+  assert.equal(scene.sample(7.4).voxels.length, 64);
+  assert.equal(scene.sample(7.4).wallCue, undefined);
 });
 
 test('le volume répète chaque bit dans 64 voxels jointifs', () => {
@@ -60,12 +81,12 @@ test('les gros plans ne portent aucun texte et le calcul retrouve sa règle en c
     assert.equal(image.title + image.subtitle + image.equation, '');
     assert.equal(image.labels.length, 0);
   }
-  const image = scene.sample(51);
+  const image = scene.sample(43);
   assert.equal(image.camera.centerX, 1 / 3);
   assert.deepEqual(image.rulePanel3d.inputs, [0, 0, 1]);
   assert.equal(image.rulePanel3d.output, 1);
   assert.equal(image.rulePanel3d.opacity, 1);
-  assert.equal(scene.sample(59).rulePanel3d, undefined);
+  assert.equal(scene.sample(53).rulePanel3d, undefined);
 });
 
 test('le mur et les mémoires apparaissent exclusivement par voxels entiers', () => {
@@ -73,7 +94,7 @@ test('le mur et les mémoires apparaissent exclusivement par voxels entiers', ()
   for (let frame = 0; frame < 24 * 60; frame++) {
     const time = frame / 60, image = scene.sample(time);
     assert.ok(image.voxels.every(v => v.sx === 0.68 && v.sy === 0.68 && v.sz === 0.68), `voxel partiel à ${time}s`);
-    assert.equal(image.voxels.length % 32, 0, 'les lignes sont complètes');
+    assert.equal(image.voxels.length % 32, image.wallCue?.result ? 1 : 0);
     if (time < 18) {
       assert.ok(image.voxels.every(v => Math.abs(v.y / 0.68 - Math.round(v.y / 0.68)) < 1e-10));
     } else {
@@ -85,44 +106,136 @@ test('le mur et les mémoires apparaissent exclusivement par voxels entiers', ()
 });
 
 test('la barre de calcul apparaît avant le fondu de la tranche et le travelling', () => {
-  const start = scene.sample(46), established = scene.sample(46.5), middle = scene.sample(47.25), end = scene.sample(48);
-  const inputs = new Set(scene.metadata.calculationInputs);
-  assert.ok([...inputs].every(index => start.highlights.some(v => v.index === index && v.color === 'yellow')));
+  const { calculationInputs, target } = scene.metadata;
+  for (const t of [37, 59.5, 82]) {
+    const opening = scene.sample(t + .3);
+    const triplet = scene.sample(t + .85);
+    assert.deepEqual(opening.highlights.map(v => v.index), [target]);
+    assert.equal(opening.voxels[target].kind, 'near');
+    assert.equal(opening.voxels.filter(v => v.kind === 'near').length, 1);
+    assert.equal(opening.voxels.filter(v => v.kind === 'fade').length, 63);
+    assert.equal(opening.fadeOpacity, .975);
+    assert.equal(triplet.fadeOpacity, opening.fadeOpacity);
+    assert.equal(triplet.voxels.filter(v => v.kind === 'near').length, 3);
+    assert.deepEqual(triplet.camera, opening.camera);
+  }
+  const established = scene.sample(38.3), middle = scene.sample(38.75), end = scene.sample(39.3);
+  assert.ok(calculationInputs.every(index => established.highlights.some(v => v.index === index)));
+  assert.ok(middle.highlights.every(v => v.sx === .68 && v.sy === .68 && v.sz === .68));
   assert.equal(established.voxels.filter(v => v.kind === 'near').length, 3);
   assert.equal(established.voxels.filter(v => v.kind === 'fade').length, 63);
   assert.ok(middle.fadeOpacity < established.fadeOpacity && middle.fadeOpacity > end.contextOpacity);
-  assert.deepEqual(start.camera, middle.camera, 'la caméra attend la fin du fondu');
-  assert.deepEqual(middle.camera, end.camera, 'le travelling commence seulement à 48s');
-  assert.equal(scene.sample(43).nearOpacity, 0.975);
-  assert.equal(scene.sample(59).nearOpacity, 0.975);
-  assert.equal(scene.sample(79).voxels.some(v => v.kind === 'near' || v.kind === 'fade'), false, 'la lecture finale conserve son rendu');
+  assert.deepEqual(established.camera, middle.camera, 'la caméra attend la fin du fondu');
+  assert.deepEqual(middle.camera, end.camera, 'le travelling commence après le fondu');
+  assert.equal(scene.sample(53).nearOpacity, 0.975);
+  assert.equal(scene.sample(75).nearOpacity, 0.975);
+  assert.ok(scene.sample(31).bounds.every(v => v.color !== 'green'));
+  assert.equal(scene.sample(42.5).arrows.length, 0);
+  const live = scene.sample(104);
+  assert.ok(live.voxels.every(v => v.kind === 'glass'));
+  assert.ok(live.contextOpacity > .028);
+  assert.ok(live.bounds.every(v => v.color !== 'green'));
 });
 
-test('le voisinage pédagogique est celui des règles réellement appliquées', () => {
-  const { example } = scene.scientific;
+test('un voisin erroné sélectionne une autre transition dont le résultat est différent', () => {
+  const { target, calculationInputs } = scene.metadata;
+  const { initial, wrongInput, wrongCalculated, calculated } = scene.scientific;
+  const expected = scene.sample(87);
+  const exposed = scene.sample(88.15);
+  const applied = scene.sample(89);
+  assert.equal(expected.rulePanel3d.applied, null);
+  assert.equal(exposed.state, wrongInput);
+  assert.equal(exposed.rulePanel3d.applied, null);
+  assert.equal(exposed.arrows.length, 0);
+  assert.equal(applied.rulePanel3d.applied.opacity, 1);
+  assert.deepEqual(applied.rulePanel3d.inputs, calculationInputs.map(i => initial[i]));
+  assert.deepEqual(applied.rulePanel3d.applied.inputs, calculationInputs.map(i => wrongInput[i]));
+  assert.equal(applied.rulePanel3d.output, calculated[target]);
+  assert.equal(applied.rulePanel3d.applied.output, wrongCalculated[target]);
+  assert.notEqual(wrongCalculated[target], calculated[target]);
+  assert.equal(scene.sample(92).state, wrongCalculated);
+});
+
+test('le tapis ajoute les majorités du volume et pousse les générations précédentes vers la gauche', () => {
+  assert.equal(scene.sample(108.9).decodedCarpet, undefined);
+  const start = scene.sample(112).decodedCarpet;
+  const later = scene.sample(112.5).decodedCarpet;
+  const mostRecent = start.rows.at(-1), next = later.rows.at(-1);
+  assert.equal(next.generation, mostRecent.generation + 1);
+  assert.equal(next.z, mostRecent.z);
+  assert.ok(later.rows.at(-2).z > mostRecent.z);
+  const snapshot = scene.scientific.traces[next.generation - 2].after;
+  const area = scene.metadata.size ** 2;
+  const replay = new VolumeSimulation({ length: scene.metadata.length, size: scene.metadata.size });
+  assert.equal(snapshot.length, next.bits.length * area);
+  replay.state = snapshot;
+  assert.deepEqual(next.bits, replay.decode());
+});
+
+test('la troisième rangée et le volume se figent une seconde pour montrer leurs correspondances', () => {
+  const early = scene.sample(110.05);
+  const start = scene.sample(110.1);
+  const end = scene.sample(111.05);
+  assert.equal(early.arrows.length, 0);
+  assert.equal(start.decodedCarpet.rows.length, 3);
+  assert.equal(start.state, end.state);
+  assert.deepEqual(start.camera, end.camera);
+  assert.deepEqual(start.decodedCarpet, end.decodedCarpet);
+  assert.deepEqual(start.arrows, end.arrows);
+  const whiteColumns = [...start.decodedCarpet.rows.at(-1).bits].filter(bit => bit === 1).length;
+  assert.equal(start.arrows.length, whiteColumns);
+  assert.ok(start.arrows.every(arrow => arrow.from[0] === arrow.to[0] && arrow.from[1] === arrow.to[1]));
+  assert.equal(scene.sample(111.1).arrows.length, 0);
+  assert.equal(scene.sample(111.6).decodedCarpet.rows.length, 4);
+});
+
+test('la jauge précède la courbe de durée de vie pendant que le tapis continue', () => {
+  const before = scene.sample(127.9);
+  const moving = scene.sample(130);
+  const gauge = scene.sample(132);
+  const conclusion = scene.sample(140);
+  assert.equal(moving.reliabilityPanel, undefined);
+  assert.ok(moving.camera.centerX < before.camera.centerX);
+  assert.ok(moving.camera.height > before.camera.height);
+  assert.equal(gauge.reliabilityPanel.gauge, 1);
+  assert.equal(gauge.reliabilityPanel.chart, 0);
+  assert.equal(conclusion.reliabilityPanel.curve, 1);
+  assert.ok(conclusion.cycle > gauge.cycle);
+  assert.ok(conclusion.decodedCarpet.rows.at(-1).generation > gauge.decodedCarpet.rows.at(-1).generation);
+});
+
+test('le calcul précède le vote dans les deux prises et seuls les résultats défaillants restent erronés', () => {
+  const { initial, defect, calculated, corrected } = scene.scientific;
   const { target, selected, toomInputs, calculationInputs } = scene.metadata;
-  assert.deepEqual(toomInputs.map(i => example.before[i]), [1, 0, 0]);
-  assert.deepEqual(calculationInputs.map(i => example.corrected[i]), [0, 0, 1]);
-  assert.equal(example.corrected[target], 0);
-  assert.equal(example.calculated[target], 1);
-  assert.equal(example.after[target], 0);
-  assert.ok(example.flipped.includes(target));
-  assert.deepEqual(example.corrected.subarray(selected * 64, (selected + 1) * 64),
-    majorityStep(example.before.subarray(selected * 64, (selected + 1) * 64), 8).state);
-  assert.equal(scene.sample(42).state[target], 1);
-  assert.equal(scene.sample(46).state[target], 0);
-  assert.equal(scene.sample(54).state[target], 1);
-  assert.equal(scene.sample(59).state[target], 0);
+  assert.deepEqual(calculationInputs.map(i => initial[i]), [0, 0, 1]);
+  assert.deepEqual(toomInputs.map(i => defect[i]), [0, 1, 1]);
+  assert.deepEqual(corrected.subarray(selected * 64, (selected + 1) * 64),
+    majorityStep(defect.subarray(selected * 64, (selected + 1) * 64), 8).state);
+  assert.equal(scene.sample(43).state, initial);
+  assert.equal(scene.sample(45).state, calculated);
+  assert.deepEqual(calculationInputs.map(i => scene.sample(46.8).voxels[i].bit), [0, 1, 1]);
+  assert.equal(scene.sample(53).state, defect);
+  assert.equal(scene.sample(55).state, corrected);
+  assert.equal(scene.sample(65).state, initial);
+  assert.equal(scene.sample(67).phase, 'calculation-failed');
+  assert.equal(scene.sample(67).state, defect);
+  assert.deepEqual(calculationInputs.map(i => scene.sample(67).voxels[i].bit), [0, 0, 1]);
+  assert.equal(scene.sample(75).phase, 'correction-inputs');
+  assert.equal(scene.sample(77).phase, 'correction-failed');
+  assert.equal(scene.sample(77).state, defect);
+  assert.equal(scene.sample(77).state[target], 0);
+  assert.equal(scene.sample(77).reference[selected], 1);
 });
 
 test('la lecture poursuit la même simulation et chaque frame peut être revisitée', () => {
-  const a = scene.sample(84.23);
-  scene.sample(20); scene.sample(93);
-  const b = scene.sample(84.23);
+  const a = scene.sample(104.23);
+  scene.sample(20); scene.sample(113);
+  const b = scene.sample(104.23);
   assert.deepEqual(a, b);
-  assert.equal(scene.sample(100).cycle, 61);
+  assert.equal(scene.sample(scene.duration).cycle, scene.scientific.traces.length + 1);
   const replay = new VolumeSimulation({ length: 32, rule: 54 });
-  replay.state = scene.scientific.injected.slice();
+  replay.state = scene.scientific.wrongCalculated.slice();
+  replay.reference = scene.scientific.referenceAfter.slice();
   replay.random = createRandom(scene.metadata.noiseSeed);
   for (let i = 0; i < scene.scientific.traces.length; i++) {
     replay.step(scene.metadata.probability);

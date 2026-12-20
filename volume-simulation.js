@@ -10,6 +10,19 @@ export function ecaStep(line, rule) {
   return next;
 }
 
+export function calculateVolume(state, length, area, rule) {
+  const calculated = new Uint8Array(state.length);
+  for (let x = 0; x < length; x++) {
+    const left = ((x + length - 1) % length) * area;
+    const center = x * area, right = ((x + 1) % length) * area;
+    for (let i = 0; i < area; i++) {
+      const code = 4 * state[left + i] + 2 * state[center + i] + state[right + i];
+      calculated[center + i] = (rule >>> code) & 1;
+    }
+  }
+  return calculated;
+}
+
 export class VolumeSimulation {
   constructor({ length = 48, size = 8, rule = 54, seed = 20261209, pattern = 'mixed' } = {}) {
     this.length = length; this.size = size; this.area = size * size;
@@ -41,15 +54,7 @@ export class VolumeSimulation {
     }
     let calculated = corrected;
     if (compute) {
-      calculated = new Uint8Array(this.state.length);
-      for (let x = 0; x < this.length; x++) {
-        const left = ((x + this.length - 1) % this.length) * this.area;
-        const center = x * this.area, right = ((x + 1) % this.length) * this.area;
-        for (let i = 0; i < this.area; i++) {
-          const code = 4 * corrected[left + i] + 2 * corrected[center + i] + corrected[right + i];
-          calculated[center + i] = (this.rule >>> code) & 1;
-        }
-      }
+      calculated = calculateVolume(corrected, this.length, this.area, this.rule);
       // Observation-only reference: never used to repair or evolve physical cells.
       this.reference = ecaStep(this.reference, this.rule);
       this.generation++;

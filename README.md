@@ -134,24 +134,28 @@ Source sur la règle 54 : [Complete Characterization of Structure of Rule 54](ht
 
 ## Scènes d’animation
 
-Le [lecteur de scènes](http://127.0.0.1:8080/scenes.html) est indépendant des deux simulateurs, qui restent accessibles. La première scène, **Du bit au volume**, dure **100 secondes**, en 1920 × 1080. Elle démarre automatiquement et s’arrête sur sa dernière image.
+Le [lecteur de scènes](http://127.0.0.1:8080/scenes.html) est indépendant des deux simulateurs, qui restent accessibles. La scène **Du bit au volume** dure **148 secondes**, en 1920 × 1080. Elle démarre automatiquement et s’arrête sur sa dernière image.
 
 | Temps | Mise en scène |
 |---|---|
-| 0–15 s | Vue strictement de face : une rangée de pixels et 24 générations de la règle 54 occupent les deux tiers gauches. Quatre transitions en couleurs sont rappelées à droite. |
+| 0–7,3 s | Légende des états A et B, puis règles de transition. Une loupe montre le triplet de la génération 0 et la première cellule écrite dans la génération 1. |
+| 7,3–15 s | La génération 1 se complète et le mur se déroule ligne par ligne. |
 | 15–18 s | Retour à la rangée initiale ; à 17 s, les règles s’effacent et la caméra révèle les cubes tout en recentrant la rangée. |
 | 18–24 s | Chaque mémoire grandit par côtés entiers de 1 à 8 voxels depuis le même coin, simultanément vers le bas et l’arrière. La taille 8 × 8 est atteinte à 20,8 s. |
 | 24–36 s | Volume opaque, puis transparence autour d’une tranche et zoom sur sa mémoire. |
-| 36–48 s | Défaut isolé et voisinage de Toom indiqués uniquement par les wireframes et les flèches, sans titre ni label. À 46 s, apparition de la barre de calcul ; de 46,5 à 48 s, fondu du reste de la tranche. |
-| 48–56 s | Les trois voxels impliqués se placent à gauche ; à droite, trois cubes colorés, une flèche et le cube résultat représentent la transition appliquée, sans chiffres ni texte. |
-| 56–66 s | Bruit à 1,5 % par voxel, inversion visible du voxel étudié sans texte, puis dézoom. |
-| 66–100 s | 60 cycles supplémentaires, tranche opaque dans le volume transparent et mouvements de caméra lents, puis arrêt. |
+| 37–49,9 s | Le cube central, puis le triplet, se détachent de la tranche presque opaque avant le fondu et le zoom. La règle en cubes apparaît à droite et le résultat est écrit au centre à 44 s. |
+| 49,9–57,8 s | Retour à la tranche, apparition d’un défaut isolé et correction de Toom à 54,25 s. |
+| 59,5–81 s | Reprise du même exemple. La cellule écrit l’état opposé à celui attendu à 66,5 s, puis le vote à 76,75 s laisse subsister le défaut. Les bandes orange et la croix signalent les deux défaillances. |
+| 82–94 s | Un voisin présente le mauvais état. Une seconde plus tard, la transition appliquée apparaît sous la transition attendue, avec un résultat différent. |
+| 94–109 s | Dézoom, puis lecture du volume translucide à 1,5 % de bruit. Les défauts apparaissent en orange opaque. |
+| 109–128 s | Le tapis ajoute une rangée décodée après chaque cycle. La troisième rangée et le volume se figent une seconde, le temps de relier les tranches à majorité blanche aux cases blanches, puis le défilement reprend. |
+| 128–148 s | Le volume et le tapis glissent à gauche. À droite, une jauge et une courbe qualitative relient un taux sous-critique à une augmentation exponentielle de la durée de vie avec la redondance. |
 
-Les états intermédiaires viennent du même moteur `VolumeSimulation` : correction, calcul et bruit sont effectivement distincts. Le défaut d’exemple est une perturbation contrôlée. La graine du bruit est choisie pour qu’une inversion soit visible sur le voxel étudié ; les tirages restent ceux d’une réalisation fixe du bruit, identique à chaque lecture. La référence idéale sert uniquement à repérer les défauts. La scène initiale du mur est sans bruit.
+Les états intermédiaires viennent du moteur `VolumeSimulation`. La scène montre l’écriture du résultat, puis le vote de Toom sur la tranche obtenue. Après les deux défaillances scriptées, le calcul avec un voisin erroné lance la trajectoire bruitée de la fin. Le tapis décode chaque tranche par la majorité de ses voxels. La référence idéale sert à repérer les défauts.
 
-Les voxels gardent toujours leur taille entière pendant la construction du mur et des mémoires ; seuls les mouvements de caméra restent continus. La croissance depuis un coin fixe conserve la position de tous les anciens voxels : les deux dimensions augmentent ensemble tous les 0,4 s, toujours du même côté. Pendant les gros plans, les faces de la tranche sont quasi opaques (opacité 97,5 %), avec des arêtes internes très discrètes. Le fondu vers les trois cases de calcul est terminé avant le début du travelling à 48 s. La lecture finale à partir de 66 s conserve le rendu et le rythme précédents.
+Les voxels gardent toujours leur taille entière pendant la construction du mur et des mémoires. La croissance depuis un coin fixe conserve la position des anciens voxels. Les deux dimensions augmentent ensemble tous les 0,4 s. Pendant les gros plans, les faces de la tranche sont quasi opaques (97,5 %) et le fondu vers les trois cases de calcul précède le travelling.
 
-Les commandes du lecteur sont **hors du cadre du film**. **Plein écran** montre uniquement le film. La case **Textes** peut masquer le nom « Règle 54 » du début ; les règles illustrées, les surlignages et les flèches restent visibles. Aucun titre d’étape, label de cellule ni équation n’est incrusté dans la partie 3D : ces éléments pourront être ajoutés au montage. **Image HD** télécharge une image PNG 1920 × 1080, avec les illustrations visibles mais sans commandes. La barre temporelle et la liste des chapitres permettent de revoir un passage.
+Les commandes du lecteur sont **hors du cadre du film**. **Plein écran** montre uniquement le film. La case **Textes** masque les intitulés de la légende et des transitions. Les illustrations, les surlignages et les flèches restent visibles. **Image HD** télécharge une image PNG 1920 × 1080. La barre temporelle et la liste des chapitres permettent de revoir un passage.
 
 Raccourcis : `Espace` lecture/pause, `R` rejouer, `F` plein écran, `H` masquer/afficher le lecteur, flèches gauche/droite pour avancer ou reculer d’une image, `Maj` + flèches pour cinq secondes. Quand le lecteur est masqué, déplacer la souris dans le film le fait revenir. Le mode [film seul](http://127.0.0.1:8080/scenes.html?clean) reste sans commandes jusqu’à `H`.
 
@@ -174,7 +178,7 @@ Après `npm ci`, Chrome ou Edge doit être installé. L’exporteur démarre son
 npm run render
 ```
 
-Cela écrit les 6 000 images PNG du film à 60 images/s dans `output/scenes/du-bit-au-volume`, avec un manifeste `render.json`. Pour exporter seulement un extrait à 30 images/s :
+Cela écrit les 8 880 images PNG du film à 60 images/s dans `output/scenes/du-bit-au-volume`, avec un manifeste `render.json`. Pour exporter seulement un extrait à 30 images/s :
 
 ```powershell
 npm run render -- --start 41 --end 48 --fps 30 --output output/scenes/correction

@@ -10,7 +10,7 @@ export const simulations = [{
 }];
 
 export const animations = [{
-  id: 'du-bit-au-volume', title: 'Du bit au volume', duration: 100,
+  id: 'du-bit-au-volume', title: 'Du bit au volume', duration: 148,
   format: '2D → 3D · règle 54', preview: 'du-bit-au-volume',
   description: 'Du chronogramme d’un automate 1D aux mémoires de Toom : construction, correction, calcul et bruit.',
 }, {
