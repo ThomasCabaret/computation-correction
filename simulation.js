@@ -10,19 +10,19 @@ export function createRandom(seed = 20261209) {
   };
 }
 
-export function neighborhood(index, size) {
+export function neighborhood(index, size, horizontal = 1) {
   const row = Math.floor(index / size);
   const col = index % size;
-  return [index, ((row + size - 1) % size) * size + col, row * size + (col + 1) % size];
+  return [index, ((row + size - 1) % size) * size + col, row * size + (col + size + horizontal) % size];
 }
 
-export function majorityStep(state, size) {
+export function majorityStep(state, size, horizontal = 1) {
   if (!Number.isInteger(size) || size < 2 || state.length !== size * size) throw new RangeError('Grille carrée attendue');
   const next = new Uint8Array(state.length);
   const changed = [];
   for (let i = 0; i < state.length; i++) {
-    const [center, north, east] = neighborhood(i, size);
-    next[i] = state[center] + state[north] + state[east] >= 2 ? 1 : 0;
+    const [center, north, side] = neighborhood(i, size, horizontal);
+    next[i] = state[center] + state[north] + state[side] >= 2 ? 1 : 0;
     if (next[i] !== state[i]) changed.push(i);
   }
   return { state: next, changed };

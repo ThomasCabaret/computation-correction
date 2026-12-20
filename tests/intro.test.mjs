@@ -4,6 +4,7 @@ import { getScene } from '../scenes/registry.js';
 import { architectureHistory, turingHistory } from '../scenes/intro-scenes.js';
 import { additionHistory } from '../scenes/terminal-addition.js';
 import { BOARD_H, BOARD_W, modernWiring } from '../scenes/modern-wiring.js';
+import { majorityStep } from '../simulation.js';
 
 test('la bande de la machine s’arrête sur le résultat de Brady', () => {
   const history = turingHistory();
@@ -19,6 +20,60 @@ test('la bande de la machine s’arrête sur le résultat de Brady', () => {
   assert.ok(writing.flash > 0);
   assert.ok(scene.sample(18).camera.pitch < first.camera.pitch);
   assert.equal(scene.sample(scene.duration).state, 'H');
+});
+
+test('la scène de Toom déroule les perturbations et révèle la majorité en croix', () => {
+  const scene = getScene('toom-partie-1').create();
+  const ones = seconds => scene.sample(seconds).state.filter(bit => bit === 1).length;
+  assert.ok(scene.sample(1).state.every(bit => bit === -1));
+  assert.ok(scene.sample(3).state.includes(-1));
+  assert.ok(ones(5) > 0 && ones(5) < 64);
+  assert.ok(scene.sample(9).state.every(bit => bit === 0));
+  assert.ok(scene.sample(11.25).flashes.some(flash => flash.kind === 'noise'));
+  const firstVote = scene.sample(25);
+  assert.equal(firstVote.highlights.length, 5);
+  assert.equal(firstVote.vote, 0);
+  assert.ok(ones(25) > ones(20));
+  assert.equal(scene.sample(26.4).state[firstVote.cue.target], 0);
+  assert.equal(ones(38.5), 0);
+});
+
+test('les quatre croix maintiennent le carré et Toom l’érode depuis le coin nord-ouest', () => {
+  const scene = getScene('toom-partie-1').create();
+  const square = scene.sample(42).state;
+  assert.equal(square.filter(bit => bit === 1).length, 4);
+  const targets = new Set();
+  for (const seconds of [46, 50, 54, 58]) {
+    const snapshot = scene.sample(seconds);
+    assert.deepEqual(snapshot.state, square);
+    assert.equal(snapshot.highlights.length, 5);
+    assert.equal(snapshot.vote, 1);
+    assert.equal(snapshot.flashes.length, 0);
+    targets.add(snapshot.cue.target);
+  }
+  assert.deepEqual(targets, new Set([27, 28, 35, 36]));
+  const toom = scene.sample(64);
+  assert.deepEqual(toom.highlights, [27, 19, 26]);
+  assert.equal(toom.vote, 0);
+  for (const [seconds, count] of [[66, 3], [70, 2], [74, 1], [79, 0]]) {
+    assert.equal(scene.sample(seconds).state.filter(bit => bit === 1).length, count);
+  }
+});
+
+test('le défaut irrégulier suit les pas toriques synchrones et la dernière image tient', () => {
+  const scene = getScene('toom-partie-1').create();
+  let state = scene.sample(86).state;
+  assert.equal(state.filter(bit => bit === 1).length, 22);
+  for (let step = 0; state.includes(1); step++) {
+    assert.ok(step < 16);
+    state = majorityStep(state, 8, -1).state;
+    assert.deepEqual([...scene.sample(88.01 + step * 1.16).state], [...state]);
+  }
+  const hold = scene.chapters.at(-1).time;
+  assert.ok(scene.duration - hold > 7);
+  assert.ok(scene.sample(hold + 1).state.every(bit => bit === 0));
+  assert.deepEqual(scene.sample(hold + 1).state, scene.sample(scene.duration).state);
+  assert.equal(scene.sample(scene.duration).flashes.length, 0);
 });
 
 test('le processeur lit son programme, additionne et écrit dans la même mémoire', () => {

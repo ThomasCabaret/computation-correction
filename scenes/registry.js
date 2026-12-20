@@ -7,12 +7,14 @@ import { createArchitectureScene, createComponentsScene, createTuringScene } fro
 import { createTerminalScene } from './terminal-addition.js';
 import { createAutomataMonitor } from './automata-monitor.js';
 import { createBrainScene } from './brain-finale.js';
+import { createToomPartOne } from './toom-part-one.js';
 import { animations } from '../catalog.js';
 
 // Every scene owns its scientific data and its timeline. The player and renderer
 // are shared, so further scenes can be added here without changing the simulators.
 const implementations = {
   'du-bit-au-volume': { create: createBitToVolumeScene },
+  'toom-partie-1': { renderer: 'intro', create: createToomPartOne },
   'von-neumann': { renderer: 'circuit', create: createMultiplexingScene },
   'colonies-2d': { renderer: 'colonies', create: createColonyScene },
   'asynchrone-2d': { renderer: 'asynchronous', create: createAsynchronousScene },

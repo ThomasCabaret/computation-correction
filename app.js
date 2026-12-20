@@ -1,12 +1,9 @@
 import { createRandom, neighborhood, planCycle, readMemory, paintPatch, majorityStep } from './simulation.js';
+import { toomPalette as C } from './toom-palette.js';
 
 const canvas = document.querySelector('#scene');
 const ctx = canvas.getContext('2d');
 const $ = id => document.getElementById(id);
-const C = {
-  bg: '#101722', panel: '#172231', line: '#2a394b', text: '#edf2f7', muted: '#94a6bb',
-  zero: '#315f7c', one: '#e1eaf0', yellow: '#f1cc68', green: '#8fe0b0',
-};
 const SIZE = 8, GRID = { x: 168, y: 296, step: 74, cell: 64 };
 const defaults = { seed: 20261209, initialBit: 0 };
 let config = { ...defaults };

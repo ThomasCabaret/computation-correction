@@ -1,6 +1,6 @@
 # Calcul fiable — laboratoires interactifs
 
-Double-cliquer sur **`lancer_simulation.bat`**. Le navigateur ouvre le **tableau de bord**, point d’entrée commun aux deux simulations et aux dix scènes d’animation. Le seul prérequis est Node.js. Le lanceur installe les dépendances si nécessaire au premier lancement. Garder la console ouverte ; `Ctrl+C` arrête le serveur.
+Double-cliquer sur **`lancer_simulation.bat`**. Le navigateur ouvre le **tableau de bord**, point d’entrée commun aux simulations, aux animations et aux illustrations. Le seul prérequis est Node.js. Le lanceur installe les dépendances si nécessaire au premier lancement. Garder la console ouverte ; `Ctrl+C` arrête le serveur.
 
 Depuis un terminal dans ce dossier :
 
@@ -20,6 +20,8 @@ Le dossier `user/` rassemble les fichiers de préparation de l’épisode, dont 
 La section **Illustrations** contient les planches fixes pour le montage. Ouvrir [Le bruit au fil des cycles](http://127.0.0.1:8080/illustrations.html?id=bruit-stable), choisir une planche, puis télécharger son **SVG éditable** ou son **PNG transparent** en 1920 × 1080. La comparaison et la résorption d’un pic de bruit partagent le même cadrage avec la moitié gauche libre pour la caméra.
 
 La planche [Durée de vie du calcul](http://127.0.0.1:8080/illustrations.html?id=duree-de-vie) accompagne le passage filmé en plan serré. Les deux colonnes tiennent dans les quarts extérieurs du cadre.
+
+[Mémoire de Toom · Partie 1](http://127.0.0.1:8080/scenes.html?scene=toom-partie-1&paused) déroule l’introduction à la mémoire sur une grille centrée de 8 × 8. Selon le script, le vote de Toom utilise la cellule, celle du haut et celle de gauche. Les chapitres permettent de retrouver les quatre votes du carré, le premier coin érodé et la grille restaurée. L’export en séquence PNG HD s’obtient avec `npm run render -- --scene toom-partie-1 --fps 30`.
 
 ## GitHub Pages
 

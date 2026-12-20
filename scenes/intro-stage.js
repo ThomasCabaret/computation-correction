@@ -4,6 +4,7 @@ import { retroTuring, technicalArchitecture } from './intro-variants.js';
 import { terminalAddition } from './terminal-stage.js';
 import { automataMonitor } from './monitor-stage.js';
 import { modernBoard } from './modern-board.js';
+import { drawToomPartOne } from './toom-stage.js';
 
 function background(ctx) {
   const gradient = ctx.createRadialGradient(960, 340, 70, 960, 560, 1130);
@@ -288,6 +289,7 @@ export class IntroStage {
     else if (style === 'circuit-moderne') modernBoard(ctx, frame, this.cache);
     else if (style === 'monitoring') automataMonitor(ctx, frame);
     else if (frame.kind === 'automate-terminal') terminalAddition(ctx, frame);
+    else if (frame.kind === 'toom-partie-1') drawToomPartOne(ctx, frame);
     else {
       ctx.drawImage(this.backdrop, 0, 0);
       if (frame.kind === 'machine-turing') turing(ctx, frame, annotations);
@@ -303,6 +305,11 @@ export class IntroStage {
     });
     else if (frame.kind === 'composants-faillibles') Object.assign(this.details, {
       components: frame.layout.chips.length, faults: frame.faults.length, zoom: frame.zoom, glow: frame.glow,
+    });
+    else if (frame.kind === 'toom-partie-1') Object.assign(this.details, {
+      faults: frame.state.filter(bit => bit === 1).length,
+      blanks: frame.state.filter(bit => bit === -1).length,
+      neighborhood: frame.cue?.rule ?? null, vote: frame.vote,
     });
   }
 
