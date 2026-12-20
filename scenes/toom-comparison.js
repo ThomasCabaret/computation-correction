@@ -8,6 +8,13 @@ const LOW_RATE = .057;
 
 export const COMPARISON_DURATION = 47;
 
+function sampleUntilLoss(run, elapsed, lossAt) {
+  const stopped = lossAt !== null && elapsed + 1e-9 >= lossAt;
+  const frame = sampledCycle(run, stopped ? lossAt : elapsed, 'comparison');
+  frame.monitor.lossAt = lossAt;
+  return { ...frame, stopped, flashes: stopped ? [] : frame.flashes };
+}
+
 export function createToomComparison(previous) {
   // Select whole reproducible runs. The grids on the right start at zero and use the same rate and cadence.
   const high = cycleRun(8, 40, TICK, 523, () => .17);
@@ -28,13 +35,8 @@ export function createToomComparison(previous) {
   chapters.sort(([a], [b]) => a - b);
 
   function sample(time) {
-    const left = sampledCycle(high, time - LEFT_START, 'comparison');
-    left.monitor.lossAt = losses[0];
-    const right = runs.map((run, i) => {
-      const frame = sampledCycle(run, time - RIGHT_START, 'comparison');
-      frame.monitor.lossAt = losses[i + 1];
-      return frame;
-    });
+    const left = sampleUntilLoss(high, time - LEFT_START, losses[0]);
+    const right = runs.map((run, i) => sampleUntilLoss(run, time - RIGHT_START, losses[i + 1]));
     return {
       ...left,
       phase: 'threshold-comparison',
@@ -42,8 +44,7 @@ export function createToomComparison(previous) {
         left, right, previous,
         previousAlpha: 1 - smooth(time / 1.27),
         leftAlpha: smooth((time - .8) / 1.45),
-        arrows: smooth((time - 6.6) / .86),
-        barred: smooth((time - 8.15) / .65),
+        arrows: smooth((time - 1.7) / .85),
         rightAlpha: [smooth((time - 10.85) / 1.16), smooth((time - 11.55) / 1.16)],
       },
     };

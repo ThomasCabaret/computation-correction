@@ -7,41 +7,41 @@ const STOP = '#ed5d59';
 const RATE_CAP = .2;
 const timeLabel = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });
 
-function blockedArrow(ctx, start, end, alpha, strike) {
-  const [x, y] = end;
-  const angle = Math.atan2(y - start[1], x - start[0]);
-  const head = offset => [x - 17 * Math.cos(angle + offset), y - 17 * Math.sin(angle + offset)];
+function outwardArrow(ctx, start, end, y, alpha) {
+  const tail = end - Math.sign(end - start) * 15;
   ctx.save();
   ctx.globalAlpha *= alpha;
-  trace(ctx, [start, end], C.muted, 4);
-  trace(ctx, [head(-.48), end, head(.48)], C.muted, 4);
-  const mx = (start[0] + x) / 2, my = (start[1] + y) / 2;
-  const nx = Math.cos(angle + 1.15) * 23, ny = Math.sin(angle + 1.15) * 23;
-  ctx.globalAlpha *= strike;
-  trace(ctx, [[mx - nx, my - ny], [mx + nx, my + ny]], C.panel, 8);
-  trace(ctx, [[mx - nx, my - ny], [mx + nx, my + ny]], STOP, 4.8);
+  trace(ctx, [[start, y], [end, y]], STOP, 5);
+  trace(ctx, [[tail, y - 9], [end, y], [tail, y + 9]], STOP, 5);
   ctx.restore();
 }
 
+function stopBadge(ctx, center, y, width, text, fill) {
+  box(ctx, center - width / 2, y - 18, width, 36, 7, fill);
+  label(ctx, text, center, y, { size: 23, align: 'center', color: C.bg, weight: 700 });
+}
+
 export function drawToomComparison(ctx, comparison) {
-  const { left, right, leftAlpha, rightAlpha, arrows, barred } = comparison;
+  const { left, right, leftAlpha, rightAlpha, arrows } = comparison;
   ctx.save();
   ctx.globalAlpha = leftAlpha;
-  box(ctx, 48, 41, 824, 993, 17, C.panel, C.line, 1.6);
-  label(ctx, 'Au-dessus du seuil', 95, 92, { size: 37, weight: 650 });
-  label(ctx, '8 × 8', 818, 92, { size: 28, color: C.muted, align: 'right', mono: true });
-  drawToomSlider(ctx, 147, 147, 626, left.monitor.probability, { compact: true, cap: RATE_CAP });
-  drawToomGrid(ctx, { ...left, camera: { x: 460, y: 481, pitch: 60 } });
-  for (const [start, end] of [
-    [[197, 308], [130, 254]], [[723, 308], [790, 254]],
-    [[197, 655], [130, 709]], [[723, 655], [790, 709]],
-  ]) blockedArrow(ctx, start, end, arrows, barred);
-  drawToomChart(ctx, left.monitor, 144, 818, 654, 137, left.size ** 2, { compact: true, window: 10 });
+  label(ctx, 'Au-dessus du seuil', 50, 88, { size: 38, weight: 650 });
+  label(ctx, '8 × 8', 870, 88, { size: 28, color: C.muted, align: 'right', mono: true });
+  box(ctx, 48, 132, 824, 902, 17, C.panel, C.line, 1.6);
+  ctx.save();
+  if (left.stopped) ctx.globalAlpha *= .72;
+  drawToomSlider(ctx, 147, 179, 626, left.monitor.probability, { compact: true, cap: RATE_CAP });
+  drawToomGrid(ctx, { ...left, camera: { x: 460, y: 532, pitch: 60 } });
+  drawToomChart(ctx, left.monitor, 144, 865, 654, 115, left.size ** 2, { compact: true, window: 10 });
+  ctx.restore();
+  outwardArrow(ctx, 197, 116, 532, arrows);
+  outwardArrow(ctx, 723, 804, 532, arrows);
+  if (left.stopped) stopBadge(ctx, 460, 799, 126, 'Échec', STOP);
   ctx.restore();
 
   ctx.save();
   ctx.globalAlpha = rightAlpha[0];
-  label(ctx, 'Même taux, deux tailles', 920, 88, { size: 38, weight: 650 });
+  label(ctx, 'En dessous du seuil', 914, 88, { size: 38, weight: 650 });
   ctx.restore();
 
   for (const [i, frame] of right.entries()) {
@@ -49,6 +49,8 @@ export function drawToomComparison(ctx, comparison) {
     ctx.save();
     ctx.globalAlpha = rightAlpha[i];
     box(ctx, 914, top, 954, 432, 17, C.panel, C.line, 1.6);
+    ctx.save();
+    if (frame.stopped) ctx.globalAlpha *= .72;
     label(ctx, `${frame.size} × ${frame.size}`, 1105, top + 39, {
       size: 30, color: C.text, align: 'center', mono: true, weight: 650,
     });
@@ -57,10 +59,9 @@ export function drawToomComparison(ctx, comparison) {
     drawToomChart(ctx, frame.monitor, 1361, top + 196, 451, 154, frame.size ** 2, {
       compact: true, window: 24, title: 'Nombre de défauts',
     });
-    if (frame.monitor.lossAt !== null && frame.monitor.time >= frame.monitor.lossAt) {
-      label(ctx, `Bascule à ${timeLabel.format(frame.monitor.lossAt)} s`, 1812, top + 398, {
-        size: 23, color: C.yellow, align: 'right', weight: 650,
-      });
+    ctx.restore();
+    if (frame.stopped) {
+      stopBadge(ctx, 1705, top + 398, 214, `Bascule à ${timeLabel.format(frame.monitor.lossAt)} s`, C.yellow);
     }
     ctx.restore();
   }

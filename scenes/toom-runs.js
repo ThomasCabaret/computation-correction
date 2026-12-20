@@ -2,6 +2,7 @@ import { createRandom, majorityStep, neighborhood, noiseStep, readMemory } from 
 import { smooth } from './intro-scenes.js';
 
 const WEST = -1;
+const CORRECTION_PHASE = .38;
 const NOISE_PHASE = .68;
 
 export function cycleRun(size, count, dt, seed, probabilityAt) {
@@ -15,7 +16,7 @@ export function cycleRun(size, count, dt, seed, probabilityAt) {
     const { state: after, flipped } = noiseStep(corrected, probability, rng);
     state = after;
     const countAfter = readMemory(after).ones;
-    measurements.push({ time: (i + .38) * dt, count: readMemory(corrected).ones },
+    measurements.push({ time: (i + CORRECTION_PHASE) * dt, count: readMemory(corrected).ones },
       { time: (i + NOISE_PHASE) * dt, count: countAfter });
     return {
       before, corrected, after, flipped, probability, countAfter,
@@ -39,23 +40,25 @@ export function sampledCycle(run, clock, placement, alpha = 1) {
   const time = Math.max(0, Math.min(run.duration, clock));
   const index = Math.min(run.cycles.length - 1, Math.floor(time / run.dt));
   const position = time / run.dt - index;
+  const corrected = time >= (index + CORRECTION_PHASE) * run.dt;
+  const disturbed = time >= (index + NOISE_PHASE) * run.dt;
   const step = run.cycles[index];
-  const state = position < .38 ? step.before : position < NOISE_PHASE ? step.corrected : step.after;
+  const state = disturbed ? step.after : corrected ? step.corrected : step.before;
   const running = clock >= 0 && clock < run.duration;
   const flashes = [];
   let cue, highlights = [], vote = null;
   if (running) {
-    if (placement === 'side' && position < .38 && step.repaired.length) {
+    if (placement === 'side' && !corrected && step.repaired.length) {
       const target = step.repaired[index % step.repaired.length];
       highlights = neighborhood(target, run.size, WEST);
       cue = { rule: 'toom', target };
       if (position >= .17) vote = 0;
     }
-    if (position >= .38 && position < .75) {
-      const intensity = 1 - smooth((position - .38) / .37);
+    if (corrected && position < .75) {
+      const intensity = 1 - smooth((position - CORRECTION_PHASE) / (.75 - CORRECTION_PHASE));
       flashes.push({ cells: step.repaired, kind: 'correction', intensity }, { cells: step.spread, kind: 'spread', intensity });
     }
-    if (position >= NOISE_PHASE) flashes.push({ cells: step.flipped, kind: 'noise', intensity: 1 - smooth((position - NOISE_PHASE) / (1 - NOISE_PHASE)) });
+    if (disturbed) flashes.push({ cells: step.flipped, kind: 'noise', intensity: 1 - smooth((position - NOISE_PHASE) / (1 - NOISE_PHASE)) });
   }
   return {
     cycle: index, size: run.size, state, cue, vote, highlights, flashes,

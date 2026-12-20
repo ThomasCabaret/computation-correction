@@ -128,6 +128,20 @@ try {
     assert.equal(info.playing, false);
     const defaultStyle = defaultAnimationStyle(scene);
     assert.equal(info.style, defaultStyle);
+    if (scene.id === 'toom-partie-1') {
+      const colors = await page.evaluate(() => {
+        const ctx = document.querySelector('#film-annotations').getContext('2d');
+        const pixels = [[87, 565, 145], [88.5, 565, 145], [125.5, 167, 216], [154.4, 565, 145]];
+        const colors = pixels.map(([time, x, y]) => {
+          scenePlayer.seek(time);
+          return [...ctx.getImageData(x, y, 1, 1).data];
+        });
+        scenePlayer.seek(0);
+        return colors;
+      });
+      assert.deepEqual(colors, Array.from({ length: 4 }, () => [49, 95, 124, 255]),
+        'Les cases hors du voisinage gardent leur luminosité pendant les corrections rapides.');
+    }
     if (scene.styles) {
       const alternate = scene.styles.find(style => style.id !== defaultStyle).id;
       const defaultFrame = await page.evaluate(() => { scenePlayer.seek(5); return scenePlayer.png(); });

@@ -35,9 +35,11 @@ test('la scène de Toom déroule les perturbations et révèle la majorité en c
   const firstVote = scene.sample(25);
   assert.equal(firstVote.highlights.length, 5);
   assert.equal(firstVote.vote, 0);
+  assert.equal(firstVote.cue.dimSurroundings, true);
   assert.deepEqual(firstVote.state, scene.sample(20).state);
   assert.equal(firstVote.flashes.length, 0);
   assert.equal(scene.sample(26.4).state[firstVote.cue.target], 0);
+  assert.equal(scene.sample(30).cue.dimSurroundings, false);
   assert.equal(ones(38.5), 0);
 });
 
@@ -75,7 +77,9 @@ test('le défaut irrégulier suit les pas toriques synchrones et la dernière im
     const shown = scene.sample(at + .01);
     assert.deepEqual([...shown.state], [...next.state]);
     assert.deepEqual(shown.flashes.find(flash => flash.kind === 'spread')?.cells ?? [], spread);
-    if (spread.length) assert.equal(scene.sample(at - .45).vote, 1);
+    const vote = scene.sample(at - (spread.length ? .45 : .15));
+    assert.equal(vote.cue.dimSurroundings, false);
+    if (spread.length) assert.equal(vote.vote, 1);
     state = next.state;
     at += spread.length ? 2.85 : 1.1;
   }
@@ -90,6 +94,12 @@ test('le suivi compte les défauts affichés et se fige avant le retour au centr
   const scene = getScene('toom-partie-1').create();
   const sample = t => scene.sample(OPENING_DURATION + t);
   const T = EXPERIMENT_TIMES;
+  const beforeArrival = sample(T.smallRun - .9);
+  const afterArrival = sample(T.smallRun - .4);
+  assert.ok(beforeArrival.camera.x > afterArrival.camera.x);
+  assert.equal(beforeArrival.monitor.alpha, 0);
+  assert.ok(afterArrival.monitor.alpha > 0);
+  assert.equal(afterArrival.camera.x, sample(T.smallRun).camera.x);
   const counts = Array.from({ length: 60 }, (_, i) => {
     const frame = sample(T.smallRun + .05 + i * .32);
     assert.equal(frame.monitor.count, frame.state.filter(bit => bit === 1).length);
@@ -133,26 +143,43 @@ test('la montée du bruit bascule vers une majorité de 1 sur la trajectoire fin
   assert.equal(late.phase, 'wide-hold');
 });
 
-test('la comparaison lance les tailles ensemble et montre la 7 × 7 basculer en premier', () => {
+test('la comparaison lance les tailles ensemble et fige chaque grille à sa propre bascule', () => {
   const scene = getScene('toom-partie-1').create();
   const sample = t => scene.sample(COMPARISON_START + t).comparison;
   const setup = sample(10);
   assert.equal(setup.left.size, 8);
   assert.ok(setup.left.monitor.probability > setup.right[0].monitor.probability);
-  assert.equal(setup.barred, 1);
+  assert.equal(setup.arrows, 1);
   assert.ok(setup.rightAlpha.every(alpha => alpha === 0));
+  assert.equal(setup.left.stopped, true);
+  const running = sample(16).right;
+  assert.deepEqual(running.map(frame => frame.monitor.time), [2, 2]);
+  assert.ok(running.every(frame => !frame.stopped));
   const middle = sample(28);
   const [smaller, larger] = middle.right;
   assert.deepEqual([smaller.size, larger.size], [7, 8]);
-  assert.equal(smaller.monitor.time, larger.monitor.time);
+  assert.equal(smaller.stopped, true);
+  assert.equal(larger.stopped, false);
+  assert.ok(larger.monitor.time > smaller.monitor.time);
   assert.equal(smaller.monitor.probability, larger.monitor.probability);
   assert.ok(smaller.monitor.count * 2 > smaller.state.length);
   assert.ok(larger.monitor.count * 2 < larger.state.length);
   assert.ok(larger.monitor.lossAt - smaller.monitor.lossAt > 10);
-  for (const frame of sample(scene.duration - COMPARISON_START).right) {
+  const end = sample(scene.duration - COMPARISON_START);
+  for (const frame of [end.left, ...end.right]) {
+    assert.equal(frame.stopped, true);
+    assert.equal(frame.monitor.time, frame.monitor.lossAt);
     assert.ok(frame.monitor.count * 2 > frame.state.length);
     assert.equal(frame.monitor.count, frame.state.filter(bit => bit === 1).length);
+    assert.equal(frame.flashes.length, 0);
   }
+  for (const [index, frame] of end.right.entries()) {
+    const chapter = scene.chapters.find(({ title }) => title === `Bascule de la grille ${frame.size} × ${frame.size}`);
+    assert.equal(scene.sample(chapter.time - .01).comparison.right[index].stopped, false);
+    assert.deepEqual(scene.sample(chapter.time).comparison.right[index], frame);
+  }
+  assert.deepEqual(end.left, setup.left);
+  assert.deepEqual(end.right[0], smaller);
 });
 
 test('le processeur lit son programme, additionne et écrit dans la même mémoire', () => {

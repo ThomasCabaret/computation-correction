@@ -39,7 +39,7 @@ export function drawToomGrid(ctx, frame) {
       const selected = index === cue?.target;
       const inVote = highlight.has(index);
       const majority = inVote && bit === vote;
-      const dim = cue && !inVote && !selected && !flash ? .76 : 1;
+      const dim = cue?.dimSurroundings && !inVote && !selected && !flash ? .76 : 1;
 
       ctx.save();
       ctx.globalAlpha = visibility * dim;

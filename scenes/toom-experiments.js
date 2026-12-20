@@ -16,6 +16,7 @@ const FIELD = { x: 960, y: 423, pitch: 75, crop: 846 };
 
 export const EXPERIMENT_DURATION = 92;
 const SMALL_RUN = 3.5;
+const SHIFT_LEFT = 2.8;
 export const EXPERIMENT_TIMES = {
   smallRun: SMALL_RUN, smallStop: SMALL_RUN + SMALL_CYCLES * SMALL_TICK, fade: 26, shiftBack: 27.5, column: 31.4,
   enlarge: 37.5, segment: 42, field: 50, ramp: 53.6,
@@ -55,8 +56,8 @@ export function createToomExperiments() {
 
   function sample(time) {
     if (time < T.fade) {
-      const camera = cameraBetween(SCREEN, SPLIT, smooth(time / 2.8));
-      const view = sampledCycle(small, time - T.smallRun, 'side', smooth((time - .65) / 2.15));
+      const camera = cameraBetween(SCREEN, SPLIT, smooth(time / SHIFT_LEFT));
+      const view = sampledCycle(small, time - T.smallRun, 'side', smooth((time - SHIFT_LEFT) / (T.smallRun - SHIFT_LEFT)));
       return { ...view, camera, phase: time < T.smallRun ? 'monitor-in' : time >= T.smallStop ? 'monitor-hold' : view.phase };
     }
     if (time < T.column) {
