@@ -18,7 +18,7 @@ export const animations = [{
   format: '2D · votes locaux, bruit et érosion', preview: 'toom-partie-1',
   description: 'Observer la règle de Toom, suivre le bruit dans la mémoire, puis comparer une colonne stable à un segment qui s’érode.',
 }, {
-  id: 'von-neumann', title: 'Von Neumann · multiplexage', duration: 100,
+  id: 'von-neumann', title: 'Von Neumann · multiplexage', duration: 118,
   format: '3D · circuits binaires', preview: 'von-neumann',
   description: 'Dupliquer un circuit, brasser les copies d’un signal et restaurer ses valeurs par des portes majoritaires.',
 }, {

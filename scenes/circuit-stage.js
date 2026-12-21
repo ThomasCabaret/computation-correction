@@ -1,10 +1,40 @@
 import * as THREE from 'three';
+import { label } from './intro-graphics.js';
+import { MAJORITY_LAYOUT } from './multiplexing.js';
+import { drawCircuitTopologies } from './circuit-toom-topology.js';
 
 const COLORS = {
   background: '#f5f3ed', unknown: '#a5b0bc', zero: '#273545', one: '#e8b02e',
-  AND: '#62bad2', NAND: '#b097d6', MAJ: '#79c9a7', fault: '#e59b75',
+  AND: '#62bad2', NAND: '#b097d6', MAJ: '#79c9a7', fault: '#ed3549', repair: '#13a973',
 };
-const OPACITIES = [0.045, 0.13, 0.3, 0.55, 0.78, 1];
+const OPACITIES = [0.045, 0.13, 0.3, 0.39, 0.55, 0.78, 1];
+
+function wireGeometry() {
+  const geometry = new THREE.BoxGeometry(2, 1, 2);
+  const normals = geometry.getAttribute('normal');
+  const colors = new Float32Array(normals.count * 3);
+  for (let i = 0; i < normals.count; i++) {
+    // The circuit's local -x faces up after rotation to the landscape layout.
+    const tone = normals.getX(i) < -.5 ? .52 : normals.getZ(i) < -.5 ? .77 : 1;
+    colors.fill(tone, 3 * i, 3 * i + 3);
+  }
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  return geometry;
+}
+
+function glowTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 96;
+  const ctx = canvas.getContext('2d');
+  const light = ctx.createRadialGradient(48, 48, 0, 48, 48, 48);
+  light.addColorStop(0, '#fff');
+  light.addColorStop(.38, '#ffffffcc');
+  light.addColorStop(.68, '#ffffff45');
+  light.addColorStop(1, '#ffffff00');
+  ctx.fillStyle = light;
+  ctx.fillRect(0, 0, 96, 96);
+  return new THREE.CanvasTexture(canvas);
+}
 
 function dGeometry() {
   const shape = new THREE.Shape();
@@ -14,11 +44,11 @@ function dGeometry() {
   geometry.translate(0, 0, -0.065); return geometry;
 }
 function majorityGeometry() {
+  const { halfBase, base, tip } = MAJORITY_LAYOUT;
   const shape = new THREE.Shape();
-  for (let i = 0; i < 6; i++) {
-    const angle = Math.PI / 3 * i, x = Math.cos(angle) * 0.28, y = Math.sin(angle) * 0.28;
-    if (!i) shape.moveTo(x, y); else shape.lineTo(x, y);
-  }
+  shape.moveTo(-halfBase, base);
+  shape.lineTo(halfBase, base);
+  shape.lineTo(0, tip);
   shape.closePath();
   const geometry = new THREE.ExtrudeGeometry(shape, { depth: 0.13, bevelEnabled: false });
   geometry.translate(0, 0, -0.065); return geometry;
@@ -41,18 +71,24 @@ export class CircuitStage {
     const light = new THREE.DirectionalLight('#ffffff', 2.6);
     light.position.set(-7, 18, 30); this.scene.add(light);
     this.dummy = new THREE.Object3D(); this.delta = new THREE.Vector3(); this.up = new THREE.Vector3(0, 1, 0);
-    this.color = new THREE.Color(); this.flashColor = new THREE.Color();
+    this.glowOffset = new THREE.Vector3();
+    this.color = new THREE.Color();
     this.bitColors = [new THREE.Color(COLORS.zero), new THREE.Color(COLORS.one)];
     this.unknown = new THREE.Color(COLORS.unknown);
+    this.glowColors = Object.fromEntries(['fault', 'repair'].map(kind => [kind, new THREE.Color(COLORS[kind])]));
+    this.glowTexture = glowTexture();
+    this.glowMaterials = Object.fromEntries(['fault', 'repair'].map(kind => [kind,
+      new THREE.SpriteMaterial({ map: this.glowTexture, color: COLORS[kind], opacity: .8, depthWrite: false })]));
+    this.glows = [];
     this.geometries = {
-      wire: new THREE.CylinderGeometry(1, 1, 1, 6),
+      wire: wireGeometry(),
       node: new THREE.SphereGeometry(1, 10, 7),
       gate: dGeometry(), majority: majorityGeometry(),
       ring: new THREE.TorusGeometry(1, 0.11, 6, 24),
       box: new THREE.BoxGeometry(1, 1, 1),
     };
     this.pools = {
-      wire: this.pool(this.geometries.wire, 10500, false),
+      wire: this.pool(this.geometries.wire, 18000, false),
       node: this.pool(this.geometries.node, 2500, false),
       gate: this.pool(this.geometries.gate, 850, true),
       majority: this.pool(this.geometries.majority, 850, true),
@@ -78,7 +114,7 @@ export class CircuitStage {
 
   pool(geometry, capacity, lit) {
     return OPACITIES.map(opacity => {
-      const options = { transparent: opacity < 1, opacity, depthWrite: opacity === 1 };
+      const options = { transparent: opacity < 1, opacity, depthWrite: opacity === 1, vertexColors: geometry.hasAttribute('color') };
       const material = lit ? new THREE.MeshLambertMaterial(options) : new THREE.MeshBasicMaterial(options);
       const mesh = new THREE.InstancedMesh(geometry, material, capacity);
       mesh.count = 0; mesh.frustumCulled = false; mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -102,52 +138,79 @@ export class CircuitStage {
     pool.mesh.setColorAt(pool.count, color); pool.count++;
   }
 
-  segment(a, b, color, opacity, radius = 0.018) {
+  segment(a, b, color, opacity, radius) {
     this.delta.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
     const length = this.delta.length();
     if (length < 0.00001) return;
     this.delta.multiplyScalar(1 / length);
     this.add('wire', [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2],
-      [radius, length, radius], color, opacity, this.delta);
+      [radius, length + .006, radius], color, opacity, this.delta);
   }
 
-  render(frame) {
+  showGlow(index, position, kind) {
+    let sprite = this.glows[index];
+    if (!sprite) {
+      sprite = new THREE.Sprite();
+      sprite.material.dispose();
+      sprite.renderOrder = 4;
+      this.glows.push(sprite);
+      this.content.add(sprite);
+    }
+    sprite.material = this.glowMaterials[kind];
+    // Bias the halo away from the camera so the solid gate stays cleanly in front.
+    sprite.position.set(...position).add(this.glowOffset);
+    sprite.scale.set(1.3, 1.3, 1);
+    sprite.visible = true;
+  }
+
+  render(frame, annotations = true) {
     for (const bins of Object.values(this.pools)) for (const bin of bins) bin.count = 0;
     const { camera } = this;
     camera.position.fromArray(frame.camera.position); camera.lookAt(...frame.camera.target);
     camera.top = frame.camera.height / 2; camera.bottom = -camera.top;
-    camera.right = camera.top * 16 / 9; camera.left = -camera.right;
+    const halfWidth = camera.top * 16 / 9;
+    const shift = (0.5 - (frame.camera.centerX ?? .5)) * 2 * halfWidth;
+    camera.right = halfWidth + shift; camera.left = -halfWidth + shift;
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    const glow = camera.getWorldDirection(this.glowOffset);
+    glow.set(-glow.y, glow.x, glow.z).multiplyScalar(.38);
 
+    const radius = frame.wireRadius;
     for (const wire of frame.wires) {
+      if (wire.opacity < .015) continue;
       const n = wire.points.length - 1;
       const valueColor = wire.bit === null ? this.unknown : this.bitColors[wire.bit];
       for (let i = 0; i < n; i++) {
         const a = wire.points[i], b = wire.points[i + 1], progress = wire.progress * n - i;
-        if (progress <= 0 || wire.bit === null) this.segment(a, b, this.unknown, wire.opacity);
-        else if (progress >= 1) this.segment(a, b, valueColor, wire.opacity);
+        if (progress <= 0 || wire.bit === null) this.segment(a, b, this.unknown, wire.opacity, radius);
+        else if (progress >= 1) this.segment(a, b, valueColor, wire.opacity, radius);
         else {
           const middle = a.map((value, j) => value + (b[j] - value) * progress);
-          this.segment(a, middle, valueColor, wire.opacity); this.segment(middle, b, this.unknown, wire.opacity);
+          this.segment(a, middle, valueColor, wire.opacity, radius);
+          this.segment(middle, b, this.unknown, wire.opacity, radius);
         }
       }
     }
+    let activeGlows = 0, faultGlows = 0, repairGlows = 0;
     for (const gate of frame.gates) {
+      if (gate.opacity < .015) continue;
       const position = [gate.x, gate.y, gate.z];
       this.color.set(COLORS[gate.type]);
+      if (gate.glow) {
+        this.color.lerp(this.glowColors[gate.glow], gate.glow === 'fault' ? .74 : .49);
+        this.showGlow(activeGlows++, position, gate.glow);
+        if (gate.glow === 'fault') faultGlows++;
+        else repairGlows++;
+      }
       this.add(gate.type === 'MAJ' ? 'majority' : 'gate', position, [1, 1, 1], this.color, gate.opacity);
       if (gate.type === 'NAND') this.add('ring', [gate.x, gate.y + 0.267, gate.z], [0.05, 0.05, 0.05], this.bitColors[0], gate.opacity);
-      if (gate.type === 'MAJ') for (const dx of [-0.105, 0, 0.105]) {
-        this.add('node', [gate.x + dx, gate.y - 0.015, gate.z + 0.08], [0.027, 0.027, 0.016], this.bitColors[0], gate.opacity);
+      if (gate.type === 'MAJ') for (const dx of MAJORITY_LAYOUT.pins) {
+        this.add('node', [gate.x + dx, gate.y - .15, gate.z + .08], [.027, .027, .016], this.bitColors[0], gate.opacity);
       }
       const color = gate.bit === null ? this.unknown : this.bitColors[gate.bit];
       this.add('node', [gate.x, gate.y + 0.43, gate.z], [0.046, 0.046, 0.046], color, gate.opacity);
-      if (gate.flash > 0.01) {
-        this.flashColor.set(gate.type === 'MAJ' ? '#3dba8c' : COLORS.fault);
-        const scale = 0.33 + gate.flash * 0.06;
-        this.add('ring', [gate.x, gate.y, gate.z + 0.09], [scale, scale, scale], this.flashColor, gate.opacity * gate.flash);
-      }
     }
+    for (let i = activeGlows; i < this.glows.length; i++) this.glows[i].visible = false;
     for (const point of frame.terminals) this.add('node', [point.x, point.y, point.z], [0.075, 0.075, 0.075],
       point.bit === null ? this.unknown : this.bitColors[point.bit], point.opacity);
 
@@ -155,9 +218,11 @@ export class CircuitStage {
       const box = frame.slabs[i]; mesh.visible = edges.visible = Boolean(box);
       if (!box) return;
       mesh.position.set(box.x, box.y, box.z); mesh.scale.set(box.sx, box.sy, box.sz);
-      mesh.material.color.set(COLORS[box.kind === 'compute' ? 'AND' : 'MAJ']); mesh.material.opacity = box.opacity * 0.026;
+      mesh.material.color.set(COLORS[box.kind === 'compute' ? 'AND' : 'MAJ']);
+      mesh.material.opacity = box.opacity * (.035 + .20 * box.emphasis);
       edges.position.copy(mesh.position); edges.scale.copy(mesh.scale);
-      edges.material.color.set(box.kind === 'compute' ? '#8bb7c8' : '#81baa2'); edges.material.opacity = box.opacity * 0.2;
+      edges.material.color.set(box.kind === 'compute' ? '#4a9eb8' : '#439779');
+      edges.material.opacity = box.opacity * (.27 + .65 * box.emphasis);
     });
     this.bundleMeshes.forEach(({ mesh, edges }, i) => {
       const box = frame.bundles[i]; mesh.visible = edges.visible = Boolean(box);
@@ -176,17 +241,33 @@ export class CircuitStage {
     }
     this.renderer.render(this.scene, camera);
     this.overlay.clearRect(0, 0, 1920, 1080);
-    const screenX = point => new THREE.Vector3(...point).applyMatrix4(this.content.matrixWorld).project(camera).x;
+    const project = point => new THREE.Vector3(...point).applyMatrix4(this.content.matrixWorld).project(camera);
+    let textLabels = 0;
+    if (annotations) for (const bit of frame.bitLabels) {
+      if (bit.opacity <= 0) continue;
+      const p = project(bit.at);
+      this.overlay.globalAlpha = bit.opacity;
+      label(this.overlay, String(bit.bit), (1 + p.x) * 960, (1 - p.y) * 540, {
+        size: 31, align: 'center', mono: true, weight: 650, color: bit.bit ? '#805908' : COLORS.zero,
+      });
+      textLabels++;
+    }
+    this.overlay.globalAlpha = 1;
+    if (frame.topology) {
+      drawCircuitTopologies(this.overlay, frame.topology, annotations);
+      if (annotations && frame.topology.opacity > 0) textLabels += 2;
+    }
     this.lastCounts = { copies: frame.copies, wires: frame.wires.length, gates: frame.gates.length,
       majorityGates: frame.gates.filter(g => g.type === 'MAJ').length,
       visibleComputeGates: frame.gates.filter(g => g.type !== 'MAJ' && g.opacity === 1).length,
       visibleComputeTypes: [...new Set(frame.gates.filter(g => g.type !== 'MAJ' && g.opacity === 1).map(g => g.type))],
       wiringMix: frame.wiringMix,
-      slabs: frame.slabs.length, focusWeight: frame.focusWeight, highlightedGates: frame.highlightedGates,
+      slabs: frame.slabs.length, focusWeight: frame.focusWeight, highlightedGates: frame.highlightedGates, faultGlows, repairGlows,
+      topologyWires: frame.topology ? 2 * frame.topology.wiring.filter(progress => progress === 1).length : 0,
       bundleBoxes: frame.bundles.length, bundleValues: frame.bundles.map(box => ({ role: box.role, signal: box.signal, bit: box.bit })),
-      inputScreenX: screenX(frame.inputPort), outputScreenX: screenX(frame.outputPort),
+      inputScreenX: project(frame.inputPort).x, outputScreenX: project(frame.outputPort).x,
       probability: frame.probability, rawErrors: frame.rawErrors, restoredErrors: frame.restoredErrors,
-      decodedErrors: frame.decodedErrors, selectedBundle: frame.selectedBundle, selectedBundles: frame.selectedBundles, textLabels: 0 };
+      decodedErrors: frame.decodedErrors, selectedBundle: frame.selectedBundle, selectedBundles: frame.selectedBundles, textLabels };
   }
 
   png() {
@@ -204,6 +285,8 @@ export class CircuitStage {
         if (resource && !disposed.has(resource)) { resource.dispose(); disposed.add(resource); }
       }
     });
+    for (const material of Object.values(this.glowMaterials)) if (!disposed.has(material)) material.dispose();
+    this.glowTexture.dispose();
     this.renderer.dispose();
   }
 }
