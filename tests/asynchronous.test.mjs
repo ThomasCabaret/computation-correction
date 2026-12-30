@@ -55,15 +55,31 @@ test('la scène ne dévoile que des carrés calculés et son front reste causal'
     assert.equal(history.columns[col][row].bit, reference[row][col]);
   }
   const scene = createAsynchronousScene();
-  assert.equal(scene.sample(0).view.side, 24, 'l’état initial entier est visible avant le gros plan');
-  assert.ok(scene.sample(4.6).event && !scene.sample(4.6).event.accepted);
-  assert.ok(scene.sample(6.6).event.reads.some(read => read.previous));
-  for (const time of [0, 3, 5, 7, 12, 20, 29, 34, 45, 55, 60]) {
+  const synchronous = scene.sample(5);
+  assert.equal(synchronous.phase, 'synchronous');
+  assert.deepEqual(synchronous.synchronous.slice(0, reference.length), reference.slice(0, synchronous.synchronous.length));
+  assert.equal(scene.sample(11.25).modifiedOpacity, 0);
+  const diagram = scene.sample(15);
+  assert.equal(diagram.modifiedOpacity, 1);
+  assert.equal(diagram.clock, 1);
+  assert.notEqual(diagram.current, diagram.previous);
+  assert.equal(scene.sample(20).clock, diagram.clock);
+  assert.equal(scene.sample(24).view.side, 24, 'l’état initial entier est visible avant le gros plan');
+  const waiting = scene.sample(39.1);
+  assert.equal(waiting.event.accepted, false);
+  assert.deepEqual(scene.sample(38.9).ages, waiting.ages);
+  assert.ok(waiting.maxAge - waiting.minAge >= 3, 'le front se forme avant les deux cas commentés');
+  const reading = scene.sample(49);
+  const previous = reading.event.reads.find(read => read.previous);
+  assert.equal(previous.row, reading.ages[previous.col] - 1);
+  assert.notEqual(reading.columns[previous.col].at(-1).bit, previous.bit, 'la différence est visible');
+  const updated = scene.sample(52.1);
+  assert.equal(updated.ages[updated.event.index], reading.ages[updated.event.index] + 1);
+  for (const time of [24, 28, 33, 39, 49, 52, 60, 65, 74, 84, 88]) {
     const frame = scene.sample(time);
     for (const column of frame.columns) assert.ok(column.every(cell => cell.time <= time));
     for (let i = 0; i < history.width; i++) assert.ok(Math.abs(frame.ages[i] - frame.ages[(i + 1) % history.width]) <= 1);
   }
-  const before = scene.sample(29); scene.sample(55); assert.deepEqual(scene.sample(29), before);
+  const before = scene.sample(49); scene.sample(83); assert.deepEqual(scene.sample(49), before);
   assert.deepEqual(buildAsyncHistory(), history);
-  assert.ok(scene.sample(29).maxAge - scene.sample(29).minAge >= 3, 'un front nettement irrégulier');
 });

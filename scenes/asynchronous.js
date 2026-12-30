@@ -1,13 +1,15 @@
 import { AsyncAutomaton } from '../async-simulation.js';
 import { createRandom } from '../simulation.js';
+import { ecaStep } from '../volume-simulation.js';
+import { film, mix, smooth } from './intro-scenes.js';
 
-export const ASYNC_DURATION = 60;
+export const ASYNC_DURATION = 88;
 export const ASYNC_WIDTH = 64;
 export const ASYNC_RULE = 54;
-const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const T = { transform: 10, board: 24, firstWake: 26.5, focus: 35.5, blocked: 39, shift: 44,
+  read: 48, write: 52, pullback: 56.5, resume: 60, delay: 65, recover: 74, end: 84 };
 
-// Rendering records observations only. The transition rule reads no history.
+// Absolute ages are recorded for the camera. AsyncAutomaton only uses its three local fields.
 export function buildAsyncHistory({ width = ASYNC_WIDTH, seed = 12112, rule = ASYNC_RULE } = {}) {
   if (!Number.isInteger(width) || width < 3) throw new RangeError('Au moins trois colonnes sont requises.');
   const random = createRandom(seed);
@@ -15,6 +17,9 @@ export function buildAsyncHistory({ width = ASYNC_WIDTH, seed = 12112, rule = AS
   const automaton = new AsyncAutomaton({ initial, rule });
   const columns = Array.from(initial, bit => [{ time: 0, bit }]);
   const ages = new Uint16Array(width), events = [];
+  const neighborsOf = index => [(index + width - 1) % width, (index + 1) % width];
+  const center = Math.floor(width / 2);
+
   function attempt(time, index) {
     const row = ages[index], result = automaton.activate(index);
     const event = { time, row, ...result };
@@ -24,63 +29,99 @@ export function buildAsyncHistory({ width = ASYNC_WIDTH, seed = 12112, rule = AS
       event.reads = result.reads.map(read => ({ ...read, row }));
     }
     events.push(event);
+    return event;
   }
-  const center = Math.floor(width / 2);
-  // First show an advance, a blocked attempt, the previous-state reads of its
-  // neighbours, then a second advance. These are ordinary local activations.
-  for (const [time, index] of [[2.5, center], [4.5, center], [6.5, center - 1], [8.5, center + 1], [10.5, center]]) attempt(time, index);
-  let time = 12;
-  while (time < 55) {
-    const rate = time < 18 ? 22 : 190;
-    time += -Math.log(Math.max(1e-12, 1 - random())) / rate;
-    if (time >= 55) break;
-    const index = Math.floor(random() * width);
-    // A temporary slow region makes the local waiting wave visible. No global
-    // barrier or row completion is used, and it resumes before the film ends.
-    if (time > 24 && time < 34 && index >= center - 2 && index <= center && random() < 0.92) continue;
-    attempt(time, index);
+
+  function wakeBetween(start, end, rate, slow = false) {
+    let time = start;
+    for (;;) {
+      time += -Math.log(Math.max(1e-12, 1 - random())) / rate;
+      if (time >= end) break;
+      const index = Math.floor(random() * width);
+      if (slow && index >= center - 2 && index <= center && random() < 0.92) continue;
+      attempt(time, index);
+    }
   }
-  return { initial, columns, events, width, rule };
+
+  wakeBetween(T.firstWake, 29.5, 15);
+  wakeBetween(29.5, T.focus, 66);
+  if (ages.every(age => age === ages[center])) attempt(T.focus, center);
+
+  // Use two adjacent cells already present on the uneven front. Prefer a memory
+  // read whose value differs from the current value, so the distinction is visible.
+  const candidates = Array.from(ages, (age, index) => {
+    const neighbors = neighborsOf(index);
+    const ahead = neighbors.filter(col => ages[col] > age);
+    const reader = !neighbors.some(col => ages[col] < age) && ahead.length > 0;
+    const different = ahead.find(col => automaton.cells[col].current !== automaton.cells[col].previous);
+    return { index, ahead: different ?? ahead[0], reader, different: different !== undefined };
+  }).filter(candidate => candidate.reader);
+  const score = candidate => Math.abs(center - candidate.index) + (candidate.different ? 0 : width);
+  const example = candidates.reduce((best, candidate) => score(candidate) < score(best) ? candidate : best);
+  const blocked = attempt(T.blocked, example.ahead);
+  const read = attempt(T.write, example.index);
+
+  wakeBetween(T.resume, T.delay, 148);
+  wakeBetween(T.delay, T.recover, 176, true);
+  wakeBetween(T.recover, T.end, 198);
+  return { initial, columns, events, blocked, read, width, rule };
 }
 
 function through(items, time) {
   let low = 0, high = items.length;
-  while (low < high) { const mid = (low + high) >>> 1; if (items[mid].time <= time) low = mid + 1; else high = mid; }
+  while (low < high) {
+    const mid = (low + high) >>> 1;
+    if (items[mid].time <= time) low = mid + 1;
+    else high = mid;
+  }
   return low;
 }
-export const asynchronousChapters = [
-  [0, 'Un même état initial'], [2.5, 'Une cellule avance'], [4.5, 'Attendre les voisins'],
-  [6.5, 'Lire leur mémoire précédente'], [12, 'Des activations indépendantes'],
-  [24, 'Un ralentissement local'], [34, 'Le calcul continue'], [48, 'Le même calcul, sans horloge globale'],
-].map(([time, title]) => ({ time, title }));
+
+const chapters = [
+  [0, 'La règle 54 en temps synchrone'], [T.transform, 'Ajouter une mémoire et une horloge'],
+  [T.board, 'Des réveils indépendants'], [T.focus, 'Un réveil bloqué par un voisin en retard'],
+  [T.shift, 'Lire la mémoire d’un voisin en avance'], [T.write, 'Avancer d’un pas logique'],
+  [T.resume, 'Le front de mise à jour'], [T.delay, 'Un ralentissement local'], [T.recover, 'Le même calcul se poursuit'],
+];
 
 export function createAsynchronousScene() {
-  const history = buildAsyncHistory();
-  function sample(seconds) {
-    const time = clamp(seconds, 0, ASYNC_DURATION);
+  const history = buildAsyncHistory(), synchronous = [history.initial];
+  for (let i = 1; i < 32; i++) synchronous.push(ecaStep(synchronous.at(-1), ASYNC_RULE));
+  const center = history.width / 2;
+  const scene = film('asynchrone-2d', 'Un calcul sans horloge globale', ASYNC_DURATION, chapters, time => {
+    if (time < T.transform) {
+      const rows = Math.min(synchronous.length, 1 + Math.floor(time * 4.5));
+      return { phase: 'synchronous', synchronous, rows, opacity: 1 - smooth((time - 9) / 1), cycle: rows - 1 };
+    }
+    if (time < T.board) {
+      const local = time - T.transform;
+      const age = 4;
+      return { phase: 'transformation', current: synchronous[age][center], previous: synchronous[age - 1][center],
+        clock: age % 3, modifiedOpacity: smooth((local - 1.7) / .85),
+        opacity: smooth(local / .9) * (1 - smooth((time - 22.8) / 1.2)), cycle: age };
+    }
+
     const columns = history.columns.map(column => column.slice(0, through(column, time)));
     const ages = columns.map(column => column.length - 1);
-    const eventIndex = through(history.events, time) - 1;
-    const lastEvent = history.events[eventIndex];
-    // Large, slow neighbourhood demonstration, then the whole 64-column line.
-    const pullback = ease((time - 11.5) / 8.5);
-    const zoom = ease((time - 0.8) / 1.4) * (1 - pullback);
-    const side = 24 + 60 * zoom;
-    const maxAge = Math.max(...ages), minAge = Math.min(...ages);
-    const endView = ease((time - 47) / 10);
-    const fitSide = Math.min(24, 1536 / history.width, 864 / (maxAge + 1));
-    const size = side + (fitSide - side) * endView;
-    const followingTop = Math.max(0, maxAge + 2 - 864 / size);
-    const top = followingTop * (1 - endView);
-    // Keep individual input/output cues during the slow explanation only.
-    const event = time < 12 && lastEvent && time - lastEvent.time < 1.8 ? lastEvent : null;
-    return { time, phase: time < 12 ? 'local-mechanism' : time < 34 ? 'asynchronous-front' : 'same-computation',
-      chapter: asynchronousChapters.filter(chapter => chapter.time <= time).at(-1).title,
-      history, columns, ages, event, cycle: minAge, highlights: [],
-      view: { side: size, top, centerX: history.width / 2 + 0.5 * zoom },
-      minAge, maxAge,
+    const minAge = Math.min(...ages), maxAge = Math.max(...ages);
+    const zoom = smooth((time - T.focus) / 2.7) * (1 - smooth((time - T.pullback) / 3.3));
+    const move = smooth((time - T.shift) / 2.45);
+    const focusColumn = mix(history.blocked.index, history.read.index, move);
+    const focusRow = mix(history.blocked.row, history.read.row, move);
+    const overviewSide = Math.min(24, 1536 / history.width, 760 / (maxAge + 1));
+    const lastEvent = history.events[through(history.events, time) - 1];
+    const wake = time < T.focus && lastEvent && time - lastEvent.time < .28
+      ? { event: lastEvent, opacity: 1 - smooth((time - lastEvent.time) / .28) } : null;
+    const blockedCue = smooth((time - 37.5) / .45) * (1 - smooth((time - T.shift) / .45));
+    const readCue = smooth((time - 46.5) / .45) * (1 - smooth((time - T.pullback) / .8));
+    const focus = blockedCue > 0 ? { event: history.blocked, opacity: blockedCue, explain: time >= T.blocked }
+      : readCue > 0 ? { event: history.read, opacity: readCue, explain: time >= T.read } : null;
+    return {
+      phase: 'asynchronous', columns, ages, wake, focus, event: focus?.event ?? null, minAge, maxAge, cycle: minAge,
+      opacity: smooth((time - T.board) / .85),
+      view: { side: mix(overviewSide, 84, zoom), top: Math.max(0, focusRow - 3.15) * zoom,
+        centerX: mix(center, focusColumn + .5, zoom) },
     };
-  }
-  return { id: 'asynchrone-2d', title: 'Un calcul sans horloge globale', duration: ASYNC_DURATION, fps: 60,
-    chapters: asynchronousChapters, sample, metadata: { rule: ASYNC_RULE, states: 12, clockModulus: 3 }, scientific: history };
+  });
+  return { ...scene, metadata: { rule: ASYNC_RULE, states: 12, clockModulus: 3 }, scientific: history };
 }

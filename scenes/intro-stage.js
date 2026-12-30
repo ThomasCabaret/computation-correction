@@ -286,8 +286,8 @@ export class IntroStage {
     const ctx = this.ctx;
     if (style === 'retro-80') retroTuring(ctx, frame);
     else if (style === 'plan-technique') technicalArchitecture(ctx, frame);
-    else if (style === 'circuit-moderne') modernBoard(ctx, frame, this.cache);
-    else if (style === 'monitoring') automataMonitor(ctx, frame);
+    else if (frame.modern) modernBoard(ctx, frame, this.cache, style);
+    else if (style === 'monitoring') automataMonitor(ctx, frame, this.cache);
     else if (frame.kind === 'automate-terminal') terminalAddition(ctx, frame);
     else if (frame.kind === 'toom-partie-1') drawToomPartOne(ctx, frame);
     else {

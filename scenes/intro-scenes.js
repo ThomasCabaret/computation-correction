@@ -169,7 +169,7 @@ export function componentHistory({ modern = false } = {}) {
 }
 
 export function createComponentsScene({ style } = {}) {
-  const modern = style === 'circuit-moderne';
+  const modern = style === 'circuit-moderne' || style === 'circuit-graphite';
   const history = componentHistory({ modern });
   return film('composants-faillibles', 'Des composants faillibles', COMPONENTS_DURATION, [
     [0, 'Des composants échangent des signaux'], [4.35, 'Des erreurs locales apparaissent'],
@@ -178,7 +178,7 @@ export function createComponentsScene({ style } = {}) {
     const zoom = mix(2.42, 1, smooth((time - 6.4) / 11));
     const glow = modern ? smooth((time - 17.45) / 0.13) : smooth((time - 16.4) / 2.8);
     return { phase: time < 4.35 ? 'signals' : time < 7 ? 'faults' : time < 17 ? 'pullback' : 'whole-board',
-      cycle: Math.floor(time * 10), zoom, glow, layout: history,
+      cycle: Math.floor(time * 10), zoom, glow, layout: history, modern,
       pulses: history.pulses.filter(event => event.start <= time && time < event.end),
       faults: history.faults.filter(event => event.start <= time && time < event.end) };
   });

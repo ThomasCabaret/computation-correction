@@ -6,12 +6,46 @@ const RETRO = {
   teal: '#2baf90', mint: '#a1d4b1', gold: '#f1a512', orange: '#dd4111', wine: '#8c0027',
 };
 const STATE_COLORS = { A: RETRO.teal, B: RETRO.gold, C: RETRO.orange, D: RETRO.wine, H: RETRO.mint };
+const KEY_FINISHES = {
+  [RETRO.blank]: ['#52786b', '#173129'],
+  [RETRO.gold]: ['#ffd082', '#a76412'],
+  [RETRO.teal]: ['#78d8ba', '#176b59'],
+  [RETRO.orange]: ['#ff9361', '#902e17'],
+  [RETRO.wine]: ['#bc536e', '#510b20'],
+  [RETRO.mint]: ['#d3eed7', '#547c69'],
+  '#19362d': ['#395b4d', '#122822'],
+};
+
+function keycap(ctx, x, y, size, face, flash = 0) {
+  const left = x - size / 2, top = y - size / 2;
+  const radius = size * .2, crown = size * .105;
+  const [light, dark] = KEY_FINISHES[face];
+  const skirt = ctx.createLinearGradient(left, top, left + size * .2, top + size);
+  skirt.addColorStop(0, light);
+  skirt.addColorStop(.57, face);
+  skirt.addColorStop(1, dark);
+  box(ctx, left + size * .035, top + size * .10, size, size, radius, RETRO.shadow);
+  box(ctx, left, top + size * .038, size, size, radius, skirt, dark, Math.max(.55, size * .017));
+  const finish = ctx.createLinearGradient(left + size * .17, top, left + size * .45, top + size);
+  finish.addColorStop(0, light);
+  finish.addColorStop(.51, face);
+  finish.addColorStop(.76, face);
+  finish.addColorStop(1, dark);
+  box(ctx, left + crown, top + crown * .59, size - 2 * crown, size - 2 * crown,
+    radius * .7, finish, '#fff3c42a', Math.max(.52, size * .011));
+  if (flash > 0) {
+    ctx.save();
+    ctx.globalAlpha *= flash * .73;
+    box(ctx, left + crown, top + crown * .59, size - 2 * crown, size - 2 * crown,
+      radius * .7, face === RETRO.gold ? '#ffdb72' : RETRO.mint);
+    ctx.restore();
+  }
+}
 
 function stateMark(ctx, state, x, y, size) {
-  box(ctx, x - size / 2 + size * .1, y - size / 2 + size * .16, size, size, 0, RETRO.shadow);
-  box(ctx, x - size / 2, y - size / 2, size, size, 0, STATE_COLORS[state]);
+  keycap(ctx, x, y, size, STATE_COLORS[state]);
   if (state === 'H') {
-    box(ctx, x - size * .16, y - size * .16, size * .32, size * .32, 0, RETRO.ground);
+    box(ctx, x - size * .16, y - size * .16, size * .32, size * .32, size * .045, RETRO.ground);
     return;
   }
   const marks = 'ABCD'.indexOf(state) + 1;
@@ -19,31 +53,23 @@ function stateMark(ctx, state, x, y, size) {
     const markX = x + (i % 2 - .5) * size * .3;
     const markY = y + (Math.floor(i / 2) - .5) * size * .3;
     const width = size * .17;
-    box(ctx, markX - width / 2, markY - width / 2, width, width, 0, state === 'D' ? RETRO.mint : RETRO.ground);
+    box(ctx, markX - width / 2, markY - width / 2, width, width, size * .028, state === 'D' ? RETRO.mint : RETRO.ground);
   }
 }
 
 function tapeCell(ctx, x, y, size, bit, flash = 0) {
-  const half = size / 2;
-  box(ctx, x - half + .045 * size, y - half + .09 * size, size, size, 0, RETRO.shadow);
-  box(ctx, x - half, y - half, size, size, 0, bit ? RETRO.gold : RETRO.blank);
-  if (flash > 0) {
-    ctx.save();
-    ctx.globalAlpha = flash * .84;
-    box(ctx, x - half, y - half, size, size, 0, bit ? '#ffdb72' : RETRO.mint);
-    ctx.restore();
-  }
+  keycap(ctx, x, y, size, bit ? RETRO.gold : RETRO.blank, flash);
   if (bit) lamp(ctx, x, y, RETRO.ground, size * .125);
 }
 
 function ruleTape(ctx, x, y, bit, state, offset) {
   const size = 30, pitch = 38;
   for (const neighbor of [-1, 1]) {
-    box(ctx, x + neighbor * pitch - size / 2, y - size / 2, size, size, 0, '#17332c', '#527369', 1);
+    keycap(ctx, x + neighbor * pitch, y, size, '#19362d');
   }
   tapeCell(ctx, x, y, size, bit);
   const head = x + offset * pitch;
-  box(ctx, head - 18, y - 18, 36, 36, 0, null, STATE_COLORS[state], 2.5);
+  box(ctx, head - 18, y - 18, 36, 37, 8, null, STATE_COLORS[state], 2.5);
   stateMark(ctx, state, head, y - 29, 15);
 }
 
@@ -107,8 +133,15 @@ const terminal = (ctx, value, x, y, options = {}) => label(ctx, value, x, y, {
 });
 
 function technicalBox(ctx, x, y, width, height, face, edge = TECH.edge) {
-  box(ctx, x + 7, y + 10, width, height, 1, TECH.shadow);
-  box(ctx, x, y, width, height, 1, face, edge, 1.4);
+  const housing = height > 240;
+  ctx.save();
+  ctx.shadowColor = '#080d12b8';
+  ctx.shadowOffsetX = housing ? 22 : 11;
+  ctx.shadowOffsetY = housing ? 25 : 15;
+  ctx.shadowBlur = housing ? 23 : 12;
+  box(ctx, x, y, width, height, 1, face);
+  ctx.restore();
+  box(ctx, x, y, width, height, 1, null, edge, 1.4);
   box(ctx, x + 1, y + 1, width - 2, 2, 0, '#d4ecfa10');
 }
 

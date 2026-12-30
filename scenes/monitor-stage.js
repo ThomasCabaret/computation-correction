@@ -29,7 +29,7 @@ function panel(ctx, area, tick) {
   return viewport;
 }
 
-function tapePanel(ctx, area, tape, pitch, shade) {
+function tapePanel(ctx, light, area, tape, pitch, shade) {
   const { rows, step, clock } = tape;
   const { x, y, w, h } = panel(ctx, area, step);
   const columns = Math.floor(w / pitch);
@@ -38,31 +38,41 @@ function tapePanel(ctx, area, tape, pitch, shade) {
   const displayedRows = Math.ceil(h / pitch);
   const fraction = clock - step;
   ctx.save();
+  light.save();
   ctx.beginPath();
   ctx.rect(x, y, w, h);
   ctx.clip();
+  light.beginPath();
+  light.rect(x, y, w, h);
+  light.clip();
   const first = Math.max(0, step - displayedRows);
   for (let row = first; row <= step; row++) {
     const rowY = y + h - (step - row + 1 + fraction) * pitch;
-    ctx.fillStyle = row === step ? area.accent : shade;
+    light.fillStyle = ctx.fillStyle = row === step ? area.accent : shade;
     const cells = rows[row];
     for (let i = 0; i < columns; i++) {
-      if (cells[origin + i]) ctx.fillRect(originX + i * pitch, rowY, pitch - .45, pitch - .45);
+      if (!cells[origin + i]) continue;
+      const cellX = originX + i * pitch;
+      ctx.fillRect(cellX, rowY, pitch - .45, pitch - .45);
+      light.fillRect(cellX, rowY, pitch - .45, pitch - .45);
     }
   }
+  light.restore();
   ctx.restore();
 }
 
-function gridPanel(ctx, area, { grid, width, step }, palette, cols, rows, left = 0, top = 0, reserve = 0) {
+function gridPanel(ctx, light, area, { grid, width, step }, palette, cols, rows, left = 0, top = 0, reserve = 0) {
   const viewport = panel(ctx, area, step);
   const pitch = Math.min(viewport.w / cols, (viewport.h - reserve) / rows);
   const x = viewport.x + (viewport.w - cols * pitch) / 2;
   const y = viewport.y + (viewport.h - reserve - rows * pitch) / 2;
   for (let c = 0; c < palette.length; c++) {
-    ctx.fillStyle = palette[c];
+    light.fillStyle = ctx.fillStyle = palette[c];
     for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
       if (grid[(top + row) * width + left + col] === c) {
-        ctx.fillRect(x + col * pitch, y + row * pitch, pitch - .65, pitch - .65);
+        const px = x + col * pitch, py = y + row * pitch;
+        ctx.fillRect(px, py, pitch - .65, pitch - .65);
+        if (c > 0) light.fillRect(px, py, pitch - .65, pitch - .65);
       }
     }
   }
@@ -100,7 +110,7 @@ function flatCell(ctx, x, y, dx, dy, rise, colors) {
   ctx.fill();
 }
 
-function reliefPanel(ctx, wave, detail) {
+function reliefPanel(ctx, light, wave, detail) {
   const area = PANELS.detail;
   const colors = [
     ['#212a3b'], ['#c5f6ff', '#4b8dbd', '#376195'], ['#7acaff', '#467ba5', '#355b89'],
@@ -113,8 +123,10 @@ function reliefPanel(ctx, wave, detail) {
   const y = area.y + 73;
   for (let row = 0; row < height; row++) for (let col = 0; col < width; col++) {
     const state = wave.grid[(detail.y + row) * wave.width + detail.x + col];
-    flatCell(ctx, x + (col - row) * dx, y + (col + row) * dy,
-      dx - .45, dy - .25, state === 0 ? 0 : (6 - state) * 2.8, colors[state]);
+    const px = x + (col - row) * dx, py = y + (col + row) * dy;
+    const rise = state === 0 ? 0 : (6 - state) * 2.8;
+    flatCell(ctx, px, py, dx - .45, dy - .25, rise, colors[state]);
+    if (state > 0) flatCell(light, px, py - rise, dx - .45, dy - .25, 0, colors[state]);
   }
   trace(ctx, [[area.x + 19, area.y + 56], [area.x + 19, area.y + 73]], '#9aeaff', 2);
 }
@@ -124,26 +136,41 @@ function antCrop(cursor, size, side) {
   return Math.max(0, Math.min(size - side, Math.floor(cursor + lag - side / 2)));
 }
 
-export function automataMonitor(ctx, frame) {
+export function automataMonitor(ctx, frame, cache) {
+  if (!cache.monitorLight) {
+    const canvas = document.createElement('canvas');
+    canvas.width = WIDTH;
+    canvas.height = HEIGHT;
+    cache.monitorLight = canvas.getContext('2d');
+  }
+  const light = cache.monitorLight;
+  light.clearRect(0, 0, WIDTH, HEIGHT);
   ctx.fillStyle = '#171a24';
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   const { wave, brain, ant, detail, tapes } = frame;
-  const main = gridPanel(ctx, PANELS.wave, wave, WAVE_COLORS, wave.width, wave.height);
+  const main = gridPanel(ctx, light, PANELS.wave, wave, WAVE_COLORS, wave.width, wave.height);
   squareOutline(ctx, main.x + main.pitch * detail.x, main.y + main.pitch * detail.y,
     main.pitch * detail.width, main.pitch * detail.height, '#d4f6ff');
 
-  tapePanel(ctx, PANELS.rule30, tapes[0], 5.3, '#9d8edc');
-  tapePanel(ctx, PANELS.rule54, tapes[1], 5, '#829de1');
-  tapePanel(ctx, PANELS.rule90, tapes[2], 3.8, '#b48fca');
-  gridPanel(ctx, PANELS.brain, brain, ['#1a1b29', '#f2b1dd', '#845f96'], brain.width, brain.height);
+  tapePanel(ctx, light, PANELS.rule30, tapes[0], 5.3, '#9d8edc');
+  tapePanel(ctx, light, PANELS.rule54, tapes[1], 5, '#829de1');
+  tapePanel(ctx, light, PANELS.rule90, tapes[2], 3.8, '#b48fca');
+  gridPanel(ctx, light, PANELS.brain, brain, ['#1a1b29', '#f2b1dd', '#845f96'], brain.width, brain.height);
 
   const antSide = 43;
   const left = antCrop(ant.x, ant.width, antSide), top = antCrop(ant.y, ant.height, antSide);
-  const antView = gridPanel(ctx, PANELS.ant, ant, ['#191e2e', '#97b4e5'], antSide, antSide, left, top, 26);
+  const antView = gridPanel(ctx, light, PANELS.ant, ant, ['#191e2e', '#97b4e5'], antSide, antSide, left, top, 26);
   const antX = antView.x + (ant.x - left) * antView.pitch, antY = antView.y + (ant.y - top) * antView.pitch;
-  ctx.fillStyle = '#fff3ff';
+  light.fillStyle = ctx.fillStyle = '#fff3ff';
   ctx.fillRect(antX - 1, antY - 1, antView.pitch + 1.5, antView.pitch + 1.5);
+  light.fillRect(antX - 1, antY - 1, antView.pitch + 1.5, antView.pitch + 1.5);
   label(ctx, `X ${ant.x}   Y ${ant.y}`, PANELS.ant.x + 16, PANELS.ant.y + PANELS.ant.h - 20,
     { size: 13, mono: true, color: '#9aaed2' });
-  reliefPanel(ctx, wave, detail);
+  reliefPanel(ctx, light, wave, detail);
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  ctx.globalAlpha = .44;
+  ctx.filter = 'blur(3px)';
+  ctx.drawImage(light.canvas, 0, 0);
+  ctx.restore();
 }

@@ -42,18 +42,18 @@ L’invitation demande le nom du projet avant d’afficher le tableau de bord, l
 - **Architecture de von Neumann** (`architecture-von-neumann`, 20 s). Un seul espace mémoire contient le programme et les données. Le processeur charge 7, ajoute 3, écrit 10 en mémoire et boucle. Le cadrage reste fixe pour permettre un recadrage au montage.
 - **Des composants faillibles** (`composants-faillibles`, 23 s). Le dézoom révèle les bords d’une carte de 15 × 10 composants. Les impulsions et les défauts transitoires illustrent le contraste entre l’activité locale et le fonctionnement d’ensemble, signalé par le contour vert.
 
-Le menu **Style** est disponible à côté de **Lecture**, y compris en plein écran. Les vignettes montrent les styles affichés à l’ouverture : **Palette années 80**, **Tour de contrôle**, **Plan technique** et **Circuit moderne**. L’export PNG 1920 × 1080 suit le style par défaut de la scène, ou celui choisi avec `--style`.
+Le menu **Style** est disponible à côté de **Lecture**, y compris en plein écran. Les vignettes montrent les styles affichés à l’ouverture : **Palette années 80**, **Tour de contrôle**, **Plan technique** et **Circuit graphite**. Les deux styles de circuit moderne utilisent le même câblage et les mêmes signaux. L’export PNG 1920 × 1080 suit le style par défaut de la scène, ou celui choisi avec `--style`.
 
 ```powershell
 npm run render -- --scene machine-turing --style retro-80 --fps 30
 npm run render -- --scene automate-terminal --style monitoring --fps 30
 npm run render -- --scene architecture-von-neumann --style plan-technique --fps 30
-npm run render -- --scene composants-faillibles --style circuit-moderne --fps 30
+npm run render -- --scene composants-faillibles --style circuit-graphite --fps 30
 ```
 
 ## La scène de conclusion
 
-**Quel est ce réseau ?** (`cerveau`, 44 s). Le réseau grandit autour d’un point d’interrogation. Quatre pictogrammes apparaissent au fil du récit. Vers 26 s, les mêmes points et connexions se réorganisent en un cerveau de profil. Le réseau s’illumine en blanc à partir de 35 s. Les légendes des pictogrammes peuvent être masquées avec **Textes** dans le lecteur.
+**Quel est ce réseau ?** (`cerveau`, 44 s). Le style **Filaments neuronaux** présente le réseau et ses quatre pictogrammes lumineux sur un dégradé bleu nuit. Le contour lisse du disque se transforme en cerveau de profil vers 26 s. Les filaments et le grain restent à l’intérieur de la silhouette, qui s’illumine à partir de 35 s. Le menu **Style** donne aussi accès au rendu original. **Textes** masque les légendes des pictogrammes.
 
 ## Mémoire 2D
 
@@ -222,6 +222,12 @@ npm run render -- --scene von-neumann --fps 30
 
 Les images sont écrites dans `output/scenes/von-neumann`. La logique est dans `scenes/multiplexing.js` et son rendu dans `scenes/circuit-stage.js`. La case **Textes** masque les chiffres du début et les intitulés de la comparaison des topologies.
 
+### Programmer un automate
+
+[Ouvrir la scène](http://127.0.0.1:8080/scenes.html?scene=automate-programmable&paused). Le film de 2 min 46 s montre l’encodage de la règle 90 et d’un état initial, puis révèle le calcul par tuiles de 4 × 4. La seconde programmation illustre l’auto-émulation. Quatre dézooms ramènent à la règle 90, puis une comparaison visuelle présente le bruit à deux échelles. Le dernier écran ajoute la profondeur d’émulation au programme sur la bande.
+
+L’automate pédagogique utilise une règle fixe à trois cellules et lit une table de transition binaire dans sa bande. Les tests comparent les générations décodées à celles de plusieurs automates élémentaires. L’auto-émulation est illustrée par une substitution de tuiles. Les deux grilles de la comparaison montrent les mêmes générations et les mêmes états. Les taux affichés sont illustratifs.
+
 ### Métacellules : analogie 2D
 
 Ouvrir **http://127.0.0.1:8080/scenes.html?scene=colonies-2d**, ou choisir « Métacellules · analogie 2D » dans le lecteur. Cette scène de 60 secondes commence au plus près d’un état microscopique. La caméra suit les nouveaux pas de temps et laisse leur histoire défiler vers le haut, puis prend progressivement du recul pendant que le calcul continue. Trois nuances bleues codent la famille logique 0 et trois nuances ocre la famille logique 1. Chaque tuile de **4 cellules × 4 sous-pas** porte un état logique de la **règle 110**.
@@ -240,13 +246,13 @@ Les images HD sont écrites dans `output/scenes/colonies-2d` ; les captures et r
 
 ### Un calcul sans horloge globale
 
-Ouvrir **http://127.0.0.1:8080/scenes.html?scene=asynchrone-2d**, ou choisir cette scène depuis le tableau de bord. Le film dure **60 secondes**, en 2D et sans texte incrusté. Les 64 cellules initiales sont visibles en haut, puis un gros plan montre une mise à jour, une tentative bloquée et la lecture d’une mémoire précédente. Le cadre s’élargit ensuite pour suivre un front irrégulier. Les carrés apparaissent entiers, colonne par colonne. La dernière valeur de chaque cellule reste vive, sa valeur précédente est atténuée, et les valeurs plus anciennes sont davantage grisées. Le contour vert trace le front courant. Pendant le gros plan, les trois valeurs effectivement lues sont encadrées en jaune ; le résultat est encadré en vert.
+[Ouvrir la scène](http://127.0.0.1:8080/scenes.html?scene=asynchrone-2d&paused). Le film de **1 min 28 s** déroule la règle 54 synchrone, puis compare sur une planche fixe la cellule classique et la cellule modifiée avec son état précédent et sa datation modulo 3. Après les premiers réveils aléatoires, un gros plan montre une tentative bloquée et un second montre la lecture d’un état précédent chez un voisin en avance. La vue générale se poursuit avec deux liserés. Le vert marque le front courant, le bleu sépare les deux états mémorisés des traces plus anciennes.
 
 Le mécanisme **marching soldiers** conserve, par cellule, un état courant, un état précédent et une phase modulo 3 : **12 états locaux** pour simuler un automate binaire. Initialement, les phases sont toutes à zéro. Une cellule n’avance pas si un voisin est en retard. Sinon, elle lit l’état courant des voisins de même phase et l’état précédent des voisins en avance, applique la règle 54, sauvegarde son ancienne valeur et incrémente sa phase. Les voisins restent ainsi séparés d’au plus un pas logique, même si le front entier peut présenter de grands écarts. Une activation suffisamment équitable est nécessaire à la progression ; une cellule jamais activée peut retenir ses voisines.
 
 Source du mécanisme : [Péter Gács, Deterministic computations whose history is independent of the order of asynchronous updating, section 3](https://www.cs.bu.edu/faculty/gacs/papers/commut.pdf). Cette scène traite des retards de mise à jour, sans introduire de fautes dans les valeurs.
 
-`async-simulation.js` calcule les transitions à partir des seuls trois champs locaux, avec bords périodiques. Les âges absolus et l’histoire dessinée servent uniquement à la présentation. Le calendrier contient cinq activations choisies pour le gros plan, puis des activations pseudo-aléatoires reproductibles. Une zone est volontairement moins souvent activée entre 24 et 34 secondes pour montrer l’attente locale ; elle reprend ensuite. L’histoire exacte de chaque colonne est vérifiée contre le calcul synchrone. Les anciennes cases du dessin sont des traces de visualisation : seule la précédente reste dans la mémoire de l’automate, pas toute la colonne.
+`async-simulation.js` calcule les transitions à partir des seuls trois champs locaux, avec bords périodiques. Les âges absolus et l’histoire dessinée servent uniquement à la présentation. Deux réveils sont choisis parmi des voisins d’un front obtenu par des activations pseudo-aléatoires reproductibles. Entre 1:05 et 1:14, une zone se réveille moins souvent pour faire apparaître un retard local. Les tests comparent chaque valeur du chronogramme à la référence synchrone.
 
 Le scénario est dans `scenes/asynchronous.js` ; son rendu Canvas est dans `scenes/async-stage.js`. Le lecteur, les chapitres, le plein écran et la capture HD sont partagés avec les autres scènes. Export :
 

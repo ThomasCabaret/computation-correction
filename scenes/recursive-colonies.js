@@ -26,12 +26,13 @@ export function recursiveShade(x, y) {
   return ((Math.imul(x, 73856093) ^ Math.imul(y, 19349663)) >>> 0) % 2;
 }
 
-export function buildRecursiveHierarchy({ width = 96, rows = 256 } = {}) {
+export function buildRecursiveHierarchy({ width = 96, rows = 256, terminalRule = TERMINAL_RULE,
+  active = [-11, -2, 9, 24, 41, 57] } = {}) {
   if (!Number.isInteger(width) || width < 64 || !Number.isInteger(rows) || rows < 256) throw new RangeError('Dimensions de l’histoire terminale insuffisantes.');
   const initial = new Uint8Array(width);
-  for (const x of [-11, -2, 9, 24, 41, 57]) initial[mod(x, width)] = 1;
+  for (const x of active) initial[mod(x, width)] = 1;
   const terminal = [initial];
-  while (terminal.length < rows) terminal.push(ecaStep(terminal.at(-1), TERMINAL_RULE));
+  while (terminal.length < rows) terminal.push(ecaStep(terminal.at(-1), terminalRule));
   function at(level, x, y) {
     if (level === EMULATOR_LEVELS) return terminal[Math.min(y, rows - 1)][mod(x, width)];
     const parent = at(level + 1, Math.floor(x / 8), Math.floor(y / 8));
@@ -43,7 +44,7 @@ export function buildRecursiveHierarchy({ width = 96, rows = 256 } = {}) {
       || !Number.isSafeInteger(y) || y < 0) throw new RangeError('Niveau ou coordonnées invalides.');
     return at(level, x, y);
   }
-  return { terminal, width, rows, stateAt, terminalRule: TERMINAL_RULE };
+  return { terminal, width, rows, stateAt, terminalRule };
 }
 const clamp = x => Math.max(0, Math.min(1, x));
 const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };

@@ -1,6 +1,7 @@
 import { createBitToVolumeScene } from './bit-to-volume.js';
 import { createMultiplexingScene } from './multiplexing.js';
 import { createColonyScene } from './colonies-2d.js';
+import { createProgrammableScene } from './programmable-automaton.js';
 import { createAsynchronousScene } from './asynchronous.js';
 import { createRecursiveScene } from './recursive-colonies.js';
 import { createArchitectureScene, createComponentsScene, createTuringScene } from './intro-scenes.js';
@@ -16,6 +17,7 @@ const implementations = {
   'du-bit-au-volume': { create: createBitToVolumeScene },
   'toom-partie-1': { renderer: 'intro', create: createToomPartOne },
   'von-neumann': { renderer: 'circuit', create: createMultiplexingScene },
+  'automate-programmable': { renderer: 'programmable', create: createProgrammableScene },
   'colonies-2d': { renderer: 'colonies', create: createColonyScene },
   'asynchrone-2d': { renderer: 'asynchronous', create: createAsynchronousScene },
   'colonies-recursives': { renderer: 'recursive', create: createRecursiveScene },

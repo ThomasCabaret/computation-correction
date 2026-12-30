@@ -22,13 +22,17 @@ export const animations = [{
   format: '3D · circuits binaires', preview: 'von-neumann',
   description: 'Dupliquer un circuit, brasser les copies d’un signal et restaurer ses valeurs par des portes majoritaires.',
 }, {
+  id: 'automate-programmable', title: 'Programmer un automate', duration: 166,
+  format: '2D · Gács · encodage et émulation', preview: 'automate-programmable',
+  description: 'Programmer un automate, imbriquer ses émulations et comparer la fiabilité à deux échelles.',
+}, {
   id: 'colonies-2d', title: 'Métacellules · analogie 2D', duration: 60,
   format: '2D · règle 110 en tuiles 4 × 4', preview: 'colonies-2d',
   description: 'Découvrir un motif logique dans l’évolution de micro-états colorés. Une analogie visuelle des métacellules.',
 }, {
-  id: 'asynchrone-2d', title: 'Un calcul sans horloge globale', duration: 60,
+  id: 'asynchrone-2d', title: 'Un calcul sans horloge globale', duration: 88,
   format: '2D · règle 54 · horloges locales', preview: 'asynchrone-2d',
-  description: 'Un front irrégulier avance cellule par cellule. Une courte mémoire locale préserve le calcul synchrone.',
+  description: 'Des soldats en marche simulent la règle 54 avec une mémoire courte et des horloges locales modulo 3.',
 }, {
   id: 'colonies-recursives', title: 'Une émulation dans l’émulation', duration: 108,
   format: '2D · émulateurs imbriqués → terminal bicolore', preview: 'colonies-recursives',
@@ -51,11 +55,13 @@ export const animations = [{
 }, {
   id: 'composants-faillibles', title: 'Des composants faillibles', duration: 23,
   format: 'Introduction · carte de 150 composants', preview: 'composants-faillibles',
-  styles: [{ id: 'circuit-moderne', title: 'Circuit moderne' }, { id: 'original', title: 'Original' }],
+  styles: [{ id: 'circuit-graphite', title: 'Circuit graphite' },
+    { id: 'circuit-moderne', title: 'Circuit moderne' }, { id: 'original', title: 'Original' }],
   description: 'Prendre du recul sur une carte animée par ses signaux, où les défauts locaux apparaissent en rouge.',
 }, {
   id: 'cerveau', title: 'Quel est ce réseau ?', duration: 44,
   format: 'Conclusion · réseau et fiabilité', preview: 'cerveau',
+  styles: [{ id: 'filaments-neuronaux', title: 'Filaments neuronaux' }, { id: 'original', title: 'Original' }],
   description: 'Suivre quatre indices autour d’un réseau de points qui grandit et révèle sa forme.',
 }];
 

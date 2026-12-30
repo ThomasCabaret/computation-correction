@@ -3,6 +3,7 @@ import { defaultAnimationStyle } from '../catalog.js';
 import { VoxelStage } from './voxel-stage.js';
 import { CircuitStage } from './circuit-stage.js';
 import { ColonyStage } from './colony-stage.js';
+import { ProgrammableStage } from './programmable-stage.js';
 import { AsyncStage } from './async-stage.js';
 import { RecursiveStage } from './recursive-stage.js';
 import { IntroStage } from './intro-stage.js';
@@ -19,6 +20,7 @@ let frame, stage;
 let rendererType = definition.renderer || 'voxel';
 const renderers = {
   voxel: VoxelStage, circuit: CircuitStage, colonies: ColonyStage,
+  programmable: ProgrammableStage,
   asynchronous: AsyncStage, recursive: RecursiveStage, intro: IntroStage, brain: BrainStage,
 };
 function createStage() {

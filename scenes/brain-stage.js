@@ -1,4 +1,6 @@
 import { mix, smooth } from './intro-scenes.js';
+import { neuralFilaments } from './brain-filaments.js';
+import { neuralProperty } from './brain-indices.js';
 
 const WIDTH = 1920, HEIGHT = 1080;
 const TWO_PI = Math.PI * 2;
@@ -127,15 +129,19 @@ function reliableNetwork(ctx, time) {
 
 const icons = { noise: externalNoise, component: failingComponent, clock: localClocks, reliable: reliableNetwork };
 
-function drawProperty(ctx, property, time, annotations) {
+function drawProperty(ctx, property, time, annotations, filaments) {
   if (property.opacity <= 0) return;
   ctx.save();
   ctx.globalAlpha = property.opacity;
   ctx.translate(property.x, property.y + (1 - property.opacity) * 12);
-  panel(ctx, 322, annotations ? 178 : 130);
-  if (!annotations) ctx.translate(0, 9);
-  icons[property.kind](ctx, time);
-  if (annotations) text(ctx, property.label, 0, 55, 24, '#d7e8eb');
+  if (filaments) {
+    neuralProperty(ctx, property, time, annotations);
+  } else {
+    panel(ctx, 322, annotations ? 178 : 130);
+    if (!annotations) ctx.translate(0, 9);
+    icons[property.kind](ctx, time);
+    if (annotations) text(ctx, property.label, 0, 55, 24, '#d7e8eb');
+  }
   ctx.restore();
 }
 
@@ -199,15 +205,19 @@ function drawNetwork(ctx, frame) {
   }
   ctx.globalAlpha = 1;
 
-  if (frame.question > 0) {
-    ctx.save();
-    ctx.globalAlpha = frame.question;
-    const size = mix(101, 151, (radius - 158) / (355 - 158));
-    halo(ctx, 960, centerY, size * 0.86, '#101e2be8');
-    ctx.shadowColor = '#03111b'; ctx.shadowBlur = 10;
-    text(ctx, '?', 960, centerY - 5, size, '#eafafa', 630);
-    ctx.restore();
-  }
+  drawQuestion(ctx, frame, centerY, false);
+}
+
+function drawQuestion(ctx, { question, radius }, centerY, filaments) {
+  if (question <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = question;
+  const size = mix(101, 151, (radius - 158) / (355 - 158));
+  halo(ctx, 960, centerY, size * .86, filaments ? '#070b1acc' : '#101e2be8');
+  ctx.shadowColor = filaments ? '#627af7d4' : '#03111b';
+  ctx.shadowBlur = filaments ? 21 : 10;
+  text(ctx, '?', 960, centerY - 5, size, filaments ? '#eff1ff' : '#eafafa', filaments ? 480 : 630);
+  ctx.restore();
 }
 
 export class BrainStage {
@@ -218,19 +228,26 @@ export class BrainStage {
     canvas.style.visibility = 'hidden';
     annotationCanvas.width = WIDTH; annotationCanvas.height = HEIGHT;
     this.ctx = annotationCanvas.getContext('2d');
+    this.cache = {};
     this.background = this.ctx.createRadialGradient(960, 519, 0, 960, 519, 1130);
     this.background.addColorStop(0, '#223947');
     this.background.addColorStop(0.52, '#111e2c');
     this.background.addColorStop(1, '#090f19');
   }
 
-  render(frame, annotations) {
+  render(frame, annotations, style) {
     const { ctx } = this;
+    const filaments = style === 'filaments-neuronaux';
     ctx.globalAlpha = 1;
-    ctx.fillStyle = this.background;
-    ctx.fillRect(0, 0, WIDTH, HEIGHT);
-    drawNetwork(ctx, frame);
-    for (const property of frame.properties) drawProperty(ctx, property, frame.time, annotations);
+    if (filaments) {
+      neuralFilaments(ctx, frame, this.cache);
+      drawQuestion(ctx, frame, mix(540, 514, frame.morph), true);
+    } else {
+      ctx.fillStyle = this.background;
+      ctx.fillRect(0, 0, WIDTH, HEIGHT);
+      drawNetwork(ctx, frame);
+    }
+    for (const property of frame.properties) drawProperty(ctx, property, frame.time, annotations, filaments);
     this.details = { width: WIDTH, height: HEIGHT, projection: '2d', morph: frame.morph,
       question: frame.question, glow: frame.glow,
       nodes: frame.network.nodes.length, connections: frame.network.edges.length,
@@ -242,5 +259,6 @@ export class BrainStage {
   dispose() {
     this.canvas.style.visibility = this.previousVisibility;
     this.ctx.clearRect(0, 0, WIDTH, HEIGHT);
+    this.cache = {};
   }
 }

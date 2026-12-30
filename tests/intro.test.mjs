@@ -248,6 +248,9 @@ test('la carte moderne envoie ses impulsions sur ses connexions et révèle le r
   assert.equal(modern.sample(17.44).glow, 0);
   assert.equal(modern.sample(17.6).glow, 1);
   assert.ok(ending.faults.length > 0);
+  const graphite = create({ style: 'circuit-graphite' });
+  assert.deepEqual(graphite.sample(5.55), modern.sample(5.55));
+  assert.deepEqual(graphite.sample(20.25), ending);
 });
 
 test('les boîtiers sont orientés par un graphe connecté de degré deux à quatre', () => {

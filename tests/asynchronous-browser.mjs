@@ -11,17 +11,23 @@ try {
   await page.goto(`${base}/scenes.html?scene=asynchrone-2d&paused&clean`);
   await page.waitForFunction(() => window.scenePlayer);
   await mkdir('tmp/asynchronous', { recursive: true });
-  for (const time of [0, 3, 5, 7, 11, 20, 29, 34, 45, 60]) {
+  for (const time of [0, 7, 11.25, 15, 20, 30, 39.5, 49.5, 53.5, 72, 88]) {
     const info = await page.evaluate(t => scenePlayer.seek(t), time);
     assert.equal(info.id, 'asynchrone-2d'); assert.equal(info.projection, '2d');
     assert.equal(info.width, 1920); assert.equal(info.height, 1080); assert.equal(info.states, 12);
-    assert.equal(info.textLabels, 0);
-    if (time === 5) assert.equal(info.event.accepted, false);
-    if (time === 7) assert.equal(info.event.previousReads, 1);
+    if (time === 7) assert.equal(info.phase, 'synchronous');
+    if (time === 15) {
+      assert.equal(info.phase, 'transformation');
+      assert.equal(info.clock, 1);
+    }
+    if (time === 39.5) assert.equal(info.event.accepted, false);
+    if (time === 49.5) assert.equal(info.event.previousReads, 1);
     const png = await page.evaluate(() => scenePlayer.png());
     await writeFile(`tmp/asynchronous/${time}.png`, Buffer.from(png.split(',')[1], 'base64'));
     console.log(JSON.stringify({ time, min: info.minAge, max: info.maxAge, cells: info.visibleCells }));
   }
+  assert.equal(await page.evaluate(() => { scenePlayer.seek(15); return scenePlayer.png(); }),
+    await page.evaluate(() => { scenePlayer.seek(20); return scenePlayer.png(); }), 'la planche complète reste fixe');
   const pixels = await page.evaluate(() => {
     scenePlayer.seek(29);
     return scenePlayer.png();
