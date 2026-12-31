@@ -6,7 +6,7 @@ import { drawToomMonitor } from './toom-monitor.js';
 
 function drawExperiment(ctx, frame) {
   drawToomGrid(ctx, frame);
-  drawToomMonitor(ctx, frame.monitor, Math.sqrt(frame.state.length));
+  drawToomMonitor(ctx, frame.monitor, Math.sqrt(frame.state.length), frame.stopped);
 }
 
 export function drawToomPartOne(ctx, frame) {

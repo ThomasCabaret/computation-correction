@@ -6,8 +6,14 @@ const GRID_LINE = '#364b60';
 const percent = new Intl.NumberFormat('fr-FR', { style: 'percent', maximumFractionDigits: 1 });
 const seconds = value => String(Math.round(value)).concat(' s');
 
+export function drawToomBadge(ctx, center, y, width, text, fill = '#ed5d59') {
+  box(ctx, center - width / 2, y - 18, width, 36, 7, fill);
+  label(ctx, text, center, y, { size: 23, align: 'center', color: C.bg, weight: 700 });
+}
+
 export function drawToomSlider(ctx, x, y, width, rate, { compact = false, cap = .15 } = {}) {
-  label(ctx, 'Taux de défaillance', x, y, { size: compact ? 27 : 32 });
+  label(ctx, 'Taux de perturbation', x, y, { size: compact ? 27 : 32 });
+  label(ctx, 'par case et par cycle', x, y + 29, { size: compact ? 16 : 19, color: C.muted });
   label(ctx, percent.format(rate), x + width, y, { size: compact ? 32 : 40, color: CYAN, align: 'right', mono: true });
 
   const py = y + (compact ? 57 : 63);
@@ -75,7 +81,18 @@ export function drawToomChart(ctx, monitor, x, y, w, h, total, {
   ctx.fill();
 }
 
-export function drawToomMonitor(ctx, monitor, size) {
+function drawLogicalState(ctx, logical, stopped) {
+  const center = 759;
+  box(ctx, 621, 870, 276, 185, 12, C.bg, C.line, 1.4);
+  label(ctx, 'État logique global', center, 899, { size: 24, align: 'center' });
+  label(ctx, logical ?? '–', center, 955, {
+    size: 84, align: 'center', mono: true, weight: 700, color: stopped ? '#ffd4d6' : '#d7effb',
+  });
+  if (stopped) drawToomBadge(ctx, center, 1020, 115, 'Échec');
+  else if (logical === null) label(ctx, 'Égalité', center, 1020, { size: 23, align: 'center', color: C.muted });
+}
+
+export function drawToomMonitor(ctx, monitor, size, stopped) {
   if (!monitor || monitor.alpha <= 0) return;
   const total = size ** 2;
   ctx.save();
@@ -88,9 +105,9 @@ export function drawToomMonitor(ctx, monitor, size) {
   } else {
     box(ctx, 0, 846, WIDTH, HEIGHT - 846, 0, C.panel);
     trace(ctx, [[0, 846], [WIDTH, 846]], GRID_LINE, 2);
-    drawToomSlider(ctx, 76, 929, 561, monitor.probability, { compact: true });
-    trace(ctx, [[718, 884], [718, 1040]], C.line, 1.7);
-    drawToomChart(ctx, monitor, 828, 933, 1000, 100, total, { compact: true });
+    drawToomSlider(ctx, 76, 929, 478, monitor.probability, { compact: true });
+    drawLogicalState(ctx, monitor.logical, stopped);
+    drawToomChart(ctx, monitor, 985, 933, 843, 100, total, { compact: true });
   }
   ctx.restore();
 }

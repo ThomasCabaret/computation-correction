@@ -65,8 +65,8 @@ export function createToomPartOne() {
     noise(at, [candidates[Math.floor(random() * candidates.length)]]);
   }
 
-  function lecture(start, voteAt, end, target, rule, { changeAt = null, dimSurroundings = true } = {}) {
-    cues.push({ start, voteAt, end, target, rule, changeAt, dimSurroundings, members: inputs(target, rule) });
+  function lecture(start, voteAt, end, target, rule, { changeAt = null, emphasis = 'tint' } = {}) {
+    cues.push({ start, voteAt, end, target, rule, changeAt, emphasis, members: inputs(target, rule) });
   }
 
   function correct(at, target, rule, duration = .62) {
@@ -81,14 +81,14 @@ export function createToomPartOne() {
   noise(14.55, [FOCAL_FAULT]);
   for (const time of [15.75, 17.1, 18.15, 19.1]) isolatedFault(time);
 
-  lecture(20, 23, 29.15, FOCAL_FAULT, 'cross', { changeAt: 26 });
+  lecture(20, 23, 29.15, FOCAL_FAULT, 'cross', { changeAt: 26, emphasis: 'isolated' });
   correct(26, FOCAL_FAULT, 'cross');
 
   let nextStart = 29.7;
   for (const target of CELLS.filter(index => state[index] === 1)) {
     const duration = Math.max(.58, 1.05 - (nextStart - 29.7) * .075);
     const changeAt = nextStart + duration * .61;
-    lecture(nextStart, nextStart + duration * .3, nextStart + duration, target, 'cross', { changeAt, dimSurroundings: false });
+    lecture(nextStart, nextStart + duration * .3, nextStart + duration, target, 'cross', { changeAt });
     correct(changeAt, target, 'cross', duration * .38);
     nextStart += duration;
   }
@@ -96,7 +96,7 @@ export function createToomPartOne() {
   for (const [i, index] of [28, 35, 36, 27].entries()) noise(39.2 + i * .58, [index]);
   for (const [i, index] of CLOCKWISE_SQUARE.entries()) {
     const start = 44 + i * 3.8;
-    lecture(start, start + 1.25, start + 3.55, index, 'cross');
+    lecture(start, start + 1.25, start + 3.55, index, 'cross', { emphasis: 'outline' });
   }
 
   // Present the two cells on the second erosion front one after the other.
@@ -107,7 +107,7 @@ export function createToomPartOne() {
     [71.4, 72.5, 73.75, 75.4, 35],
     [75.6, 76.8, 78.1, 80.4, 36],
   ]) {
-    lecture(start, voteAt, end, target, 'toom', { changeAt });
+    lecture(start, voteAt, end, target, 'toom', { changeAt, emphasis: 'outline' });
     correct(changeAt, target, 'toom');
   }
 
@@ -123,12 +123,12 @@ export function createToomPartOne() {
     const spread = next.changed.filter(index => next.state[index] === 1);
     const repaired = next.changed.filter(index => next.state[index] === 0);
     if (spread.length) {
-      lecture(erosionAt - 1.55, erosionAt - .83, erosionAt + 1.05, spread[0], 'toom', { changeAt: erosionAt, dimSurroundings: false });
+      lecture(erosionAt - 1.55, erosionAt - .83, erosionAt + 1.05, spread[0], 'toom', { changeAt: erosionAt });
       marks.push({ at: erosionAt, cells: spread, kind: 'spread', duration: 1.04 });
     } else {
       firstErosion ??= erosionAt - .42;
       if (repaired.length) {
-        lecture(erosionAt - .42, erosionAt - .25, erosionAt + .39, repaired[0], 'toom', { changeAt: erosionAt, dimSurroundings: false });
+        lecture(erosionAt - .42, erosionAt - .25, erosionAt + .39, repaired[0], 'toom', { changeAt: erosionAt });
       }
     }
     write(erosionAt, next.changed, next.state);

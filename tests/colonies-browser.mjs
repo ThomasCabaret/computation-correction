@@ -53,7 +53,7 @@ try {
   assert.equal(await page.evaluate(() => scenePlayer.inspect().majorityGates), 228);
   await page.locator('#scene-select').selectOption('du-bit-au-volume');
   await page.evaluate(() => scenePlayer.seek(43));
-  assert.equal(await page.evaluate(() => scenePlayer.inspect().near), 64);
+  assert.equal(await page.evaluate(() => scenePlayer.inspect().near), 3, 'le gros plan isole le triplet de calcul');
   await page.locator('#scene-select').selectOption('colonies-2d');
   await page.evaluate(() => scenePlayer.seek(28));
   assert.equal(await page.evaluate(() => scenePlayer.png()), initial);

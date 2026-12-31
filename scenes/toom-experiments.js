@@ -48,21 +48,21 @@ export function createToomExperiments() {
     [0, 'Installation du suivi'], [T.smallRun, 'Suivi du bruit sur 8 × 8'],
     [T.smallStop, 'Pause du suivi'], [T.column, 'Colonne de 1 sur le tore'],
     [T.enlarge, 'Agrandissement à 10 × 10'], [T.segment, 'Érosion du segment'],
-    [T.field, 'Champ étendu'], [T.ramp, 'Montée du taux de défaillance'],
+    [T.field, 'Champ étendu'], [T.ramp, 'Montée du taux de perturbation'],
   ];
-  const lastZeroMajority = field.measurements.findLastIndex(point => point.count * 2 <= FIELD_SIZE ** 2);
-  const switchPoint = field.measurements[lastZeroMajority + 1];
-  if (switchPoint) chapters.push([T.ramp + switchPoint.time, 'Bascule vers 1']);
+  const lossAt = field.measurements.find(point => point.count * 2 > FIELD_SIZE ** 2)?.time ?? null;
+  if (lossAt !== null) chapters.push([T.ramp + lossAt, 'Bascule vers 1']);
 
   function sample(time) {
     if (time < T.fade) {
       const camera = cameraBetween(SCREEN, SPLIT, smooth(time / SHIFT_LEFT));
-      const view = sampledCycle(small, time - T.smallRun, 'side', smooth((time - SHIFT_LEFT) / (T.smallRun - SHIFT_LEFT)));
+      const alpha = smooth((time - SHIFT_LEFT) / (T.smallRun - SHIFT_LEFT));
+      const view = sampledCycle(small, time - T.smallRun, 'side', { alpha });
       return { ...view, camera, phase: time < T.smallRun ? 'monitor-in' : time >= T.smallStop ? 'monitor-hold' : view.phase };
     }
     if (time < T.column) {
       const alpha = 1 - smooth((time - T.fade) / (T.shiftBack - T.fade));
-      const view = sampledCycle(small, small.duration, 'side', alpha);
+      const view = sampledCycle(small, small.duration, 'side', { alpha });
       const camera = cameraBetween(SPLIT, SCREEN, smooth((time - T.shiftBack) / 2.6));
       return { ...view, camera, phase: 'recenter' };
     }
@@ -92,8 +92,10 @@ export function createToomExperiments() {
     }
     const u = smooth((time - T.field) / 3.05);
     const camera = { ...cameraBetween(MEDIUM, FIELD, u), crop: mix(1080, FIELD.crop, u), extent: mix(5, 20, u) };
-    const view = sampledCycle(field, time - T.ramp, 'bottom', smooth((time - T.field - .55) / 2.2));
-    return { ...view, camera, phase: time < T.ramp ? 'wide-grid' : time >= T.ramp + field.duration ? 'wide-hold' : view.phase };
+    const alpha = smooth((time - T.field - .55) / 2.2);
+    const view = sampledCycle(field, time - T.ramp, 'bottom', { alpha, lossAt });
+    const phase = view.stopped ? 'wide-failure' : time < T.ramp ? 'wide-grid' : view.phase;
+    return { ...view, camera, phase };
   }
 
   return { chapters, sample };

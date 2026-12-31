@@ -39,12 +39,13 @@ export function drawToomGrid(ctx, frame) {
       const selected = index === cue?.target;
       const inVote = highlight.has(index);
       const majority = inVote && bit === vote;
-      const dim = cue?.dimSurroundings && !inVote && !selected && !flash ? .76 : 1;
+      const tint = majority && cue?.emphasis !== 'outline';
+      const dim = cue?.emphasis === 'isolated' && !inVote && !selected && !flash ? .76 : 1;
 
       ctx.save();
       ctx.globalAlpha = visibility * dim;
       box(ctx, x, y, cell, cell, 7 * scale, bit === -1 ? C.panel : bit ? C.one : C.zero, bit === -1 ? C.line : null, 2);
-      if (majority) {
+      if (tint) {
         ctx.globalAlpha = visibility * .26;
         box(ctx, x, y, cell, cell, 7 * scale, C.yellow);
         ctx.globalAlpha = visibility;
@@ -61,7 +62,7 @@ export function drawToomGrid(ctx, frame) {
       }
       if (bit !== -1) {
         const contrast = flash?.kind === 'correction' && flash.intensity > .55 ? '#152b2f' :
-          flash?.kind === 'spread' ? '#3d291b' : bit ? '#405569' : majority ? '#eff7fa' : '#c4dfef';
+          flash?.kind === 'spread' ? '#3d291b' : bit ? '#405569' : tint ? '#eff7fa' : '#c4dfef';
         label(ctx, String(bit), x + cell / 2, y + cell / 2 + 1, {
           size: 44 * scale, color: contrast, align: 'center', weight: 600,
         });

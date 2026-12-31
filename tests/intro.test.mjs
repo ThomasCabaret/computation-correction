@@ -35,11 +35,11 @@ test('la scène de Toom déroule les perturbations et révèle la majorité en c
   const firstVote = scene.sample(25);
   assert.equal(firstVote.highlights.length, 5);
   assert.equal(firstVote.vote, 0);
-  assert.equal(firstVote.cue.dimSurroundings, true);
+  assert.equal(firstVote.cue.emphasis, 'isolated');
   assert.deepEqual(firstVote.state, scene.sample(20).state);
   assert.equal(firstVote.flashes.length, 0);
   assert.equal(scene.sample(26.4).state[firstVote.cue.target], 0);
-  assert.equal(scene.sample(30).cue.dimSurroundings, false);
+  assert.equal(scene.sample(30).cue.emphasis, 'tint');
   assert.equal(ones(38.5), 0);
 });
 
@@ -53,6 +53,7 @@ test('les quatre croix maintiennent le carré et Toom l’érode depuis le coin 
     assert.deepEqual(snapshot.state, square);
     assert.equal(snapshot.highlights.length, 5);
     assert.equal(snapshot.vote, 1);
+    assert.equal(snapshot.cue.emphasis, 'outline');
     assert.equal(snapshot.flashes.length, 0);
     targets.add(snapshot.cue.target);
   }
@@ -60,6 +61,7 @@ test('les quatre croix maintiennent le carré et Toom l’érode depuis le coin 
   const toom = scene.sample(64);
   assert.deepEqual(toom.highlights, [27, 19, 26]);
   assert.equal(toom.vote, 0);
+  assert.equal(toom.cue.emphasis, 'outline');
   for (const [seconds, count] of [[66, 3], [70, 2], [74, 1], [79, 0]]) {
     assert.equal(scene.sample(seconds).state.filter(bit => bit === 1).length, count);
   }
@@ -78,7 +80,7 @@ test('le défaut irrégulier suit les pas toriques synchrones et la dernière im
     assert.deepEqual([...shown.state], [...next.state]);
     assert.deepEqual(shown.flashes.find(flash => flash.kind === 'spread')?.cells ?? [], spread);
     const vote = scene.sample(at - (spread.length ? .45 : .15));
-    assert.equal(vote.cue.dimSurroundings, false);
+    assert.equal(vote.cue.emphasis, 'tint');
     if (spread.length) assert.equal(vote.vote, 1);
     state = next.state;
     at += spread.length ? 2.85 : 1.1;
@@ -129,18 +131,28 @@ test('une colonne complète tient, le segment issu de l’agrandissement s’ér
   assert.ok(sample(T.field - .1).state.every(bit => bit === 0));
 });
 
-test('la montée du bruit bascule vers une majorité de 1 sur la trajectoire finale', () => {
+test('la grille étendue se fige à sa première majorité de 1', () => {
   const scene = getScene('toom-partie-1').create();
   const ramp = OPENING_DURATION + EXPERIMENT_TIMES.ramp;
   const early = scene.sample(ramp + 6);
-  const late = scene.sample(COMPARISON_START - .1);
+  const { time } = scene.chapters.find(chapter => chapter.title === 'Bascule vers 1');
+  const before = scene.sample(time - .001);
+  const failed = scene.sample(time);
+  const held = scene.sample(COMPARISON_START - .1);
   assert.equal(early.size, 36);
   assert.ok(early.camera.crop < 1080);
-  assert.ok(early.monitor.probability < late.monitor.probability);
-  assert.ok(early.monitor.count * 2 < early.state.length);
-  assert.equal(late.monitor.count, late.state.filter(bit => bit === 1).length);
-  assert.ok(late.monitor.count * 2 > late.state.length);
-  assert.equal(late.phase, 'wide-hold');
+  assert.ok(early.monitor.probability < failed.monitor.probability);
+  assert.equal(early.monitor.logical, 0);
+  assert.equal(before.monitor.logical, 0);
+  assert.equal(before.stopped, false);
+  assert.equal(failed.monitor.logical, 1);
+  assert.equal(failed.monitor.count, failed.state.filter(bit => bit === 1).length);
+  assert.equal(failed.monitor.time, failed.monitor.lossAt);
+  assert.equal(failed.phase, 'wide-failure');
+  assert.equal(failed.stopped, true);
+  assert.equal(failed.flashes.length, 0);
+  assert.deepEqual(held.state, failed.state);
+  assert.deepEqual(held.monitor, failed.monitor);
 });
 
 test('la comparaison lance les tailles ensemble et fige chaque grille à sa propre bascule', () => {

@@ -189,11 +189,43 @@ test('la troisième rangée et le volume se figent une seconde pour montrer leur
   assert.equal(scene.sample(111.6).decodedCarpet.rows.length, 4);
 });
 
+test('la pause montre une ligne complète, puis ses deux voisins de Toom sur le même état', () => {
+  const { length, size, target } = scene.metadata;
+  const area = size ** 2, local = target % area;
+  const first = scene.sample(120);
+  const neighbors = scene.sample(123);
+  const last = scene.sample(125.9);
+  const solids = frame => frame.voxels.filter(voxel => voxel.kind === 'solid');
+  assert.equal(first.phase, 'single-line-hold');
+  assert.equal(neighbors.phase, 'parallel-lines-hold');
+  assert.equal(solids(first).length, length);
+  assert.ok(solids(first).every(voxel => voxel.index % area === local));
+  assert.deepEqual(solids(neighbors), solids(first));
+  for (const [i, offset] of [0, -size, 1].entries()) {
+    const kind = i === 0 ? 'solid' : 'fade';
+    const line = neighbors.voxels.filter(voxel => voxel.kind === kind && voxel.index % area === local + offset);
+    assert.deepEqual(line.map(voxel => voxel.plane), Array.from({ length }, (_, plane) => plane));
+    assert.equal(neighbors.highlights.filter(voxel => voxel.index % area === local + offset &&
+      voxel.color === (i === 0 ? 'green' : 'yellow')).length, length);
+  }
+  for (const frame of [first, neighbors, last]) {
+    assert.equal(frame.state, first.state);
+    assert.equal(frame.reference, first.reference);
+    assert.deepEqual(frame.decodedCarpet, first.decodedCarpet);
+    assert.deepEqual(frame.camera, first.camera);
+    assert.equal(frame.labels.length, 0);
+    assert.equal(frame.errorStyle, 'none');
+  }
+  assert.equal(scene.sample(126).highlights.length, 0);
+  assert.ok(scene.sample(127).cycle > first.cycle);
+});
+
 test('la jauge précède la courbe de durée de vie pendant que le tapis continue', () => {
-  const before = scene.sample(127.9);
-  const moving = scene.sample(130);
-  const gauge = scene.sample(132);
-  const conclusion = scene.sample(140);
+  const { time } = scene.chapters.find(chapter => chapter.title === 'Seuil et durée de vie');
+  const before = scene.sample(time - .1);
+  const moving = scene.sample(time + 2);
+  const gauge = scene.sample(time + 4);
+  const conclusion = scene.sample(time + 12);
   assert.equal(moving.reliabilityPanel, undefined);
   assert.ok(moving.camera.centerX < before.camera.centerX);
   assert.ok(moving.camera.height > before.camera.height);

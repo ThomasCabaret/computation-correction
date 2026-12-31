@@ -21,7 +21,7 @@ La section **Illustrations** contient les planches fixes pour le montage. Ouvrir
 
 La planche [Durée de vie du calcul](http://127.0.0.1:8080/illustrations.html?id=duree-de-vie) accompagne le passage filmé en plan serré. Les deux colonnes tiennent dans les quarts extérieurs du cadre.
 
-[Mémoire de Toom · Partie 1](http://127.0.0.1:8080/scenes.html?scene=toom-partie-1&paused) montre la croix, le vote de Toom (centre, haut, gauche), le suivi du bruit et l’érosion d’une colonne devenue segment après agrandissement. Le champ recadré compte les 1 sur une grille torique de 36 × 36. La comparaison finale rejoue une grille 8 × 8 à 17 % de bruit et deux grilles de taille différente à 5,7 %. Chaque grille et sa courbe se figent au début de leur première bascule confirmée par six cycles à majorité de 1. Les blocs scriptés sont dans `scenes/toom-part-one.js`, `scenes/toom-experiments.js` et `scenes/toom-comparison.js`. L’export en séquence PNG HD s’obtient avec `npm run render -- --scene toom-partie-1 --fps 30`.
+[Mémoire de Toom · Partie 1](http://127.0.0.1:8080/scenes.html?scene=toom-partie-1&paused) montre la croix, le vote de Toom (centre, haut, gauche), le suivi du bruit et l’érosion d’une colonne devenue segment après agrandissement. Le champ recadré affiche l’état logique majoritaire de la grille torique de 36 × 36. La grille, la jauge et la courbe se figent à la première majorité de 1. La comparaison finale rejoue une grille 8 × 8 à 17 % de perturbation et deux grilles de taille différente à 5,7 %. Dans cette comparaison, chaque grille et sa courbe se figent au début de leur première bascule confirmée par six cycles à majorité de 1. Les blocs scriptés sont dans `scenes/toom-part-one.js`, `scenes/toom-experiments.js` et `scenes/toom-comparison.js`. L’export en séquence PNG HD s’obtient avec `npm run render -- --scene toom-partie-1 --fps 30`.
 
 Le taux affiché est la probabilité d’inversion d’une cellule, identique dans les deux sens. L’amplitude du bruit sur le diagramme de phase vaut la somme de ces deux probabilités. [Diagramme de phase de Toom, figure 12](https://iontrap.duke.edu/files/2025/03/RevModPhys.95.031001.pdf#page=23).
 
@@ -134,7 +134,7 @@ Source sur la règle 54 : [Complete Characterization of Structure of Rule 54](ht
 
 ## Scènes d’animation
 
-Le [lecteur de scènes](http://127.0.0.1:8080/scenes.html) est indépendant des deux simulateurs, qui restent accessibles. La scène **Du bit au volume** dure **148 secondes**, en 1920 × 1080. Elle démarre automatiquement et s’arrête sur sa dernière image.
+Le [lecteur de scènes](http://127.0.0.1:8080/scenes.html) est indépendant des deux simulateurs, qui restent accessibles. La scène **Du bit au volume** dure **154 secondes**, en 1920 × 1080. Elle démarre automatiquement et s’arrête sur sa dernière image.
 
 | Temps | Mise en scène |
 |---|---|
@@ -148,8 +148,10 @@ Le [lecteur de scènes](http://127.0.0.1:8080/scenes.html) est indépendant des 
 | 59,5–81 s | Reprise du même exemple. La cellule écrit l’état opposé à celui attendu à 66,5 s, puis le vote à 76,75 s laisse subsister le défaut. Les bandes orange et la croix signalent les deux défaillances. |
 | 82–94 s | Un voisin présente le mauvais état. Une seconde plus tard, la transition appliquée apparaît sous la transition attendue, avec un résultat différent. |
 | 94–109 s | Dézoom, puis lecture du volume translucide à 1,5 % de bruit. Les défauts apparaissent en orange opaque. |
-| 109–128 s | Le tapis ajoute une rangée décodée après chaque cycle. La troisième rangée et le volume se figent une seconde, le temps de relier les tranches à majorité blanche aux cases blanches, puis le défilement reprend. |
-| 128–148 s | Le volume et le tapis glissent à gauche. À droite, une jauge et une courbe qualitative relient un taux sous-critique à une augmentation exponentielle de la durée de vie avec la redondance. |
+| 109–120 s | Le tapis ajoute une rangée décodée après chaque cycle. La troisième rangée et le volume se figent une seconde, le temps de relier les tranches à majorité blanche aux cases blanches, puis le défilement reprend. |
+| 120–126 s | Le volume et le tapis se figent. Une ligne perpendiculaire aux plans devient opaque, puis ses deux voisines de Toom apparaissent en jaune. |
+| 126–134 s | Le volume et le tapis reprennent leur évolution. |
+| 134–154 s | Le volume et le tapis glissent à gauche. À droite, une jauge et une courbe qualitative relient un taux sous-critique à une augmentation exponentielle de la durée de vie avec la redondance. |
 
 Les états intermédiaires viennent du moteur `VolumeSimulation`. La scène montre l’écriture du résultat, puis le vote de Toom sur la tranche obtenue. Après les deux défaillances scriptées, le calcul avec un voisin erroné lance la trajectoire bruitée de la fin. Le tapis décode chaque tranche par la majorité de ses voxels. La référence idéale sert à repérer les défauts.
 

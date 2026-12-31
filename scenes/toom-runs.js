@@ -36,15 +36,16 @@ export function sustainedSwitch(run, length = 6) {
   return null;
 }
 
-export function sampledCycle(run, clock, placement, alpha = 1) {
-  const time = Math.max(0, Math.min(run.duration, clock));
+export function sampledCycle(run, clock, placement, { alpha = 1, lossAt = null } = {}) {
+  const stopped = lossAt !== null && clock + 1e-9 >= lossAt;
+  const time = Math.max(0, Math.min(run.duration, stopped ? lossAt : clock));
   const index = Math.min(run.cycles.length - 1, Math.floor(time / run.dt));
   const position = time / run.dt - index;
   const corrected = time >= (index + CORRECTION_PHASE) * run.dt;
   const disturbed = time >= (index + NOISE_PHASE) * run.dt;
   const step = run.cycles[index];
   const state = disturbed ? step.after : corrected ? step.corrected : step.before;
-  const running = clock >= 0 && clock < run.duration;
+  const running = !stopped && clock >= 0 && clock < run.duration;
   const flashes = [];
   let cue, highlights = [], vote = null;
   if (running) {
@@ -60,9 +61,10 @@ export function sampledCycle(run, clock, placement, alpha = 1) {
     }
     if (disturbed) flashes.push({ cells: step.flipped, kind: 'noise', intensity: 1 - smooth((position - NOISE_PHASE) / (1 - NOISE_PHASE)) });
   }
+  const { ones, logical } = readMemory(state);
   return {
-    cycle: index, size: run.size, state, cue, vote, highlights, flashes,
+    cycle: index, size: run.size, state, cue, vote, highlights, flashes, stopped,
     phase: placement === 'side' ? 'monitoring' : 'noise-ramp',
-    monitor: { placement, alpha, time, probability: step.probability, count: readMemory(state).ones, measurements: run.measurements },
+    monitor: { placement, alpha, time, probability: step.probability, count: ones, logical, lossAt, measurements: run.measurements },
   };
 }

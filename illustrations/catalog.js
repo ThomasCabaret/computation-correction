@@ -1,5 +1,6 @@
 import { noiseSlide } from './bruit-stable.js';
 import { lifetimeSlide } from './duree-de-vie.js';
+import { perturbationSlide } from './regle-perturbation.js';
 
 export const illustrations = [{
   id: 'bruit-stable',
@@ -12,6 +13,17 @@ export const illustrations = [{
     { number: 3, title: 'Résorption du pic', filename: '03-resorption' },
   ],
   render: noiseSlide,
+}, {
+  id: 'regle-perturbation',
+  title: 'Règle et perturbation',
+  description: 'Comparer une sortie perturbée et la même erreur produite à l’intérieur du composant.',
+  previewSlide: 3,
+  slides: [
+    { number: 1, title: 'Perturbation de sortie', filename: '01-perturbation-de-sortie' },
+    { number: 2, title: 'Composant faillible', filename: '02-composant-faillible' },
+    { number: 3, title: 'Équivalence', filename: '03-equivalence' },
+  ],
+  render: perturbationSlide,
 }, {
   id: 'duree-de-vie',
   title: 'Durée de vie du calcul',

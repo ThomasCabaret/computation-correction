@@ -19,7 +19,8 @@ try {
     ['center-only', 37.3], ['slice-fade', 38.75], ['calculation-inputs', 43], ['calculated', 46.8], ['correction-inputs', 53],
     ['corrected', 55], ['second-center-only', 59.8], ['calculation-failed', 67], ['correction-failed', 77],
     ['neighbor-only', 88.15], ['neighbor-rules', 89], ['neighbor-result', 92], ['live', 104],
-    ['decoding-hold', 110.55], ['decoded-carpet', 120], ['final-gauge', 132], ['end-graph', 140], ['end', 148]]) {
+    ['decoding-hold', 110.55], ['decoded-carpet', 118], ['single-line', 121], ['neighbor-lines', 124],
+    ['final-gauge', 138], ['end-graph', 146], ['end', 154]]) {
     const info = await page.evaluate(t => scenePlayer.seek(t), time);
     assert.equal(info.width, 1920); assert.equal(info.height, 1080);
     assert.equal(info.playing, false);
@@ -33,6 +34,11 @@ try {
     }
     if (name === 'live' || name === 'decoded-carpet') assert.equal(info.near + info.solid, 0);
     if (name === 'decoded-carpet') assert.ok(info.carpetRows > 10);
+    if (name === 'single-line' || name === 'neighbor-lines') {
+      assert.equal(info.solid, 32);
+      assert.equal(info.fade, name === 'single-line' ? 0 : 64);
+      assert.equal(info.faults, 0);
+    }
     if (name === 'decoding-hold') { assert.equal(info.carpetRows, 3); assert.ok(info.decodingArrows > 0); }
     if (name === 'end-graph') { assert.ok(info.reliabilityChart); assert.ok(info.carpetRows > 10); }
     if (name === 'correction-inputs' || name === 'correction-failed') { assert.equal(info.nearOpacity, 0.975); assert.equal(info.near, 64); }
@@ -64,7 +70,7 @@ try {
   assert.equal(await page.locator('#transport').isVisible(), false);
   await page.mouse.move(50, 50);
   assert.equal(await page.locator('#transport').isVisible(), true);
-  await page.evaluate(() => scenePlayer.seek(148));
+  await page.evaluate(() => scenePlayer.seek(scenePlayer.inspect().duration));
   assert.equal(await page.evaluate(() => scenePlayer.inspect().playing), false);
   assert.deepEqual(errors, []);
   console.log('PASS : scènes HD, chapitres, lecture, capture PNG, retour arrière exact, contrôles masquables, aucune erreur navigateur.');

@@ -30,10 +30,14 @@ const LIVE = 99;
 const DECODE = 109;
 const DECODE_PAUSE = DECODE + 1.08;
 const PAUSE_DURATION = 1;
+const LINE_PAUSE = 120;
+const LINE_NEIGHBORS = LINE_PAUSE + 2.7;
+const LINE_PAUSE_DURATION = 6;
+const LINE_RESUME = LINE_PAUSE + LINE_PAUSE_DURATION;
 const CONCLUSION = 128;
 const LIVE_CYCLES = 88;
 const HOLD = LIVE + LIVE_CYCLES / 2 + PAUSE_DURATION;
-const END = HOLD + 4;
+const END = HOLD + LINE_PAUSE_DURATION + 4;
 
 export const chapters = [
   [0, 'Deux états'], [OPENING.rules, 'Règle 54'], [OPENING.example, 'Un exemple de transition'],
@@ -46,8 +50,9 @@ export const chapters = [
   [NEIGHBOR_PASS, '5 · Calcul à partir d’un voisin erroné'],
   [RETURN, 'Retour au volume'], [LIVE, 'Le volume en fonctionnement'],
   [DECODE, 'Les générations décodées'], [DECODE_PAUSE, 'Des tranches aux états décodés'],
-  [DECODE_PAUSE + PAUSE_DURATION, 'Reprise du défilement'], [CONCLUSION, 'Seuil et durée de vie'],
-  [HOLD, 'Dernier état'],
+  [DECODE_PAUSE + PAUSE_DURATION, 'Reprise du défilement'], [LINE_PAUSE, 'Une ligne de calcul'],
+  [LINE_NEIGHBORS, 'Trois lignes reliées par Toom'], [LINE_RESUME, 'Reprise du calcul'],
+  [CONCLUSION + LINE_PAUSE_DURATION, 'Seuil et durée de vie'], [HOLD + LINE_PAUSE_DURATION, 'Dernier état'],
 ].map(([time, title]) => ({ time, title }));
 
 export function createBitToVolumeScene() {
@@ -60,7 +65,8 @@ export function createBitToVolumeScene() {
   const selected = candidates[0];
   if (selected === undefined) throw new Error('Le départ doit contenir un exemple 001.');
   const area = L * L, localTarget = 3 * L + 3, target = selected * area + localTarget;
-  const toomInputs = neighborhood(localTarget, L).map(i => selected * area + i);
+  const toomLocals = neighborhood(localTarget, L);
+  const toomInputs = toomLocals.map(i => selected * area + i);
   const calculationInputs = [target - area, target, target + area];
 
   // Both takes start with the same triplet. The faulty write creates the same
@@ -247,12 +253,15 @@ export function createBitToVolumeScene() {
   }
 
   function sample(seconds) {
-    const t = clamp(seconds, 0, END);
-    const chapter = chapters.filter(c => c.time <= t).at(-1);
+    const time = clamp(seconds, 0, END);
+    const t = time - clamp(time - LINE_PAUSE, 0, LINE_PAUSE_DURATION);
+    const chapter = chapters.findLast(c => c.time <= time);
+    const lineHold = time >= LINE_PAUSE && time < LINE_RESUME;
+    const neighborsVisible = lineHold && time >= LINE_NEIGHBORS;
     const neighborPass = t >= NEIGHBOR_PASS;
     const faulty = t >= FAULTY_PASS;
     const clock = t - (neighborPass ? NEIGHBOR_PASS : faulty ? FAULTY_PASS : CLEAN_PASS);
-    const frame = { time: t, chapter: chapter.title, camera: getCamera(t, clock), voxels: [],
+    const frame = { time, chapter: chapter.title, camera: getCamera(t, clock), voxels: [],
       highlights: [], labels: [], arrows: [], bounds: [], contextOpacity: .028, edgeOpacity: .55,
       nearOpacity: .975, fadeOpacity: 0,
       title: '', subtitle: '', equation: '', errorStyle: 'outline', cycle: 0, phase: 'initial', selectedPlane: selected,
@@ -322,6 +331,12 @@ export function createBitToVolumeScene() {
     if (t >= OPENING.zoom && t < OPENING.zoom + 1) frame.nearOpacity = mix(1, .975, ease(t - OPENING.zoom));
     frame.fadeOpacity = mix(.0015, frame.nearOpacity, sliceVisibility);
     if (t >= RETURN) frame.fadeOpacity = .975 * (1 - ease((t - RETURN) / (LIVE - RETURN)));
+    if (lineHold) {
+      frame.phase = neighborsVisible ? 'parallel-lines-hold' : 'single-line-hold';
+      frame.contextOpacity = .028;
+      if (neighborsVisible) frame.fadeOpacity = .68;
+      frame.errorStyle = 'none';
+    }
     // Both replays return to the same starting state through a short fade.
     const nextPass = faulty ? NEIGHBOR_PASS : FAULTY_PASS;
     const resetAt = nextPass - .85;
@@ -348,6 +363,13 @@ export function createBitToVolumeScene() {
         } else if (cell.plane === selected) kind = 'near';
       }
       if (t >= RETURN) kind = t < LIVE && onBar ? 'fade' : 'glass';
+      if (lineHold) {
+        const role = toomLocals.indexOf(cell.index % area);
+        if (role === 0 || (neighborsVisible && role > 0)) {
+          kind = role === 0 ? 'solid' : 'fade';
+          frame.highlights.push(marker(cell.index, role === 0 ? 'green' : 'yellow'));
+        }
+      }
       const showOperand = holdInputs && onBar && cell.index !== target;
       const bit = showOperand ? (neighborPass ? wrongInput : initial)[cell.index] : state[cell.index];
       frame.voxels.push(box(cell, bit, kind, !showOperand && bit !== reference[cell.plane]));
