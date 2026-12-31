@@ -9,6 +9,7 @@ import { createTerminalScene } from './terminal-addition.js';
 import { createAutomataMonitor } from './automata-monitor.js';
 import { createBrainScene } from './brain-finale.js';
 import { createToomPartOne } from './toom-part-one.js';
+import { createInformationDensityScene } from './information-density.js';
 import { animations } from '../catalog.js';
 
 // Every scene owns its scientific data and its timeline. The player and renderer
@@ -17,6 +18,7 @@ const implementations = {
   'du-bit-au-volume': { create: createBitToVolumeScene },
   'toom-partie-1': { renderer: 'intro', create: createToomPartOne },
   'von-neumann': { renderer: 'circuit', create: createMultiplexingScene },
+  'densite-information': { renderer: 'intro', create: createInformationDensityScene },
   'automate-programmable': { renderer: 'programmable', create: createProgrammableScene },
   'colonies-2d': { renderer: 'colonies', create: createColonyScene },
   'asynchrone-2d': { renderer: 'asynchronous', create: createAsynchronousScene },

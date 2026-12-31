@@ -1,13 +1,49 @@
 import * as THREE from 'three';
-import { label } from './intro-graphics.js';
+import { box as roundedBox, label, lamp, trace } from './intro-graphics.js';
 import { MAJORITY_LAYOUT } from './multiplexing.js';
 import { drawCircuitTopologies } from './circuit-toom-topology.js';
+import { drawCircuitReliability } from './reliability-stage.js';
 
 const COLORS = {
   background: '#f5f3ed', unknown: '#a5b0bc', zero: '#273545', one: '#e8b02e',
   AND: '#62bad2', NAND: '#b097d6', MAJ: '#79c9a7', fault: '#ed3549', repair: '#13a973',
 };
 const OPACITIES = [0.045, 0.13, 0.3, 0.39, 0.55, 0.78, 1];
+
+function drawBundleReadout(ctx, readout, project, annotations) {
+  const x = 1530, top = 363, step = 65;
+  const centerY = top + (readout.bits.length - 1) * step / 2;
+  const height = (readout.bits.length - 1) * step + 70;
+  const ends = readout.origin.map(project);
+  const origin = ends[0].map((value, dimension) => (value + ends.at(-1)[dimension]) / 2);
+  const bitColor = bit => COLORS[bit ? 'one' : 'zero'];
+  ctx.save();
+  ctx.globalAlpha = readout.opacity * readout.copy;
+  ctx.setLineDash([5, 8]);
+  trace(ctx, [origin, [x - 110, centerY], [x - 33, centerY]], '#867b68', 2);
+  ctx.setLineDash([]);
+  roundedBox(ctx, x - 33, top - 35, 66, height, 12, '#efe9dc', '#ab9b80', 2);
+  ctx.globalAlpha = readout.opacity;
+  readout.bits.forEach((bit, i) => {
+    const [u, v] = ends[i];
+    const px = u + (x - u) * readout.copy, py = v + (top + i * step - v) * readout.copy;
+    if (bit === readout.result && readout.vote > 0) {
+      ctx.globalAlpha = readout.opacity * readout.vote;
+      lamp(ctx, px, py, '#c19c60', 19);
+      lamp(ctx, px, py, '#f5f3ed', 17);
+    }
+    ctx.globalAlpha = readout.opacity;
+    lamp(ctx, px, py, bitColor(bit), 4 + 9 * readout.copy);
+  });
+  ctx.globalAlpha = readout.opacity * readout.vote;
+  trace(ctx, [[x + 53, centerY], [1684, centerY]], '#867b68', 3);
+  trace(ctx, [[1673, centerY - 8], [1684, centerY], [1673, centerY + 8]], '#867b68', 3);
+  lamp(ctx, 1741, centerY, bitColor(readout.result), 39);
+  if (annotations) label(ctx, String(readout.result), 1741, centerY, {
+    size: 49, weight: 700, align: 'center', mono: true, color: readout.result ? COLORS.zero : '#ffffff',
+  });
+  ctx.restore();
+}
 
 function wireGeometry() {
   const geometry = new THREE.BoxGeometry(2, 1, 2);
@@ -166,7 +202,9 @@ export class CircuitStage {
   render(frame, annotations = true) {
     for (const bins of Object.values(this.pools)) for (const bin of bins) bin.count = 0;
     const { camera } = this;
-    camera.position.fromArray(frame.camera.position); camera.lookAt(...frame.camera.target);
+    camera.position.fromArray(frame.camera.position);
+    camera.up.fromArray(frame.camera.up ?? [0, 1, 0]);
+    camera.lookAt(...frame.camera.target);
     camera.top = frame.camera.height / 2; camera.bottom = -camera.top;
     const halfWidth = camera.top * 16 / 9;
     const shift = (0.5 - (frame.camera.centerX ?? .5)) * 2 * halfWidth;
@@ -175,9 +213,9 @@ export class CircuitStage {
     const glow = camera.getWorldDirection(this.glowOffset);
     glow.set(-glow.y, glow.x, glow.z).multiplyScalar(.38);
 
-    const radius = frame.wireRadius;
     for (const wire of frame.wires) {
       if (wire.opacity < .015) continue;
+      const radius = frame.wireRadius * wire.thickness;
       const n = wire.points.length - 1;
       const valueColor = wire.bit === null ? this.unknown : this.bitColors[wire.bit];
       for (let i = 0; i < n; i++) {
@@ -195,7 +233,8 @@ export class CircuitStage {
     for (const gate of frame.gates) {
       if (gate.opacity < .015) continue;
       const position = [gate.x, gate.y, gate.z];
-      this.color.set(COLORS[gate.type]);
+      const unlit = frame.neutral && gate.bit === null;
+      this.color.set(COLORS[unlit ? 'unknown' : gate.type]);
       if (gate.glow) {
         this.color.lerp(this.glowColors[gate.glow], gate.glow === 'fault' ? .74 : .49);
         this.showGlow(activeGlows++, position, gate.glow);
@@ -203,9 +242,10 @@ export class CircuitStage {
         else repairGlows++;
       }
       this.add(gate.type === 'MAJ' ? 'majority' : 'gate', position, [1, 1, 1], this.color, gate.opacity);
-      if (gate.type === 'NAND') this.add('ring', [gate.x, gate.y + 0.267, gate.z], [0.05, 0.05, 0.05], this.bitColors[0], gate.opacity);
+      const pinColor = unlit ? this.unknown : this.bitColors[0];
+      if (gate.type === 'NAND') this.add('ring', [gate.x, gate.y + 0.267, gate.z], [0.05, 0.05, 0.05], pinColor, gate.opacity);
       if (gate.type === 'MAJ') for (const dx of MAJORITY_LAYOUT.pins) {
-        this.add('node', [gate.x + dx, gate.y - .15, gate.z + .08], [.027, .027, .016], this.bitColors[0], gate.opacity);
+        this.add('node', [gate.x + dx, gate.y - .15, gate.z + .08], [.027, .027, .016], pinColor, gate.opacity);
       }
       const color = gate.bit === null ? this.unknown : this.bitColors[gate.bit];
       this.add('node', [gate.x, gate.y + 0.43, gate.z], [0.046, 0.046, 0.046], color, gate.opacity);
@@ -218,10 +258,10 @@ export class CircuitStage {
       const box = frame.slabs[i]; mesh.visible = edges.visible = Boolean(box);
       if (!box) return;
       mesh.position.set(box.x, box.y, box.z); mesh.scale.set(box.sx, box.sy, box.sz);
-      mesh.material.color.set(COLORS[box.kind === 'compute' ? 'AND' : 'MAJ']);
+      mesh.material.color.set(COLORS[frame.neutral ? 'unknown' : box.kind === 'compute' ? 'AND' : 'MAJ']);
       mesh.material.opacity = box.opacity * (.035 + .20 * box.emphasis);
       edges.position.copy(mesh.position); edges.scale.copy(mesh.scale);
-      edges.material.color.set(box.kind === 'compute' ? '#4a9eb8' : '#439779');
+      edges.material.color.set(frame.neutral ? '#89949f' : box.kind === 'compute' ? '#4a9eb8' : '#439779');
       edges.material.opacity = box.opacity * (.27 + .65 * box.emphasis);
     });
     this.bundleMeshes.forEach(({ mesh, edges }, i) => {
@@ -233,6 +273,11 @@ export class CircuitStage {
       mesh.material.color.copy(this.color); mesh.material.opacity = box.opacity * 0.16;
       edges.position.copy(mesh.position); edges.scale.copy(mesh.scale);
       edges.material.color.copy(this.color); edges.material.opacity = box.opacity * 0.43;
+      if (box.emphasis > 0) {
+        mesh.material.opacity += .12 * box.emphasis;
+        edges.material.color.lerp(this.color.set('#a67927'), box.emphasis);
+        edges.material.opacity += .48 * box.emphasis;
+      }
     });
     for (const bins of Object.values(this.pools)) for (const pool of bins) {
       pool.mesh.count = pool.count;
@@ -257,6 +302,17 @@ export class CircuitStage {
       drawCircuitTopologies(this.overlay, frame.topology, annotations);
       if (annotations && frame.topology.opacity > 0) textLabels += 2;
     }
+    if (frame.readout) {
+      drawBundleReadout(this.overlay, frame.readout, point => {
+        const p = project(point);
+        return [(1 + p.x) * 960, (1 - p.y) * 540];
+      }, annotations);
+      if (annotations && frame.readout.vote > 0) textLabels++;
+    }
+    if (frame.reliabilityPanel) {
+      drawCircuitReliability(this.overlay, frame.reliabilityPanel, annotations);
+      if (annotations && frame.reliabilityPanel.gauge > 0) textLabels += frame.reliabilityPanel.chart > 0 ? 6 : 2;
+    }
     this.lastCounts = { copies: frame.copies, wires: frame.wires.length, gates: frame.gates.length,
       majorityGates: frame.gates.filter(g => g.type === 'MAJ').length,
       visibleComputeGates: frame.gates.filter(g => g.type !== 'MAJ' && g.opacity === 1).length,
@@ -266,6 +322,9 @@ export class CircuitStage {
       topologyWires: frame.topology ? 2 * frame.topology.wiring.filter(progress => progress === 1).length : 0,
       bundleBoxes: frame.bundles.length, bundleValues: frame.bundles.map(box => ({ role: box.role, signal: box.signal, bit: box.bit })),
       inputScreenX: project(frame.inputPort).x, outputScreenX: project(frame.outputPort).x,
+      view: frame.view, visibleWires: frame.wires.filter(wire => wire.opacity >= .015).length,
+      readout: frame.readout && { signal: frame.readout.signal, bits: frame.readout.bits, result: frame.readout.result },
+      reliabilityChart: Boolean(frame.reliabilityPanel?.chart),
       probability: frame.probability, rawErrors: frame.rawErrors, restoredErrors: frame.restoredErrors,
       decodedErrors: frame.decodedErrors, selectedBundle: frame.selectedBundle, selectedBundles: frame.selectedBundles, textLabels };
   }

@@ -21,6 +21,8 @@ La section **Illustrations** contient les planches fixes pour le montage. Ouvrir
 
 La planche [Durée de vie du calcul](http://127.0.0.1:8080/illustrations.html?id=duree-de-vie) accompagne le passage filmé en plan serré. Les deux colonnes tiennent dans les quarts extérieurs du cadre.
 
+La planche [Les bornes du seuil critique](http://127.0.0.1:8080/illustrations.html?id=seuil-critique) réserve la moitié gauche au face caméra. La jauge qualitative situe la construction de von Neumann, la borne d’impossibilité d’Evans et Schulman et le seuil critique inconnu.
+
 [Mémoire de Toom · Partie 1](http://127.0.0.1:8080/scenes.html?scene=toom-partie-1&paused) montre la croix, le vote de Toom (centre, haut, gauche), le suivi du bruit et l’érosion d’une colonne devenue segment après agrandissement. Le champ recadré affiche l’état logique majoritaire de la grille torique de 36 × 36. La grille, la jauge et la courbe se figent à la première majorité de 1. La comparaison finale rejoue une grille 8 × 8 à 17 % de perturbation et deux grilles de taille différente à 5,7 %. Dans cette comparaison, chaque grille et sa courbe se figent au début de leur première bascule confirmée par six cycles à majorité de 1. Les blocs scriptés sont dans `scenes/toom-part-one.js`, `scenes/toom-experiments.js` et `scenes/toom-comparison.js`. L’export en séquence PNG HD s’obtient avec `npm run render -- --scene toom-partie-1 --fps 30`.
 
 Le taux affiché est la probabilité d’inversion d’une cellule, identique dans les deux sens. L’amplitude du bruit sur le diagramme de phase vaut la somme de ces deux probabilités. [Diagramme de phase de Toom, figure 12](https://iontrap.duke.edu/files/2025/03/RevModPhys.95.031001.pdf#page=23).
@@ -202,19 +204,23 @@ Les tests de scène vérifient la règle utilisée par le mur, la réplication e
 
 ### Von Neumann : multiplexage d’un circuit
 
-Ouvrir **http://127.0.0.1:8080/scenes.html?scene=von-neumann**, ou choisir « Von Neumann · multiplexage » dans le lecteur. Le film dure 118 secondes et utilise les mêmes commandes de lecture, chapitres, plein écran et capture HD que la scène Toom.
+Ouvrir [Von Neumann · multiplexage](http://127.0.0.1:8080/scenes.html?scene=von-neumann&paused). La version par défaut dure 2 min 21 s. Le menu de style donne accès à la version de 2 min 42 s **Avec vues de côté et de dessus**.
 
-Le circuit planaire a 8 entrées, 10 sorties et quatre étages composés de portes ET (bleu) et NAND (violet). Les bits s’affichent à gauche avant la propagation initiale, puis à droite quand elle est terminée. Les fils passent du gris au jaune pour 1 et à l’ardoise sombre pour 0. De 16 à 20 secondes, la caméra place le circuit unique en 3D et laisse voir la tranche plus sombre des fils de section carrée. Les étages de calcul sont entourés de blocs translucides dès ce passage. De 20 à 24 secondes, la caméra reste fixe pendant l’ajout des copies en profondeur. Les étages s’écartent ensuite pour accueillir les blocs verts de brassage et de vote majoritaire.
+Le circuit planaire a 8 entrées, 10 sorties et quatre étages composés de portes ET (bleu) et NAND (violet). Les bits s’affichent à gauche avant la propagation initiale, puis à droite quand elle est terminée. Les fils passent du gris au jaune pour 1 et à l’ardoise sombre pour 0. De 16 à 20 secondes, la caméra place le circuit unique en 3D et laisse voir la tranche plus sombre des fils de section carrée. Les étages de calcul sont entourés de blocs translucides dès ce passage. De 20 à 24 secondes, la caméra reste fixe pendant l’ajout des copies en profondeur.
 
-À 32 secondes, des enveloppes translucides regroupent les six copies de chaque signal, en entrée et en sortie. Plus opaques que les blocs des étages, elles restent grises quand les fils sont gris et prennent la couleur de la majorité effectivement calculée lorsque la propagation arrive. Une égalité reste grise. Ces couleurs sont une lecture sans rétroaction sur le calcul.
+De 24 à 38 secondes, des enveloppes translucides regroupent les six copies de chaque signal, en entrée et en sortie. Une passe bruitée traverse les circuits compacts. Un faisceau de sortie se recopie verticalement à droite et sa majorité donne le bit logique 1. La couleur des enveloppes indique la majorité calculée. Une égalité reste grise. Les signaux s’éteignent, puis à 39 secondes les étages s’écartent pour accueillir les blocs verts de brassage et de vote.
 
-Le gros plan isole **un seul faisceau logique**, avec six copies d’une porte NAND et six portes majoritaires triangulaires. Chaque porte verte reçoit d’abord un fil droit. De 36 à 39 secondes, les deux fils manquants poussent depuis la base du triangle jusqu’à leurs sources. Les valeurs arrivent ensuite. Deux portes NAND émettent des 1 erronés et restent entourées d’un halo rouge. Un halo vert montre la porte de vote qui corrige le bit fautif de son fil droit grâce à ses deux autres entrées. La sortie contient **cinq fils noirs et un jaune**. Le résultat reste visible pendant le dézoom.
+Le gros plan isole **un seul faisceau logique**, avec six copies d’une porte NAND et six portes majoritaires triangulaires. Chaque porte verte reçoit d’abord un fil droit. De 50 à 53 secondes, les deux fils manquants poussent depuis la base du triangle jusqu’à leurs sources. Les valeurs arrivent ensuite. Deux portes NAND émettent des 1 erronés et restent entourées d’un halo rouge. Un halo vert montre la porte de vote qui corrige le bit fautif de son fil droit grâce à ses deux autres entrées. La sortie contient **cinq fils noirs et un jaune**. Le résultat reste visible pendant le dézoom.
 
 Chaque fil est distribué à trois entrées, avec une connexion droite et deux permutations fixées à la construction. Chaque vote consulte trois sources distinctes et produit un bit. Le brassage traverse les plans dupliqués et reste au sein d’un seul faisceau. Les jonctions explicites indiquent où les fils se rencontrent.
 
-De 49 à 61 secondes, le circuit se fige et se décale à gauche. Au milieu, une colonne représente un vote du faisceau qui lit son propre brin et deux brins éloignés. À droite, la grille de Toom emploie les mêmes symboles pour montrer une cellule reliée à elle-même et à ses voisines du haut et de gauche. La reprise se raccorde à la même image du faisceau.
+De 63 à 75 secondes, le circuit se fige et se décale à gauche. Au milieu, une colonne représente un vote du faisceau qui lit son propre brin et deux brins éloignés. À droite, la grille de Toom emploie les mêmes symboles pour montrer une cellule reliée à elle-même et à ses voisines du haut et de gauche. La reprise se raccorde à la même image du faisceau.
 
-À 69 secondes, la vue d’ensemble souligne les blocs de calcul puis les blocs de brassage et de vote. Pendant chaque mise en avant, les portes et les fils de l’autre famille deviennent légèrement translucides. La propagation reprend à 75 secondes avec un taux de défaillance de **4,5 % par porte**, y compris les portes majoritaires. Le halo rouge s’allume dès qu’une porte inverse son résultat et reste visible jusqu’au retour au gris. Le gros plan utilise la graine 40. Dans ce faisceau, la seule sortie erronée du vote est alimentée par deux valeurs fausses. Les propagations finales utilisent aussi cinq autres graines.
+À 83 secondes, la vue d’ensemble souligne les blocs de calcul puis les blocs de brassage et de vote. Pendant chaque mise en avant, les portes et les fils de l’autre famille deviennent légèrement translucides. La propagation reprend à 89 secondes avec un taux de défaillance de **4,5 % par porte**, y compris les portes majoritaires. Le halo rouge s’allume dès qu’une porte inverse son résultat et reste visible jusqu’au retour au gris. Le gros plan utilise la graine 40. Dans ce faisceau, la seule sortie erronée du vote est alimentée par deux valeurs fausses. Les propagations finales utilisent aussi cinq autres graines.
+
+La version par défaut passe du cadre gris à la conclusion à 2:03. Le circuit se décale à gauche. Une jauge franchit le seuil, revient en dessous et révèle une courbe qualitative de la probabilité de réussite, qui tend vers 100 % à mesure que la redondance augmente.
+
+Dans la variante, la vue orthographique de côté à 2:07 superpose les six copies. La vue de dessus à 2:16 aligne les portes de chaque plan, avec des fils longitudinaux plus épais entre les portes de vote et de calcul. Chaque vue déroule une propagation entre deux états gris. Les deux angles partagent le même cadre oblique gris pour les coupes au montage. La conclusion commence à 2:24.
 
 Cette petite réalisation à six copies illustre le multiplexage majoritaire ; elle ne mesure ni le seuil critique ni la fiabilité asymptotique des grands faisceaux de von Neumann. Le principe est une restauration statistique par brassage, à distinguer du voisinage géométriquement local de Toom. Source : sections 9–10 de [von Neumann, 1956](publications/04-circuits-restauration/Von_Neumann_1956_Probabilistic_logics.pdf), notamment les figures 31–32, pages imprimées 72–73.
 
@@ -222,7 +228,11 @@ Cette petite réalisation à six copies illustre le multiplexage majoritaire ; e
 npm run render -- --scene von-neumann --fps 30
 ```
 
-Les images sont écrites dans `output/scenes/von-neumann`. La logique est dans `scenes/multiplexing.js` et son rendu dans `scenes/circuit-stage.js`. La case **Textes** masque les chiffres du début et les intitulés de la comparaison des topologies.
+Les images sont écrites dans `output/scenes/von-neumann`. La logique est dans `scenes/multiplexing.js` et son rendu dans `scenes/circuit-stage.js`. La case **Textes** masque les chiffres et les intitulés.
+
+### Redondance et densité d’information
+
+[Ouvrir la scène](http://127.0.0.1:8080/scenes.html?scene=densite-information&paused). Le film de 29 s montre quatre états bruités du même bit. Les vecteurs verticaux se lisent de gauche à droite et leurs jauges montrent la fluctuation du bruit dans une même bande. Puis quatre tailles de faisceaux et de mémoires de Toom illustrent le nombre de bits logiques par cellule physique.
 
 ### Programmer un automate
 

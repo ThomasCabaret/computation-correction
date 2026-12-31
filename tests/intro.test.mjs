@@ -8,6 +8,28 @@ import { majorityStep } from '../simulation.js';
 import { EXPERIMENT_TIMES } from '../scenes/toom-experiments.js';
 import { COMPARISON_START, OPENING_DURATION } from '../scenes/toom-part-one.js';
 
+test('la redondance augmente le nombre de cellules et laisse un seul bit logique par groupe', () => {
+  const scene = getScene('densite-information').create();
+  const opening = scene.sample(8);
+  assert.deepEqual(opening.stable.map(state => state.bits.filter(Boolean).length), [5, 4, 6, 5]);
+  assert.deepEqual(opening.stable.map(state => state.noise), [5, 4, 6, 5].map(count => count / 24));
+  assert.ok(opening.stable.every(state => state.opacity === 1 && state.bits.length === 24));
+  assert.deepEqual([11.5, 14.5, 17.5, 20.5].map(time =>
+    scene.sample(time).comparisons.filter(size => size.opacity === 1).length), [1, 2, 3, 4]);
+  const end = scene.sample(scene.duration);
+  assert.equal(end.limit, 1);
+  for (const key of ['bundle', 'grid']) {
+    const groups = end.comparisons.map(size => size[key]);
+    for (const [index, group] of groups.entries()) {
+      assert.equal(group.density, 1 / group.bits.length);
+      assert.equal(group.bit, key === 'bundle' ? 1 : 0);
+      assert.ok(group.bits.filter(bit => bit === group.bit).length > group.bits.length / 2);
+      if (index > 0) assert.ok(group.density < groups[index - 1].density);
+    }
+  }
+  assert.deepEqual(scene.sample(8), opening);
+});
+
 test('la bande de la machine s’arrête sur le résultat de Brady', () => {
   const history = turingHistory();
   assert.equal(history.steps.length, 107);

@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { BUNDLE_READ_DURATION } from '../scenes/multiplexing.js';
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const base = process.env.BASE_URL || 'http://127.0.0.1:8080';
@@ -48,7 +49,7 @@ try {
   assert.equal(await page.evaluate(() => scenePlayer.png()), initial);
   await page.evaluate(() => document.getElementById('player').classList.remove('clean'));
   await page.locator('#scene-select').selectOption('von-neumann');
-  await page.evaluate(() => scenePlayer.seek(41));
+  await page.evaluate(time => scenePlayer.seek(time), 41 + BUNDLE_READ_DURATION);
   assert.equal(await page.locator('#film-3d').evaluate(canvas => canvas.style.visibility), '');
   assert.equal(await page.evaluate(() => scenePlayer.inspect().majorityGates), 228);
   await page.locator('#scene-select').selectOption('du-bit-au-volume');

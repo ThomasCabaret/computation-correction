@@ -80,10 +80,9 @@ $('annotations').addEventListener('change', event => { annotations = event.targe
 $('style-select').addEventListener('change', event => {
   style = event.target.value;
   scene = definition.create({ style });
-  lastStamp = undefined;
   updateLocation();
   populateChapters();
-  draw();
+  seek(time, false);
 });
 $('scene-select').addEventListener('change', event => {
   definition = getScene(event.target.value); style = defaultAnimationStyle(definition); scene = definition.create({ style });

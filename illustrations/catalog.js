@@ -1,6 +1,7 @@
 import { noiseSlide } from './bruit-stable.js';
 import { lifetimeSlide } from './duree-de-vie.js';
 import { perturbationSlide } from './regle-perturbation.js';
+import { criticalThresholdSlide } from './seuil-critique.js';
 
 export const illustrations = [{
   id: 'bruit-stable',
@@ -32,6 +33,12 @@ export const illustrations = [{
   framing: 'close',
   slides: [{ number: 1, title: 'Fiabilité et redondance', filename: '01-fiabilite-redondance' }],
   render: lifetimeSlide,
+}, {
+  id: 'seuil-critique',
+  title: 'Les bornes du seuil critique',
+  description: 'Situer une construction fiable, une borne d’impossibilité et le seuil critique inconnu.',
+  slides: [{ number: 1, title: 'Bornes du seuil critique', filename: '01-bornes-du-seuil' }],
+  render: criticalThresholdSlide,
 }];
 
 export function svgUrl(source) {

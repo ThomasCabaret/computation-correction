@@ -5,6 +5,7 @@ import { terminalAddition } from './terminal-stage.js';
 import { automataMonitor } from './monitor-stage.js';
 import { modernBoard } from './modern-board.js';
 import { drawToomPartOne } from './toom-stage.js';
+import { drawInformationDensity } from './information-density-stage.js';
 
 function background(ctx) {
   const gradient = ctx.createRadialGradient(960, 340, 70, 960, 560, 1130);
@@ -290,6 +291,7 @@ export class IntroStage {
     else if (style === 'monitoring') automataMonitor(ctx, frame, this.cache);
     else if (frame.kind === 'automate-terminal') terminalAddition(ctx, frame);
     else if (frame.kind === 'toom-partie-1') drawToomPartOne(ctx, frame);
+    else if (frame.kind === 'densite-information') drawInformationDensity(ctx, frame, annotations);
     else {
       ctx.drawImage(this.backdrop, 0, 0);
       if (frame.kind === 'machine-turing') turing(ctx, frame, annotations);

@@ -77,7 +77,7 @@ export function simulateMultiplexed({ input = DEFAULT_INPUT, probability = 0.045
         return intended ^ Number(faulty);
       });
     });
-    const restored = raw.map((bundle, j) => {
+    const restored = wiring ? raw.map((bundle, j) => {
       restorationFaults[j] = [];
       return wiring[layer][j].map((sources, replica) => {
         const intended = gateValue('MAJ', sources.map(source => bundle[source]));
@@ -85,7 +85,7 @@ export function simulateMultiplexed({ input = DEFAULT_INPUT, probability = 0.045
         restorationFaults[j][replica] = faulty;
         return intended ^ Number(faulty);
       });
-    });
+    }) : raw;
     const errors = values => values.reduce((total, bundle, j) => total + bundle.filter(bit => bit !== reference[layer + 1][j]).length, 0);
     layers.push({ before, raw, restored, computeFaults, restorationFaults,
       rawErrors: errors(raw), restoredErrors: errors(restored) });
@@ -108,11 +108,24 @@ const positionX = (index, count) => (index - (count - 1) / 2) * LANE_SPACING;
 const positionZ = replica => -replica * COPY_SPACING;
 const LIVE_START = 63;
 const REPLAYS = LIVE_START + 20;
-const HOLD = REPLAYS + 20;
-const END = HOLD + 3;
-export const TOPOLOGY_AT = 49;
+const VIEW_CUT = 95;
+const SIDE = { start: 98, arrive: 101, depart: 105.45, end: 107.2 };
+const OVERHEAD = { start: 107.8, arrive: 110, depart: 115, end: 117.25 };
+const CONCLUSION = 118;
+const HOLD = 132;
+const END = HOLD + 4;
+export const BUNDLE_READ_AT = 24;
+export const BUNDLE_READ_DURATION = 14;
+const BUNDLE_READ_END = BUNDLE_READ_AT + BUNDLE_READ_DURATION;
+const TOPOLOGY_SOURCE = 49;
+export const TOPOLOGY_AT = TOPOLOGY_SOURCE + BUNDLE_READ_DURATION;
 export const TOPOLOGY_DURATION = 12;
 const TOPOLOGY_END = TOPOLOGY_AT + TOPOLOGY_DURATION;
+const INSERTIONS = BUNDLE_READ_DURATION + TOPOLOGY_DURATION;
+const SKIP_FROM = 97 + INSERTIONS;
+const SKIP_TO = CONCLUSION + INSERTIONS;
+const SKIP_DURATION = SKIP_TO - SKIP_FROM;
+export const MULTIPLEXING_WITH_VIEWS_DURATION = END + INSERTIONS;
 const TOPOLOGY_REPLICA = 4;
 const TOOM_SIZE = COPIES;
 const TOOM_TARGET = TOPOLOGY_REPLICA * TOOM_SIZE + Math.floor(TOOM_SIZE / 2);
@@ -121,13 +134,19 @@ const TOOM_SOURCES = neighborhood(TOOM_TARGET, TOOM_SIZE, -1);
 export const multiplexingChapters = [
   [0, 'Le circuit : 8 entrées, 10 sorties'], [3, 'Propagation des valeurs'], [14, 'Retour au circuit'],
   [16, 'Un circuit se place en 3D'], [20, 'Six copies en profondeur'], [25, 'Insertion de la restauration'],
-  [32, 'Des faisceaux de copies'], [33, 'Un seul faisceau logique'], [36, 'Brassage des copies'],
+  [33, 'Un seul faisceau logique'], [36, 'Brassage des copies'],
   [39, 'Deux portes se trompent'],
   [44, 'Vote majoritaire à trois entrées'], [51, 'Retour au circuit complet'],
   [57, 'Les couches de calcul'], [59.7, 'Les couches de brassage et de correction'],
-  [LIVE_START, 'Calcul avec des portes faillibles'], [REPLAYS, 'Autres réalisations du bruit'], [HOLD, 'Dernier état'],
-].map(([time, title]) => ({ time: time > TOPOLOGY_AT ? time + TOPOLOGY_DURATION : time, title }));
+  [LIVE_START, 'Calcul avec des portes faillibles'], [REPLAYS, 'Autres réalisations du bruit'],
+  [VIEW_CUT, 'Raccord gris avant les vues'], [SIDE.arrive, 'Vue latérale'], [SIDE.end, 'Raccord gris entre les vues'],
+  [OVERHEAD.arrive, 'Vue de dessus'], [OVERHEAD.end, 'Raccord gris après les vues'],
+  [CONCLUSION, 'Seuil et probabilité de réussite'], [HOLD, 'Dernier état'],
+].map(([time, title]) => ({ time: time + (time > BUNDLE_READ_AT ? BUNDLE_READ_DURATION : 0)
+  + (time > TOPOLOGY_SOURCE ? TOPOLOGY_DURATION : 0), title }));
 multiplexingChapters.push(
+  { time: BUNDLE_READ_AT, title: 'Les faisceaux d’entrée et de sortie' },
+  { time: BUNDLE_READ_AT + 7, title: 'Lire la majorité d’un faisceau' },
   { time: TOPOLOGY_AT, title: 'Topologie · mémoire de Toom' },
   { time: TOPOLOGY_END, title: 'Retour au faisceau' },
 );
@@ -163,12 +182,32 @@ function wireFromEnd(points, fraction) {
   return [blend(points[index], points[index + 1], start - index), ...points.slice(index + 1)];
 }
 
-export function createMultiplexingScene() {
+function majority(bits) {
+  const ones = bits.reduce((sum, bit) => sum + bit, 0);
+  return ones * 2 === bits.length ? null : Number(ones * 2 > bits.length);
+}
+
+function viewWeight(t, { start, arrive, depart, end }) {
+  return ease((t - start) / (arrive - start)) * (1 - ease((t - depart) / (end - depart)));
+}
+
+export function createMultiplexingScene({ style } = {}) {
+  const withViews = style === 'vues-orthographiques';
+  const duration = MULTIPLEXING_WITH_VIEWS_DURATION - (withViews ? 0 : SKIP_DURATION);
+  const chapters = withViews ? multiplexingChapters : multiplexingChapters
+    .filter(({ time }) => time < SKIP_FROM || time >= SKIP_TO)
+    .map(chapter => chapter.time < SKIP_TO ? chapter : { ...chapter, time: chapter.time - SKIP_DURATION });
   const wiring = createRestorationWiring();
   // Select a readable genuine Bernoulli realization, not a forced correction.
   // All faults, including failures of restoring gates, remain part of the trace.
   const { trace, focus } = chooseDemonstration(wiring);
   const runs = [trace, ...Array.from({ length: 5 }, (_, i) => simulateMultiplexed({ seed: 201 + i, wiring }))];
+  const uncorrected = simulateMultiplexed({ seed: 73, wiring: null });
+  const uncorrectedOutputs = uncorrected.layers.at(-1).raw;
+  const readoutSignal = uncorrectedOutputs.findIndex((bits, signal) =>
+    bits.includes(0) && bits.includes(1) && majority(bits) === uncorrected.reference.at(-1)[signal]);
+  if (readoutSignal < 0) throw new Error('No mixed output with a correct majority');
+  const readoutBits = uncorrectedOutputs[readoutSignal];
   const ideal = trace.reference;
   const rowY = (layer, inserted) => 0.6 + layer * (2.45 + 3.0 * inserted);
   const mixedWires = wiring.map((layer, level) => layer.map((bundle, signal) =>
@@ -189,18 +228,17 @@ export function createMultiplexingScene() {
   // top edges rather than reading as plates seen from underneath.
   const copiesPose = pose([0, 4.1, -2.7], [-13, -9, 32], 14.4);
   const widePose = pose([0, 10.1, -2.7], [-13, -9, 32], 16.8);
+  const travellingPose = pose([0, 10.1, -2.7], [-10, -6, 35], 16.4);
+  const sidePose = pose([0, 10.1, -2.7], [0, 0, 35], 16.4);
+  const overheadPose = pose([0, 10.1, -2.7], [-35, 0, 0], 16.4);
   const focusedY = rowY(focus.layer, 1);
   const focusX = positionX(focus.signal, CIRCUIT[focus.layer].length);
   const detailPose = pose([focusX, focusedY + 1.15, -2.7], [-9, -4, 12], 6.8);
-  const cameraBlend = (a, b, t) => ({ target: blend(a.target, b.target, t), position: blend(a.position, b.position, t), height: mix(a.height, b.height, t) });
+  const cameraBlend = (a, b, t) => t === 1 ? b
+    : ({ target: blend(a.target, b.target, t), position: blend(a.position, b.position, t), height: mix(a.height, b.height, t) });
   const horizontal = camera => ({ ...camera, target: [camera.target[1], -camera.target[0], camera.target[2]],
     position: [camera.position[1], -camera.position[0], camera.position[2]] });
-  const majority = bits => {
-    const ones = bits.reduce((sum, bit) => sum + bit, 0);
-    return ones * 2 === bits.length ? null : Number(ones * 2 > bits.length);
-  };
-
-  function sampleCircuit(t) {
+  function sampleCircuit(t, readTime = 0) {
     const inserted = ease((t - 25) / 6);
     const focused = t >= 36 && t < 57;
     const focusWeight = ease((t - 33) / 3) * (1 - ease((t - 50.5) / 5.5));
@@ -210,22 +248,42 @@ export function createMultiplexingScene() {
     let camera = t < 16 ? originalPose : t < 20 ? cameraBlend(originalPose, copiesPose, ease((t - 16) / 4))
       : cameraBlend(copiesPose, widePose, inserted);
     if (t >= 33 && t < 57) camera = cameraBlend(widePose, detailPose, focusWeight);
-    if (t >= 57) {
-      camera = cameraBlend(widePose, pose([0, 10.1, -2.7], [-10, -6, 35], 16.4), 0.42 * Math.sin((t - 57) / (END - 57) * Math.PI));
-    }
-    const live = t >= LIVE_START;
-    const waveIndex = t < REPLAYS ? 0 : Math.min(runs.length - 1, 1 + Math.floor((t - REPLAYS) / 4));
-    const run = runs[waveIndex];
+    if (t >= 57) camera = cameraBlend(widePose, travellingPose, .42 * Math.sin(clamp((t - 57) / 49) * Math.PI));
+    if (t >= VIEW_CUT - 2.5) camera = cameraBlend(camera, travellingPose, ease((t - (VIEW_CUT - 2.5)) / 2.5));
+    const side = viewWeight(t, SIDE), overhead = viewWeight(t, OVERHEAD);
+    if (side > 0) camera = cameraBlend(camera, sidePose, side);
+    if (overhead > 0) camera = cameraBlend(camera, overheadPose, overhead);
+    const graphSlide = ease((t - CONCLUSION) / 1.8);
+    const readoutSlide = ease((readTime - 6.3) / 1.05) * (1 - ease((readTime - 12) / 1.85));
+    const height = camera.height * mix(1, 1.10, readoutSlide) * mix(1, 1.40, graphSlide);
+    const angleSequence = t >= VIEW_CUT && t < CONCLUSION;
+    const angleTime = t - (side === 1 ? SIDE.arrive : overhead === 1 ? OVERHEAD.arrive : Infinity);
+    const anglePass = angleTime >= .65 && angleTime < 4.1;
+    const live = t >= LIVE_START && (!angleSequence || anglePass);
+    const bundlePass = readTime >= 1 && readTime < 12.25;
+    const replayTime = t >= CONCLUSION ? t - CONCLUSION : t - REPLAYS;
+    const waveIndex = t >= HOLD ? runs.length - 1 : t < REPLAYS ? 0
+      : angleSequence ? 1 : 1 + Math.floor(replayTime / 4) % (runs.length - 1);
+    const run = bundlePass ? uncorrected : runs[waveIndex];
+    const noisy = live || bundlePass;
     const cleanFront = (t - 3) / 2;
-    const liveFront = t >= HOLD ? 4.7 : t < REPLAYS ? (t - LIVE_START) / 4.4 : ((t - REPLAYS) % 4) / 0.82;
+    const liveFront = anglePass ? Math.min(4.7, (angleTime - .65) / .58 - .7)
+      : t >= HOLD ? 4.7 : t < REPLAYS ? (t - LIVE_START) / 4.4 : (replayTime % 4) / .82;
+    const front = bundlePass ? (readTime - 1.55) / 1.12 : live ? liveFront : cleanFront;
+    const isPlaying = noisy || (t >= 3 && t < 14);
     const computeEmphasis = ease((t - 57) / .5) * (1 - ease((t - 59.15) / .45));
     const restoreEmphasis = ease((t - 59.7) / .45) * (1 - ease((t - 62.15) / .6));
     const computeVisibility = mix(1, .39, restoreEmphasis);
     const restoreVisibility = mix(1, .39, computeEmphasis);
-    const frame = { phase: t < 14 ? 'circuit' : t < 16 ? 'reset'
+    const frame = { phase: readTime >= 7 && bundlePass ? 'bundle-majority' : bundlePass ? 'bundle-propagation'
+      : t < 14 ? 'circuit' : t < 16 ? 'reset'
       : t < 20 ? 'positioning' : t < 25 ? 'duplication' : t < 33 ? 'insertion' : t < 44 ? 'shuffle' : t < 51 ? 'majority'
-        : t < 57 ? 'wide' : live ? 'noisy-computation' : 'layer-overview',
-      camera: horizontal(camera), wires: [], gates: [], terminals: [], slabs: [], bundles: [], bitLabels: [],
+        : t < 57 ? 'wide' : angleSequence ? (anglePass ? 'projection-pass' : 'projection-gray')
+          : live ? 'noisy-computation' : 'layer-overview',
+      camera: { ...horizontal(camera), height, centerX: .5 - .115 * readoutSlide - .19 * graphSlide },
+      view: overhead === 1 ? 'overhead' : side === 1 ? 'side' : 'oblique',
+      neutral: angleSequence,
+      wires: [], gates: [], terminals: [], slabs: [], bundles: [], bitLabels: [],
       wireRadius: mix(.021, .0115, ease((t - 16) / 4)),
       inputPort: [0, -1.35, -2.7], outputPort: [0, rowY(3, inserted) + 1.48 + 3 * inserted, -2.7],
       highlights: [], cycle: waveIndex, copies, inserted, focusWeight, wiringMix, probability: run.probability,
@@ -234,10 +292,33 @@ export function createMultiplexingScene() {
       selectedBundles: focus.signals.map(signal => ({ layer: focus.layer, signal,
         raw: trace.layers[focus.layer].raw[signal], restored: trace.layers[focus.layer].restored[signal] })),
     };
+    if (overhead > 0) frame.camera.up = blend([0, 1, 0], [0, 0, -1], overhead);
+    if (readTime > 7 && readTime < 12.25) {
+      frame.readout = {
+        signal: readoutSignal, bits: readoutBits, result: majority(readoutBits),
+        origin: readoutBits.map((_, replica) => [positionX(readoutSignal, 10), rowY(3, 0) + 1.48, positionZ(replica)]),
+        opacity: ease((readTime - 7) / .4) * (1 - ease((readTime - 11.6) / .65)),
+        copy: ease((readTime - 7.15) / 1.45), vote: ease((readTime - 9.15) / .55),
+      };
+    }
+    if (graphSlide > 0) {
+      const local = t - CONCLUSION;
+      frame.reliabilityPanel = {
+        gauge: ease((local - .9) / .7), point: ease((local - 1.65) / .4),
+        marker: mix(.08, .85, ease((local - 1.8) / 2.45)) - .52 * ease((local - 5.3) / 1.45),
+        chart: ease((local - 6.85) / .75), curve: ease((local - 7.8) / 3.65),
+      };
+    }
     const scope = (layer, signal) => mix(1, layer === focus.layer && signal === focus.signal ? 1 : 0, focusWeight);
-    const addWire = (points, bit, progress, opacity = 1, detail = {}) => frame.wires.push({ points, bit, progress: clamp(progress), opacity, ...detail });
+    const addWire = (points, bit, progress, opacity = 1, detail = {}) => {
+      const transverse = detail.role === 'shuffle' && detail.pin > 0;
+      const bridge = detail.role === 'restored-output' || detail.role === 'compute-input';
+      const visibility = transverse ? mix(1, .22, side) : mix(1, bridge ? .86 : 0, overhead);
+      frame.wires.push({ points, bit, progress: clamp(progress), opacity: opacity * visibility,
+        thickness: bridge ? mix(1, 1.85, overhead) : 1, ...detail });
+    };
     const gateSpec = (type, x, y, z, opacity, bit = null, glow = null) => frame.gates.push({ type, x, y, z, opacity, bit, glow });
-    const bitAt = (layer, signal, replica) => live ? (layer < 0 ? run.input[signal] : run.layers[layer].restored[signal][replica]) : ideal[layer + 1][signal];
+    const bitAt = (layer, signal, replica) => noisy ? (layer < 0 ? run.input[signal] : run.layers[layer].restored[signal][replica]) : ideal[layer + 1][signal];
 
     const labelFade = 1 - ease((t - 13.3) / .7);
     if (t >= 2.15 && t < 14) {
@@ -252,7 +333,7 @@ export function createMultiplexingScene() {
     for (let replica = 0; replica < copies; replica++) {
       const z = positionZ(replica);
       for (let signal = 0; signal < DEFAULT_INPUT.length; signal++) {
-        const lit = t >= 3 && t < 14 ? cleanFront + 0.7 : live ? liveFront + 0.7 : 0;
+        const lit = isPlaying ? front + 0.7 : 0;
         const x = positionX(signal, 8);
         frame.terminals.push({ x, y: -1.35, z, bit: lit > 0 ? (live ? run.input[signal] : DEFAULT_INPUT[signal]) : null, opacity: scope(-1, signal) });
         addWire([[x, -1.35, z], [x, -0.75, z]], live ? run.input[signal] : DEFAULT_INPUT[signal], lit, scope(-1, signal) * computeVisibility);
@@ -260,8 +341,6 @@ export function createMultiplexingScene() {
       for (let layer = 0; layer < CIRCUIT.length; layer++) {
         const y = rowY(layer, inserted), previousY = layer ? rowY(layer - 1, inserted) + 0.53 + 3 * inserted : -0.75;
         const previousWidth = layer ? CIRCUIT[layer - 1].length : 8;
-        const front = live ? liveFront : cleanFront;
-        const isPlaying = (t >= 3 && t < 14) || live;
         const routeProgress = isPlaying ? front - layer : 0;
         const rawProgress = isPlaying ? front - layer - 0.34 : 0;
         CIRCUIT[layer].forEach((gate, signal) => {
@@ -272,7 +351,7 @@ export function createMultiplexingScene() {
           const demoRoute = (t - 39) / 1.8;
           const computeProgress = demonstration ? demoRoute : routeProgress;
           const raw = demonstration ? trace.layers[layer].raw[signal][replica]
-            : live ? run.layers[layer].raw[signal][replica] : ideal[layer + 1][signal];
+            : noisy ? run.layers[layer].raw[signal][replica] : ideal[layer + 1][signal];
           for (let pin = 0; pin < gate.inputs.length; pin++) {
             const source = gate.inputs[pin], sx = positionX(source, previousWidth), px = x + (gate.inputs.length === 1 ? 0 : (pin - 0.5) * 0.22);
             addWire([[sx, previousY, z], [sx, previousY + (y - previousY) * 0.3, z], [px, y - 0.72, z], [px, y + COMPUTE_INPUT, z]],
@@ -280,7 +359,7 @@ export function createMultiplexingScene() {
               computeProgress / 0.35, computeOpacity, { layer, signal, replica, role: 'compute-input' });
           }
           const faultyGate = demonstration ? trace.layers[layer].computeFaults[signal][replica]
-            : live && run.layers[layer].computeFaults[signal][replica];
+            : noisy && run.layers[layer].computeFaults[signal][replica];
           const computed = computeProgress > .35;
           if (gate.type !== 'PASS') gateSpec(gate.type, x, y, z, computeOpacity, computed ? raw : null,
             computed && faultyGate ? 'fault' : null);
@@ -314,13 +393,13 @@ export function createMultiplexingScene() {
       }
       for (let signal = 0; signal < 10; signal++) {
         const x = positionX(signal, 10), start = rowY(3, inserted) + 0.53 + 3 * inserted, end = start + 0.95;
-        const progress = live ? (liveFront - 3.9) / 0.3 : t >= 3 && t < 14 ? (cleanFront - 3.5) / 0.4 : 0;
-        const bit = live ? run.layers[3].restored[signal][replica] : ideal[4][signal];
+        const progress = noisy ? (front - 3.9) / 0.3 : isPlaying ? (cleanFront - 3.5) / 0.4 : 0;
+        const bit = noisy ? run.layers[3].restored[signal][replica] : ideal[4][signal];
         addWire([[x, start, z], [x, end, z]], bit, progress, scope(3, signal) * restoreVisibility);
         frame.terminals.push({ x, y: end, z, bit: progress >= 1 ? bit : null, opacity: scope(3, signal) });
       }
     }
-    const stageOpacity = ease((t - 16) / 1.75) * (1 - focusWeight);
+    const stageOpacity = ease((t - 16) / 1.75) * (1 - focusWeight) * mix(1, .22, Math.max(side, overhead));
     const furthestCopy = positionZ(copies - 1);
     if (stageOpacity > 0) for (let layer = 0; layer < 4; layer++) {
       const y = rowY(layer, inserted);
@@ -331,10 +410,10 @@ export function createMultiplexingScene() {
     }
     // Each sleeve spans only the six physical copies of one logical signal.
     // Its colour is a display of the actual bundle majority, never feedback.
-    const bundleOpacity = ease((t - 29) / 3) * (1 - focusWeight);
+    const bundleOpacity = ease((t - 23.75) / .25) * (1 - focusWeight) * mix(1, .27, overhead);
     if (bundleOpacity > 0) {
-      const inputProgress = live ? clamp(liveFront + 0.7) : 0;
-      const outputProgress = live ? clamp((liveFront - 3.9) / 0.3) : 0;
+      const inputProgress = noisy ? clamp(front + 0.7) : 0;
+      const outputProgress = noisy ? clamp((front - 3.9) / 0.3) : 0;
       for (let signal = 0; signal < 8; signal++) frame.bundles.push({
         x: positionX(signal, 8), y: -1.05, z: -2.7, sx: 0.66, sy: 0.82, sz: 6.05,
         role: 'input', signal, bit: inputProgress > 0 ? run.input[signal] : null,
@@ -345,21 +424,27 @@ export function createMultiplexingScene() {
         z: -2.7, sx: 0.66, sy: 1.12, sz: 6.05, role: 'output', signal,
         bit: outputProgress > 0 ? majority(run.layers[3].restored[signal]) : null,
         progress: outputProgress, opacity: bundleOpacity,
+        emphasis: signal === readoutSignal ? frame.readout?.opacity : undefined,
       });
     }
     frame.highlightedGates = frame.gates.filter(gate => gate.glow && gate.opacity >= .015).length;
     return frame;
   }
-  const topologyAnchor = sampleCircuit(TOPOLOGY_AT);
+  const topologyAnchor = sampleCircuit(TOPOLOGY_SOURCE);
   function sample(seconds) {
-    const time = Math.max(0, Math.min(END + TOPOLOGY_DURATION, seconds));
-    const chapter = multiplexingChapters.filter(item => item.time <= time).at(-1).title;
-    if (time < TOPOLOGY_AT || time >= TOPOLOGY_END) {
-      const localTime = time >= TOPOLOGY_END ? time - TOPOLOGY_DURATION : time;
+    const time = Math.max(0, Math.min(duration, seconds));
+    const fullTime = !withViews && time >= SKIP_FROM ? time + SKIP_DURATION : time;
+    const chapter = chapters.findLast(item => item.time <= time).title;
+    if (fullTime >= BUNDLE_READ_AT && fullTime < BUNDLE_READ_END) {
+      return { ...sampleCircuit(BUNDLE_READ_AT, fullTime - BUNDLE_READ_AT), time, chapter };
+    }
+    if (fullTime < TOPOLOGY_AT || fullTime >= TOPOLOGY_END) {
+      const localTime = fullTime - (fullTime >= BUNDLE_READ_END ? BUNDLE_READ_DURATION : 0)
+        - (fullTime >= TOPOLOGY_END ? TOPOLOGY_DURATION : 0);
       return { ...sampleCircuit(localTime), time, chapter };
     }
 
-    const local = time - TOPOLOGY_AT;
+    const local = fullTime - TOPOLOGY_AT;
     const slide = ease(local / 1.5) * (1 - ease((local - (TOPOLOGY_DURATION - 1.6)) / 1.6));
     const camera = slide === 0 ? topologyAnchor.camera : { ...topologyAnchor.camera,
       height: topologyAnchor.camera.height * mix(1, 1.27, slide), centerX: mix(.5, .315, slide) };
@@ -374,7 +459,7 @@ export function createMultiplexingScene() {
     };
   }
 
-  return { id: 'von-neumann', title: 'Von Neumann · multiplexage', duration: END + TOPOLOGY_DURATION, fps: 60,
-    chapters: multiplexingChapters, sample, metadata: { rule: null, copies: COPIES, probability: trace.probability, seed: trace.seed, focus },
-    scientific: { circuit: CIRCUIT, wiring, demonstration: trace, runs } };
+  return { id: 'von-neumann', title: 'Von Neumann · multiplexage', duration, fps: 60,
+    chapters, sample, metadata: { rule: null, copies: COPIES, probability: trace.probability, seed: trace.seed, focus },
+    scientific: { circuit: CIRCUIT, wiring, demonstration: trace, runs, uncorrected } };
 }

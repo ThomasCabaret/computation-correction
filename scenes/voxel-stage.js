@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { box, label, trace } from './intro-graphics.js';
-import { drawVolumeReliability } from './volume-reliability-stage.js';
+import { drawVolumeReliability } from './reliability-stage.js';
 
 const palette = {
   zero: '#315f7c', one: '#e1eaf0', orange: '#f0ad79', yellow: '#f1cc68',

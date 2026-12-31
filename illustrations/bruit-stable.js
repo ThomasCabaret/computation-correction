@@ -6,11 +6,13 @@ const DOTS = 24;
 const ROWS = [188, 430, 672, 914];
 const RECOVERY_ROWS = [172, 278, 384, 490, 596, 702, 808, 914];
 
+export const STABLE_VECTOR_ERRORS = [[1, 8, 11, 15, 20], [3, 6, 13, 22], [0, 5, 10, 14, 17, 23], [2, 7, 12, 19, 21]];
+
 const corrected = {
   id: 'avec-correction',
   title: 'Avec correction',
   x: 1183,
-  errors: [[1, 8, 11, 15, 20], [3, 6, 13, 22], [0, 5, 10, 14, 17, 23], [2, 7, 12, 19, 21]],
+  errors: STABLE_VECTOR_ERRORS,
 };
 const naive = {
   id: 'sans-correction',

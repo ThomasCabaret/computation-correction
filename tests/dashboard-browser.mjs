@@ -144,26 +144,29 @@ try {
     }
     if (scene.styles) {
       const alternate = scene.styles.find(style => style.id !== defaultStyle).id;
-      const defaultFrame = await page.evaluate(() => { scenePlayer.seek(5); return scenePlayer.png(); });
+      const styleTime = scene.id === 'von-neumann' ? 128 : 5;
+      const defaultFrame = await page.evaluate(time => { scenePlayer.seek(time); return scenePlayer.png(); }, styleTime);
       await page.getByRole('button', { name: 'Plein écran', exact: true }).click();
       const stylePicker = page.locator('#fullscreen-controls #style-select');
       await stylePicker.selectOption(alternate);
       const variant = await page.evaluate(() => scenePlayer.inspect());
       assert.equal(variant.style, alternate);
-      assert.equal(variant.time, 5);
+      assert.equal(variant.time, styleTime);
       assert.equal(variant.playing, false);
       assert.equal(await page.locator('#chapter option:checked').textContent(), variant.chapter);
       assert.equal(new URL(page.url()).searchParams.get('style'), alternate);
       assert.notEqual(await page.evaluate(() => scenePlayer.png()), defaultFrame);
       await page.locator('#fullscreen-controls #play').click();
-      await page.waitForFunction(() => scenePlayer.inspect().time > 5);
+      await page.waitForFunction(time => scenePlayer.inspect().time > time, styleTime);
       await page.evaluate(() => document.exitFullscreen());
       await page.reload();
       await page.waitForFunction(() => window.scenePlayer);
       assert.equal(await page.evaluate(() => scenePlayer.inspect().style), alternate);
       await page.locator('#transport #style-select').selectOption(defaultStyle);
       assert.equal(new URL(page.url()).searchParams.get('style'), null);
-      assert.ok(await page.evaluate(target => { scenePlayer.seek(5); return scenePlayer.png() === target; }, defaultFrame));
+      assert.ok(await page.evaluate(({ target, time }) => {
+        scenePlayer.seek(time); return scenePlayer.png() === target;
+      }, { target: defaultFrame, time: styleTime }));
     }
     await page.getByRole('button', { name: 'Lecture', exact: true }).click();
     await page.waitForFunction(() => scenePlayer.inspect().time > 0);
