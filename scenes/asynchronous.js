@@ -6,7 +6,7 @@ import { film, mix, smooth } from './intro-scenes.js';
 export const ASYNC_DURATION = 88;
 export const ASYNC_WIDTH = 64;
 export const ASYNC_RULE = 54;
-const T = { transform: 10, board: 24, firstWake: 26.5, focus: 35.5, blocked: 39, shift: 44,
+const T = { transform: 10, modified: 11.7, previous: 14.7, clock: 17.4, board: 24, firstWake: 26.5, focus: 35.5, blocked: 39, shift: 44,
   read: 48, write: 52, pullback: 56.5, resume: 60, delay: 65, recover: 74, end: 84 };
 
 // Absolute ages are recorded for the camera. AsyncAutomaton only uses its three local fields.
@@ -79,6 +79,7 @@ function through(items, time) {
 
 const chapters = [
   [0, 'La règle 54 en temps synchrone'], [T.transform, 'Ajouter une mémoire et une horloge'],
+  [T.modified, 'La cellule modifiée'], [T.previous, 'Ajouter l’état précédent'], [T.clock, 'Ajouter la datation modulo 3'],
   [T.board, 'Des réveils indépendants'], [T.focus, 'Un réveil bloqué par un voisin en retard'],
   [T.shift, 'Lire la mémoire d’un voisin en avance'], [T.write, 'Avancer d’un pas logique'],
   [T.resume, 'Le front de mise à jour'], [T.delay, 'Un ralentissement local'], [T.recover, 'Le même calcul se poursuit'],
@@ -97,7 +98,8 @@ export function createAsynchronousScene() {
       const local = time - T.transform;
       const age = 4;
       return { phase: 'transformation', current: synchronous[age][center], previous: synchronous[age - 1][center],
-        clock: age % 3, modifiedOpacity: smooth((local - 1.7) / .85),
+        clock: age % 3, modifiedOpacity: smooth((time - T.modified) / .85),
+        previousOpacity: smooth((time - T.previous) / .55), clockOpacity: smooth((time - T.clock) / .65),
         opacity: smooth(local / .9) * (1 - smooth((time - 22.8) / 1.2)), cycle: age };
     }
 

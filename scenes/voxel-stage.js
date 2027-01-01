@@ -6,6 +6,7 @@ const palette = {
   zero: '#315f7c', one: '#e1eaf0', orange: '#f0ad79', yellow: '#f1cc68',
   green: '#8fe0b0', muted: '#66849d', edge: '#101722', bg: '#101722',
 };
+const RULE_3D_VIEW = { left: 1290, width: 570, height: 400 };
 
 function voxelBands(width) {
   const outer = .5, inner = outer - width;
@@ -241,8 +242,9 @@ export class VoxelStage {
       }
     });
     this.ruleArrow.line.material.opacity = panel.opacity; this.ruleArrow.cone.material.opacity = panel.opacity;
-    this.renderer.setViewport(1290, bottom, 570, 400);
-    this.renderer.setScissor(1290, bottom, 570, 400); this.renderer.setScissorTest(true);
+    const { left, width, height } = RULE_3D_VIEW;
+    this.renderer.setViewport(left, bottom, width, height);
+    this.renderer.setScissor(left, bottom, width, height); this.renderer.setScissorTest(true);
     this.renderer.autoClear = false; this.renderer.clearDepth();
     this.renderer.render(this.ruleScene, this.ruleCamera);
     this.renderer.autoClear = true; this.renderer.setScissorTest(false); this.renderer.setViewport(0, 0, 1920, 1080);
@@ -250,19 +252,19 @@ export class VoxelStage {
 
   drawRule2d(panel, textEnabled) {
     const ctx = this.overlay;
+    const center = 1572;
     const square = (x, y, size, bit) => box(ctx, x, y, size, size, 1, bit ? palette.one : palette.zero, '#4a6177');
     ctx.save();
     ctx.globalAlpha = panel.opacity;
-    if (textEnabled) {
-      label(ctx, 'Deux états', 1350, 170, { size: 31, weight: 650 });
-      label(ctx, 'État A', 1404, 230, { size: 26 });
-      label(ctx, 'État B', 1614, 230, { size: 26 });
+    if (textEnabled) label(ctx, 'Deux états', center, 170, { size: 31, weight: 650, align: 'center' });
+    for (const [offset, title, bit] of [[-105, 'État A', 0], [105, 'État B', 1]]) {
+      const x = center + offset - 62;
+      square(x, 211, 38, bit);
+      if (textEnabled) label(ctx, title, x + 54, 230, { size: 26 });
     }
-    square(1350, 211, 38, 0);
-    square(1560, 211, 38, 1);
     ctx.globalAlpha *= panel.rulesOpacity;
     trace(ctx, [[1350, 289], [1793, 289]], '#2a394b', 1);
-    if (textEnabled) label(ctx, `Règle ${panel.rule}`, 1350, 336, { size: 31, weight: 650 });
+    if (textEnabled) label(ctx, `Règle ${panel.rule}`, center, 336, { size: 31, weight: 650, align: 'center' });
     for (const [row, transition] of panel.transitions.entries()) {
       const y = 390 + row * 102;
       const active = panel.activeCode === transition.code;
@@ -285,7 +287,7 @@ export class VoxelStage {
       trace(ctx, [[1635, mid - 7], [1647, mid], [1635, mid + 7]], line, 2);
     }
     ctx.fillStyle = '#94a6bb';
-    for (const x of [1554, 1572, 1590]) { ctx.beginPath(); ctx.arc(x, 814, 2.5, 0, Math.PI * 2); ctx.fill(); }
+    for (const dx of [-18, 0, 18]) { ctx.beginPath(); ctx.arc(center + dx, 814, 2.5, 0, Math.PI * 2); ctx.fill(); }
     ctx.restore();
   }
 
@@ -365,12 +367,13 @@ export class VoxelStage {
     if (!enabled) return;
     if (frame.rulePanel3d?.comparison) {
       const { opacity, applied } = frame.rulePanel3d;
+      const center = RULE_3D_VIEW.left + RULE_3D_VIEW.width / 2;
       ctx.save();
       ctx.globalAlpha = opacity;
-      label(ctx, 'Transition attendue', 1338, 297, { size: 25, color: palette.green });
+      label(ctx, 'Transition attendue', center, 297, { size: 25, color: palette.green, align: 'center' });
       if (applied) {
         ctx.globalAlpha = applied.opacity;
-        label(ctx, 'Transition appliquée', 1338, 597, { size: 25, color: palette.orange });
+        label(ctx, 'Transition appliquée', center, 597, { size: 25, color: palette.orange, align: 'center' });
       }
       ctx.restore();
     }

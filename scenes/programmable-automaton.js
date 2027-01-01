@@ -143,7 +143,7 @@ export function createProgrammableScene() {
       const rows = Math.min(history.micro.length, 1 + Math.floor((time - T.run) * 3.14 + 1e-9),
         Math.floor((VIEW_BOTTOM - ROW_TOP) / side));
       return { phase: time < T.pullBack ? 'micro-evolution' : time < T.read ? 'reveal' : 'logical-reading',
-        history, rows, tape: { y: ROW_TOP, side }, blockGrid: smooth((time - T.grid) / 6),
+        conceptual: true, history, rows, tape: { y: ROW_TOP, side }, blockGrid: smooth((time - T.grid) / 6),
         opacity: 1 - smooth((time - T.return) / 1.65),
         logicalBlend: .83 * smooth((time - T.read) / 5), cycle: Math.floor((rows - 1) / BLOCK) };
     }
@@ -166,16 +166,19 @@ export function createProgrammableScene() {
       const side = 24 / RECURSIVE_BLOCK ** smooth(local / ZOOM_PERIOD);
       const front = mix(24, 768, smooth(elapsed / ZOOM_PERIOD));
       const rows = level === EMULATOR_LEVELS ? Math.min(35, 32 + Math.floor(local * .9)) : Math.floor(front / side + 1e-9);
-      return { phase: 'hierarchy', hierarchy, level, rows, side: level === EMULATOR_LEVELS ? 24 : side,
+      return { phase: 'hierarchy', conceptual: true, hierarchy, level, rows, side: level === EMULATOR_LEVELS ? 24 : side,
         blend: level === EMULATOR_LEVELS ? 0 : smooth((local / ZOOM_PERIOD - .68) / .27),
         opacity: 1 - smooth((time - (T.comparison - .65)) / .65), cycle: level };
     }
     if (time < T.summary) {
       const local = time - T.comparison;
+      const reveal = local - 12;
       const generation = 1 + Math.floor((local - 1.62) / COMPARISON_PERIOD);
       return { phase: 'reliability-comparison', reliability,
         rows: Math.min(reliability.height, generation),
-        correspondence: smooth((local - 12) / .65),
+        correspondence: smooth(reveal / .6),
+        pointer: smooth((reveal - .6) / .4),
+        rateOpacity: smooth((reveal - 1) / .4),
         opacity: smooth(local / .6) * (1 - smooth((local - (T.summary - T.comparison - .65)) / .65)), cycle: 0 };
     }
     const local = time - T.summary;

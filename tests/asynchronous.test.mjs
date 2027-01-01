@@ -59,10 +59,15 @@ test('la scène ne dévoile que des carrés calculés et son front reste causal'
   assert.equal(synchronous.phase, 'synchronous');
   assert.deepEqual(synchronous.synchronous.slice(0, reference.length), reference.slice(0, synchronous.synchronous.length));
   assert.equal(scene.sample(11.25).modifiedOpacity, 0);
-  const diagram = scene.sample(15);
+  const diagram = scene.sample(13.5);
   assert.equal(diagram.modifiedOpacity, 1);
+  assert.equal(diagram.previousOpacity, 0);
+  assert.equal(diagram.clockOpacity, 0);
   assert.equal(diagram.clock, 1);
   assert.notEqual(diagram.current, diagram.previous);
+  assert.equal(scene.sample(16).previousOpacity, 1);
+  assert.equal(scene.sample(16).clockOpacity, 0);
+  assert.equal(scene.sample(19).clockOpacity, 1);
   assert.equal(scene.sample(20).clock, diagram.clock);
   assert.equal(scene.sample(24).view.side, 24, 'l’état initial entier est visible avant le gros plan');
   const waiting = scene.sample(39.1);

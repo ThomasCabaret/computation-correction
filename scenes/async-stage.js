@@ -63,20 +63,22 @@ function drawSynchronous(ctx, frame, annotations) {
     frame.synchronous[row].forEach((bit, col) => square(ctx, x + col * side, y + row * side, side, COLORS[bit]));
   }
   trace(ctx, [[1332, 157], [1332, 894]], PANEL);
-  if (annotations) label(ctx, `Règle ${ASYNC_RULE}`, 1432, 184, { size: 31 });
+  const origin = 1432, output = origin + 185, symbol = 32, pitch = 38;
+  const center = (origin + output + symbol) / 2;
+  if (annotations) label(ctx, `Règle ${ASYNC_RULE}`, center, 184, { size: 31, align: 'center' });
   for (let code = 7; code >= 0; code--) {
-    const top = 255 + (7 - code) * 70, pitch = 38, origin = 1432;
+    const top = 255 + (7 - code) * 70;
     for (let i = 0; i < 3; i++) {
-      square(ctx, origin + i * pitch, top, 32, COLORS[(code >> (2 - i)) & 1], i === 1 ? INK : null, 1.8);
+      square(ctx, origin + i * pitch, top, symbol, COLORS[(code >> (2 - i)) & 1], i === 1 ? INK : null, 1.8);
     }
     arrow(ctx, [[origin + 122, top + 16], [origin + 163, top + 16]]);
-    square(ctx, origin + 185, top, 32, COLORS[(ASYNC_RULE >> code) & 1], null);
+    square(ctx, output, top, symbol, COLORS[(ASYNC_RULE >> code) & 1], null);
   }
   ctx.restore();
 }
 
 function drawTransformation(ctx, frame, annotations) {
-  const { current, previous, clock, opacity, modifiedOpacity } = frame;
+  const { current, previous, clock, opacity, modifiedOpacity, previousOpacity, clockOpacity } = frame;
   const base = '#172332', border = '#3a5067';
   const left = 140, right = 948, top = 255, height = 554;
   const widthLeft = 552, widthRight = 832;
@@ -93,26 +95,36 @@ function drawTransformation(ctx, frame, annotations) {
     label(ctx, 'État courant', centerLeft, 648, { align: 'center', size: 28 });
   }
 
-  ctx.globalAlpha *= modifiedOpacity;
+  const cardAlpha = opacity * modifiedOpacity;
+  ctx.globalAlpha = cardAlpha;
   const arrowY = 548, into = right - 29;
   for (const y of [arrowY - 5, arrowY + 5]) trace(ctx, [[left + widthLeft + 29, y], [into - 7, y]], MEMORY_LINE, 3);
   trace(ctx, [[into - 22, arrowY - 16], [into, arrowY], [into - 22, arrowY + 16]], MEMORY_LINE, 3);
   box(ctx, right, top, widthRight, height, 16, base, border, 2);
   trace(ctx, [[right + 36, 364], [right + widthRight - 36, 364]], border);
-  square(ctx, xState, yPrevious, size, PREVIOUS[previous], MEMORY_LINE, 2.6);
   square(ctx, xState, yCurrent, size, COLORS[current], CURRENT_LINE, 2.8);
-  box(ctx, xClock, yClock, clockWidth, 312, 12, BACKGROUND, border, 1.8);
-  clockDial(ctx, xClock + clockWidth / 2, 588, 77, clock, annotations);
   if (annotations) {
     label(ctx, 'Transformation', (left + widthLeft + right) / 2, 504, { align: 'center', size: 22, color: DIM });
     label(ctx, 'Automate cellulaire modifié', centerRight, 313, { align: 'center', size: 34 });
-    label(ctx, 'État précédent', xState - 19, yPrevious + size / 2, { align: 'right', size: 23, color: MEMORY_LINE });
     label(ctx, 'État courant', xState - 19, yCurrent + size / 2, { align: 'right', size: 23, color: CURRENT_LINE });
-    label(ctx, 'Datation modulo 3', xClock + clockWidth / 2, 455, { align: 'center', size: 25 });
-    const dateX = xState + size - 47, dateY = yCurrent + 13, dateSize = 34, leaderY = dateY + dateSize / 2;
-    trace(ctx, [[dateX + dateSize, leaderY], [xClock, leaderY]], MEMORY_LINE, 2);
-    box(ctx, dateX, dateY, dateSize, dateSize, 4, BACKGROUND, MEMORY_LINE, 1.6);
-    label(ctx, clock, dateX + dateSize / 2, leaderY, { align: 'center', mono: true, size: 23 });
+  }
+  if (previousOpacity > 0) {
+    ctx.globalAlpha = cardAlpha * previousOpacity;
+    square(ctx, xState, yPrevious, size, PREVIOUS[previous], MEMORY_LINE, 2.6);
+    if (annotations) label(ctx, 'État précédent', xState - 19, yPrevious + size / 2,
+      { align: 'right', size: 23, color: MEMORY_LINE });
+  }
+  if (clockOpacity > 0) {
+    ctx.globalAlpha = cardAlpha * clockOpacity;
+    box(ctx, xClock, yClock, clockWidth, 312, 12, BACKGROUND, border, 1.8);
+    clockDial(ctx, xClock + clockWidth / 2, 588, 77, clock, annotations);
+    if (annotations) {
+      label(ctx, 'Datation modulo 3', xClock + clockWidth / 2, 455, { align: 'center', size: 25 });
+      const dateX = xState + size - 47, dateY = yCurrent + 13, dateSize = 34, leaderY = dateY + dateSize / 2;
+      trace(ctx, [[dateX + dateSize, leaderY], [xClock, leaderY]], MEMORY_LINE, 2);
+      box(ctx, dateX, dateY, dateSize, dateSize, 4, BACKGROUND, MEMORY_LINE, 1.6);
+      label(ctx, clock, dateX + dateSize / 2, leaderY, { align: 'center', mono: true, size: 23 });
+    }
   }
   ctx.restore();
 }

@@ -23,6 +23,10 @@ La planche [Durée de vie du calcul](http://127.0.0.1:8080/illustrations.html?id
 
 La planche [Les bornes du seuil critique](http://127.0.0.1:8080/illustrations.html?id=seuil-critique) réserve la moitié gauche au face caméra. La jauge qualitative situe la construction de von Neumann, la borne d’impossibilité d’Evans et Schulman et le seuil critique inconnu.
 
+La planche [Horloge commune et désynchronisation](http://127.0.0.1:8080/illustrations.html?id=synchronisation) montre quatre mises à jour simultanées, puis décale celle d’une cellule. Les deux images transparentes réservent la moitié gauche au face caméra.
+
+Les [planches sur l’auto-organisation](http://127.0.0.1:8080/illustrations.html?id=auto-organisation) illustrent le calcul asynchrone puis comparent la hiérarchie de Gács préparée au départ en 1986 à celle qui grandit au cours du calcul en 2001. Les pyramides indiquent une profondeur illustrative.
+
 [Mémoire de Toom · Partie 1](http://127.0.0.1:8080/scenes.html?scene=toom-partie-1&paused) montre la croix, le vote de Toom (centre, haut, gauche), le suivi du bruit et l’érosion d’une colonne devenue segment après agrandissement. Le champ recadré affiche l’état logique majoritaire de la grille torique de 36 × 36. La grille, la jauge et la courbe se figent à la première majorité de 1. La comparaison finale rejoue une grille 8 × 8 à 17 % de perturbation et deux grilles de taille différente à 5,7 %. Dans cette comparaison, chaque grille et sa courbe se figent au début de leur première bascule confirmée par six cycles à majorité de 1. Les blocs scriptés sont dans `scenes/toom-part-one.js`, `scenes/toom-experiments.js` et `scenes/toom-comparison.js`. L’export en séquence PNG HD s’obtient avec `npm run render -- --scene toom-partie-1 --fps 30`.
 
 Le taux affiché est la probabilité d’inversion d’une cellule, identique dans les deux sens. L’amplitude du bruit sur le diagramme de phase vaut la somme de ces deux probabilités. [Diagramme de phase de Toom, figure 12](https://iontrap.duke.edu/files/2025/03/RevModPhys.95.031001.pdf#page=23).
@@ -236,7 +240,7 @@ Les images sont écrites dans `output/scenes/von-neumann`. La logique est dans `
 
 ### Programmer un automate
 
-[Ouvrir la scène](http://127.0.0.1:8080/scenes.html?scene=automate-programmable&paused). Le film de 2 min 46 s montre l’encodage de la règle 90 et d’un état initial, puis révèle le calcul par tuiles de 4 × 4. La seconde programmation illustre l’auto-émulation. Quatre dézooms ramènent à la règle 90, puis une comparaison visuelle présente le bruit à deux échelles. Le dernier écran ajoute la profondeur d’émulation au programme sur la bande.
+[Ouvrir la scène](http://127.0.0.1:8080/scenes.html?scene=automate-programmable&paused). Le film de 2 min 46 s montre l’encodage de la règle 90 et d’un état initial, puis révèle le calcul par tuiles de 4 × 4. La seconde programmation illustre l’auto-émulation. Une légende accompagne les dézooms conceptuels. La comparaison montre chaque macrocellule comme une grille de microcases. Le dernier écran représente la profondeur d’émulation par une pyramide isométrique dont une couche ressort à chaque niveau.
 
 L’automate pédagogique utilise une règle fixe à trois cellules et lit une table de transition binaire dans sa bande. Les tests comparent les générations décodées à celles de plusieurs automates élémentaires. L’auto-émulation est illustrée par une substitution de tuiles. Les deux grilles de la comparaison montrent les mêmes générations et les mêmes états. Les taux affichés sont illustratifs.
 
@@ -258,7 +262,7 @@ Les images HD sont écrites dans `output/scenes/colonies-2d` ; les captures et r
 
 ### Un calcul sans horloge globale
 
-[Ouvrir la scène](http://127.0.0.1:8080/scenes.html?scene=asynchrone-2d&paused). Le film de **1 min 28 s** déroule la règle 54 synchrone, puis compare sur une planche fixe la cellule classique et la cellule modifiée avec son état précédent et sa datation modulo 3. Après les premiers réveils aléatoires, un gros plan montre une tentative bloquée et un second montre la lecture d’un état précédent chez un voisin en avance. La vue générale se poursuit avec deux liserés. Le vert marque le front courant, le bleu sépare les deux états mémorisés des traces plus anciennes.
+[Ouvrir la scène](http://127.0.0.1:8080/scenes.html?scene=asynchrone-2d&paused). Le film de **1 min 28 s** déroule la règle 54 synchrone, puis compare la cellule classique et la cellule modifiée dans deux cadres fixes. La cellule modifiée révèle successivement l’état courant, l’état précédent et sa datation modulo 3. Après les premiers réveils aléatoires, un gros plan montre une tentative bloquée et un second montre la lecture d’un état précédent chez un voisin en avance. La vue générale se poursuit avec deux liserés. Le vert marque le front courant, le bleu sépare les deux états mémorisés des traces plus anciennes.
 
 Le mécanisme **marching soldiers** conserve, par cellule, un état courant, un état précédent et une phase modulo 3 : **12 états locaux** pour simuler un automate binaire. Initialement, les phases sont toutes à zéro. Une cellule n’avance pas si un voisin est en retard. Sinon, elle lit l’état courant des voisins de même phase et l’état précédent des voisins en avance, applique la règle 54, sauvegarde son ancienne valeur et incrémente sa phase. Les voisins restent ainsi séparés d’au plus un pas logique, même si le front entier peut présenter de grands écarts. Une activation suffisamment équitable est nécessaire à la progression ; une cellule jamais activée peut retenir ses voisines.
 

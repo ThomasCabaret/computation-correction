@@ -142,8 +142,8 @@ export function buildBrainNetwork() {
 }
 
 export const brainProperties = [
-  { kind: 'component', label: 'Composants faillibles', x: 290, y: 765, start: 4.1 },
-  { kind: 'noise', label: 'Perturbations extérieures', x: 290, y: 264, start: 8.7 },
+  { kind: 'component', label: 'Composants faillibles', x: 290, y: 264, start: 4.1 },
+  { kind: 'noise', label: 'Perturbations extérieures', x: 290, y: 765, start: 8.7 },
   { kind: 'clock', label: 'Sans horloge globale', x: 1630, y: 264, start: 13.2 },
   { kind: 'reliable', label: 'Calcul fiable', x: 1630, y: 765, start: 17.9 },
 ];

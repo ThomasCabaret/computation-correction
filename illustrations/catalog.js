@@ -2,6 +2,8 @@ import { noiseSlide } from './bruit-stable.js';
 import { lifetimeSlide } from './duree-de-vie.js';
 import { perturbationSlide } from './regle-perturbation.js';
 import { criticalThresholdSlide } from './seuil-critique.js';
+import { synchronisationSlide } from './synchronisation.js';
+import { selfOrganizationSlide } from './auto-organisation.js';
 
 export const illustrations = [{
   id: 'bruit-stable',
@@ -39,6 +41,27 @@ export const illustrations = [{
   description: 'Situer une construction fiable, une borne d’impossibilité et le seuil critique inconnu.',
   slides: [{ number: 1, title: 'Bornes du seuil critique', filename: '01-bornes-du-seuil' }],
   render: criticalThresholdSlide,
+}, {
+  id: 'synchronisation',
+  title: 'Horloge commune et désynchronisation',
+  description: 'Comparer quatre mises à jour alignées et le cas où une cellule se met à jour en retard.',
+  previewSlide: 2,
+  slides: [
+    { number: 1, title: 'Mises à jour simultanées', filename: '01-mises-a-jour-simultanees' },
+    { number: 2, title: 'Mise à jour décalée', filename: '02-mise-a-jour-decalee' },
+  ],
+  render: synchronisationSlide,
+}, {
+  id: 'auto-organisation',
+  title: 'Gács et l’auto-organisation',
+  description: 'Illustrer le calcul asynchrone, puis comparer une hiérarchie préparée d’avance et une hiérarchie qui grandit pendant le calcul.',
+  previewSlide: 3,
+  slides: [
+    { number: 1, title: 'Calcul asynchrone', filename: '01-calcul-asynchrone' },
+    { number: 2, title: 'Hiérarchie préparée', filename: '02-hierarchie-preparee' },
+    { number: 3, title: 'Auto-organisation', filename: '03-auto-organisation' },
+  ],
+  render: selfOrganizationSlide,
 }];
 
 export function svgUrl(source) {

@@ -18,10 +18,11 @@ function outwardArrow(ctx, start, end, y, alpha) {
 
 export function drawToomComparison(ctx, comparison) {
   const { left, right, leftAlpha, rightAlpha, arrows } = comparison;
+  const leftX = 48, leftWidth = 824, rightX = 914, rightWidth = 954;
   ctx.save();
   ctx.globalAlpha = leftAlpha;
-  label(ctx, 'Au-dessus du seuil', 50, 88, { size: 38, weight: 650 });
-  box(ctx, 48, 132, 824, 902, 17, C.panel, C.line, 1.6);
+  label(ctx, 'Au-dessus du seuil', leftX + leftWidth / 2, 88, { size: 38, weight: 650, align: 'center' });
+  box(ctx, leftX, 132, leftWidth, 902, 17, C.panel, C.line, 1.6);
   drawToomSlider(ctx, 147, 179, 626, left.monitor.probability, { compact: true, cap: RATE_CAP });
   drawToomGrid(ctx, { ...left, camera: { x: 460, y: 532, pitch: 60 } });
   drawToomChart(ctx, left.monitor, 144, 865, 654, 115, left.size ** 2, { compact: true, window: 10 });
@@ -32,14 +33,14 @@ export function drawToomComparison(ctx, comparison) {
 
   ctx.save();
   ctx.globalAlpha = rightAlpha[0];
-  label(ctx, 'En dessous du seuil', 914, 88, { size: 38, weight: 650 });
+  label(ctx, 'En dessous du seuil', rightX + rightWidth / 2, 88, { size: 38, weight: 650, align: 'center' });
   ctx.restore();
 
   for (const [i, frame] of right.entries()) {
     const top = 132 + i * 454;
     ctx.save();
     ctx.globalAlpha = rightAlpha[i];
-    box(ctx, 914, top, 954, 432, 17, C.panel, C.line, 1.6);
+    box(ctx, rightX, top, rightWidth, 432, 17, C.panel, C.line, 1.6);
     label(ctx, `${frame.size} × ${frame.size}`, 1105, top + 39, {
       size: 30, color: C.text, align: 'center', mono: true, weight: 650,
     });

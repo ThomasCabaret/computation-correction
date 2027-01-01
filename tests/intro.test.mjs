@@ -8,6 +8,17 @@ import { majorityStep } from '../simulation.js';
 import { EXPERIMENT_TIMES } from '../scenes/toom-experiments.js';
 import { COMPARISON_START, OPENING_DURATION } from '../scenes/toom-part-one.js';
 
+test('les indices du cerveau suivent la narration de haut en bas, puis de gauche à droite', () => {
+  const scene = getScene('cerveau').create();
+  const positions = [
+    ['component', 290, 264], ['noise', 290, 765], ['clock', 1630, 264], ['reliable', 1630, 765],
+  ];
+  for (const [i, time] of [5.1, 9.7, 14.2, 18.9].entries()) {
+    const visible = scene.sample(time).properties.filter(property => property.opacity > 0);
+    assert.deepEqual(visible.map(({ kind, x, y }) => [kind, x, y]), positions.slice(0, i + 1));
+  }
+});
+
 test('la redondance augmente le nombre de cellules et laisse un seul bit logique par groupe', () => {
   const scene = getScene('densite-information').create();
   const opening = scene.sample(8);

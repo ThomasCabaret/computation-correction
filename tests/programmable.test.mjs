@@ -37,6 +37,7 @@ test('le dézoom retrouve le programme après le remplissage et le déplacement 
   assert.equal(start.history.micro[0], encoded.codedRow);
   for (const time of [32, 40, 41, 47, 53, 59, 68]) {
     const frame = scene.sample(time);
+    assert.equal(frame.conceptual, true);
     assert.equal(frame.tape.y, ROW_TOP);
     assert.ok(Number.isInteger(frame.rows));
     assert.ok(frame.rows * frame.tape.side <= 840);
@@ -56,6 +57,7 @@ test('la bande est reprogrammée, puis quatre changements d’échelle révèlen
   assert.ok(scene.sample(81.5).fan.every(progress => progress === 1));
   for (const [level, time] of [87, 97, 107, 117, 127].entries()) {
     const frame = scene.sample(time);
+    assert.equal(frame.conceptual, true);
     assert.equal(frame.level, level);
     assert.equal(frame.side, 24);
     assert.equal(frame.rows, level === 0 ? 1 : 32);
@@ -72,6 +74,13 @@ test('la comparaison montre une baisse du bruit et le dernier écran encode la p
   assert.equal(scene.sample(133.6).rows, 1);
   assert.equal(scene.sample(134.4).rows, 1);
   assert.equal(scene.sample(135.2).rows, 2);
+  assert.equal(scene.sample(142).rows, 5);
+  assert.equal(scene.sample(142).correspondence, 0);
+  assert.equal(scene.sample(143.3).pointer, 0);
+  assert.equal(scene.sample(143.8).correspondence, 1);
+  assert.equal(scene.sample(143.8).rateOpacity, 0);
+  assert.equal(scene.sample(144.2).pointer, 1);
+  assert.ok(scene.sample(144.2).rateOpacity > 0);
   const comparison = scene.sample(146);
   assert.equal(comparison.phase, 'reliability-comparison');
   const { cells, width, height, directRate, macroRate, focusColumn } = comparison.reliability;

@@ -1,6 +1,6 @@
 import { BLOCK, ENCODING_GROUPS, LOGICAL_COLORS, MICRO_COLORS, TARGET_RULE, colorOf } from './programmable-automaton.js';
 import { EMULATOR_PALETTE } from './recursive-colonies.js';
-import { HEIGHT, WIDTH, box, label, lamp, pulse, route, trace } from './intro-graphics.js';
+import { DIM, HEIGHT, WIDTH, box, label, lamp, pulse, route, trace } from './intro-graphics.js';
 import { smooth } from './intro-scenes.js';
 import { drawHierarchy, drawReliability, drawSummary } from './programmable-finale-stage.js';
 
@@ -52,23 +52,25 @@ function drawOpening(ctx, frame, image, annotations) {
   const side = 16.25, left = 112, top = 149;
   ctx.drawImage(image, 0, 0, image.width, frame.rows, left, top, image.width * side, frame.rows * side);
   trace(ctx, [[1330, 162], [1330, 892]], EDGE, 1.4);
-  if (annotations) label(ctx, 'Transitions', 1390, 206, { size: 31, weight: 650 });
+  const center = 1561;
+  if (annotations) label(ctx, 'Transitions', center, 206, { size: 31, weight: 650, align: 'center' });
   let y = 282;
   for (const [i, example] of frame.examples.entries()) {
     const scale = .88 ** i, size = 39 * scale;
     ctx.save(); ctx.globalAlpha *= 1 - i * .052;
-    ruleExample(ctx, 1561 - (size * 4 + 50) / 2, y, size, example.inputs, example.output, MICRO_COLORS, colorOf, true);
+    ruleExample(ctx, center - (size * 4 + 50) / 2, y, size, example.inputs, example.output, MICRO_COLORS, colorOf, true);
     ctx.restore();
     y += 111 * scale;
   }
-  for (const x of [1542, 1561, 1580]) lamp(ctx, x, y + 22, WIRE, 3);
+  for (const dx of [-19, 0, 19]) lamp(ctx, center + dx, y + 22, WIRE, 3);
   ctx.restore();
 }
 
-const encoderPaths = [
-  route([[520, 425], [520, 483], [915, 483], [915, 529]]),
-  route([[1340, 425], [1340, 483], [1005, 483], [1005, 529]]),
-];
+const PROGRAM_CENTERS = [568, 1352];
+const encoderPaths = PROGRAM_CENTERS.map((x, i) => {
+  const port = i === 0 ? 915 : 1005;
+  return route([[x, 425], [x, 483], [port, 483], [port, 529]]);
+});
 
 function drawProgram(ctx, frame, annotations) {
   ctx.save();
@@ -76,8 +78,9 @@ function drawProgram(ctx, frame, annotations) {
   box(ctx, 176, 138, 1568, 287, 14, PANEL, EDGE, 1.8);
   trace(ctx, [[960, 163], [960, 399]], EDGE, 1.4);
   if (annotations) {
-    label(ctx, frame.host ? 'Automate hôte' : `Règle ${TARGET_RULE}`, 233, 190, { size: 31, weight: 650 });
-    label(ctx, 'État initial', 1014, 190, { size: 31, weight: 650 });
+    label(ctx, frame.host ? 'Automate de Gács' : `Règle ${TARGET_RULE}`, PROGRAM_CENTERS[0], 190,
+      { size: 31, weight: 650, align: 'center' });
+    label(ctx, 'État initial', PROGRAM_CENTERS[1], 190, { size: 31, weight: 650, align: 'center' });
   }
   if (frame.host) {
     frame.examples.slice(0, 7).forEach((example, i) => ruleExample(ctx, 236 + (i % 4) * 172,
@@ -92,7 +95,8 @@ function drawProgram(ctx, frame, annotations) {
   }
   const initial = frame.host ? frame.hostInitial : frame.initial;
   const pitch = frame.host ? 9.3 : 14;
-  initial.forEach((bit, i) => box(ctx, 1014 + i * pitch, 275, pitch - 1, pitch - 1, 1,
+  const left = PROGRAM_CENTERS[1] - (initial.length * pitch - 1) / 2;
+  initial.forEach((bit, i) => box(ctx, left + i * pitch, 275, pitch - 1, pitch - 1, 1,
     frame.host ? MICRO_COLORS[colorOf(bit)] : LOGICAL_COLORS[bit]));
 
   if (frame.routeProgress > 0) {
@@ -175,7 +179,8 @@ function drawHistory(ctx, frame, micro, logical, annotations) {
   ctx.restore();
   if (annotations && frame.logicalBlend > 0) {
     ctx.save(); ctx.globalAlpha = frame.logicalBlend * frame.opacity;
-    label(ctx, `Règle ${frame.history.rule}`, left, 92, { size: 28, color: TEXT, weight: 650 });
+    label(ctx, `Règle ${frame.history.rule}`, WIDTH / 2, 92,
+      { size: 28, color: TEXT, weight: 650, align: 'center' });
     ctx.restore();
   }
 }
@@ -206,6 +211,13 @@ export class ProgrammableStage {
       this.micro ??= atlas(frame.history.micro, MICRO_COLORS, colorOf, RASTER);
       this.logical ??= atlas(frame.history.logical, LOGICAL_COLORS, bit => bit);
       drawHistory(ctx, frame, this.micro, this.logical, annotations);
+    }
+    if (annotations && frame.conceptual) {
+      ctx.save();
+      ctx.globalAlpha = frame.opacity;
+      label(ctx, '* Illustration conceptuelle, pas une simulation de l’automate de Gács',
+        WIDTH / 2, HEIGHT - 60, { size: 28, weight: 600, color: DIM, align: 'center' });
+      ctx.restore();
     }
     this.details = { width: WIDTH, height: HEIGHT, projection: '2d', analogy: true,
       visibleRows: frame.rows, programmedGroups: frame.fan?.filter(progress => progress === 1).length ?? 0,
