@@ -1,0 +1,120 @@
+{
+  "takes": {
+    "0168": "media/clean/TASCAM_0168-esv2-25p-bg-50p-music-5p.wav",
+    "0169": "media/clean/TASCAM_0169-esv2-25p-bg-50p-music-5p.wav",
+    "0170": "media/clean/TASCAM_0170-esv2-25p-bg-50p-music-5p.wav",
+    "0171": "media/clean/TASCAM_0171-esv2-25p-bg-50p-music-5p.wav"
+  },
+  "sections": [
+    {
+      "id": "01-introduction",
+      "name": "01 – Introduction",
+      "take": "0168",
+      "range": [12.63, 67.52],
+      "cuts": [
+        [30.44, 34.73, "Reprise après « von Neumann »"],
+        [59.33, 63.51, "Première formulation de la question finale"]
+      ]
+    },
+    {
+      "id": "02-toom",
+      "name": "02 – Mémoire de Toom",
+      "take": "0168",
+      "range": [85.39, 329.55],
+      "cuts": [
+        [113.66, 117.18, "Premier « Pour ce faire… »"],
+        [121.82, 130.10, "Deux amorces de la règle en croix"],
+        [158.28, 158.68, "Raccord sur « restent stables »"],
+        [159.35, 173.12, "Trois amorces avant le dernier exemple du carré"],
+        [193.60, 194.64, "Pause dans la phrase sur l’érosion"],
+        [206.16, 207.52, "Pause après le nom de Toom"],
+        [247.83, 252.13, "Reprise de « La grille maintient… »"],
+        [268.96, 279.10, "Répétition sur la taille et premier « Enfin… »"],
+        [288.03, 290.51, "Première amorce de « Ce mécanisme ne peut… »"],
+        [318.98, 325.17, "Première formulation de la dernière phrase"]
+      ],
+      "replacements": [
+        [301.77, 302.67, 284.67, 285.50, "« au-delà » repris dans la phrase sur la grille infinie"]
+      ],
+      "review": [
+        [157.95, "À réécouter · Raccord sur « restent stables »"],
+        [301.63, "À réécouter · « au-delà » repris du même WAV"]
+      ]
+    },
+    {
+      "id": "03-volume",
+      "name": "03 – Du bit au volume",
+      "take": "0169",
+      "range": [20.28, 214.32],
+      "cuts": [
+        [33.84, 36.28, "Deux amorces de « selon une liste »"],
+        [52.12, 58.20, "Première prise de « Comme on l’a dit… »"],
+        [127.18, 131.76, "Reprise de l’erreur pendant la phase de correction"],
+        [168.56, 178.20, "Première prise du décodage de l’état logique"]
+      ],
+      "review": [
+        [116.35, "À réécouter · « opérations faillibles »"]
+      ]
+    },
+    {
+      "id": "04-von-neumann",
+      "name": "04 – Circuit de von Neumann",
+      "take": "0169",
+      "range": [227.20, 377.10],
+      "cuts": [
+        [257.74, 265.92, "Première prise de la duplication en millefeuille"],
+        [337.14, 337.84, "Pause dans la présentation du circuit complet"],
+        [342.76, 344.92, "Reprise de « et de couches de correction »"]
+      ],
+      "review": [
+        [372.04, "À réécouter · « pour atteindre une probabilité »"]
+      ]
+    },
+    {
+      "id": "05-densite",
+      "name": "05 – Densité d’information",
+      "take": "0170",
+      "range": [14.40, 48.56]
+    },
+    {
+      "id": "06-gacs",
+      "name": "06 – Gács et les colonies",
+      "take": "0170",
+      "range": [63.20, 270.32],
+      "cuts": [
+        [68.54, 72.40, "Reprise de « En construisant une architecture… »"],
+        [95.62, 98.30, "Pause dans la définition de la mise à jour"],
+        [109.12, 114.12, "Reprises de « et un très grand nombre »"],
+        [128.74, 131.04, "Première formulation de « pour encoder dans ce contenu »"],
+        [168.80, 183.20, "Deux faux départs avant l’autosimulation"],
+        [203.72, 206.88, "Répétition de « mais pour qu’il se simule lui-même »"]
+      ],
+      "review": [
+        [247.26, "À réécouter · « des cellules suivant les mêmes règles »"]
+      ]
+    },
+    {
+      "id": "07-soldats",
+      "name": "07 – Soldats en marche",
+      "take": "0170",
+      "range": [282.20, 406.92],
+      "cuts": [
+        [300.88, 305.56, "Reprise de « Les modifications à faire… »"],
+        [321.28, 323.82, "Pause avant la datation modulo 3"],
+        [353.44, 357.24, "Premier « Si elle voit qu’une de ses voisines… »"],
+        [364.40, 370.76, "Première prise du cas où la cellule peut avancer"],
+        [377.24, 380.16, "Reprise de « mais leur état précédent mémorisé »"],
+        [399.00, 401.30, "Pause dans la dernière phrase"]
+      ]
+    },
+    {
+      "id": "08-cerveau",
+      "name": "08 – Conclusion · le cerveau",
+      "take": "0171",
+      "range": [9.96, 80.96],
+      "cuts": [
+        [29.64, 34.52, "Reprise de « s’oppose à en tirer une machine utile »"]
+      ]
+    }
+  ]
+}

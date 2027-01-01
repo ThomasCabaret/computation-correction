@@ -1,0 +1,321 @@
+{
+  "audio": "media/clean/TASCAM_0168-esv2-25p-bg-50p-music-5p.wav",
+  "cuts": [
+    [
+      0.0,
+      12.63,
+      "Test micro et attente avant le texte"
+    ],
+    [
+      30.44,
+      34.73,
+      "Première formulation après « von Neumann »"
+    ],
+    [
+      59.33,
+      63.51,
+      "Première prise de la question finale de l’introduction"
+    ],
+    [
+      67.52,
+      85.39,
+      "Attente entre la fin de l’introduction et Toom"
+    ],
+    [
+      113.66,
+      117.18,
+      "Premier « Pour ce faire… »"
+    ],
+    [
+      121.82,
+      130.1,
+      "Deux amorces de la règle en croix"
+    ],
+    [
+      158.28,
+      158.68,
+      "Raccord syllabique sur « restent stables »"
+    ],
+    [
+      159.35,
+      173.12,
+      "Trois amorces avant le dernier exemple du carré"
+    ],
+    [
+      247.83,
+      252.13,
+      "Reprise redondante de « la grille maintient… »"
+    ],
+    [
+      268.96,
+      279.1,
+      "Répétition sur la taille et premier « Enfin… »"
+    ],
+    [
+      288.03,
+      290.51,
+      "Première amorce de « ce mécanisme ne peut… »"
+    ],
+    [
+      318.98,
+      325.17,
+      "Première formulation de la dernière phrase"
+    ],
+    [
+      329.55,
+      334.8,
+      "Silence de fin"
+    ]
+  ],
+  "replacements": [
+    [
+      301.77,
+      302.67,
+      284.67,
+      285.5,
+      "« au-delà » repris dans la phrase sur la grille infinie"
+    ]
+  ],
+  "sync": [
+    [
+      85.78,
+      0,
+      "Imaginez une grille"
+    ],
+    [
+      89.25,
+      2.4,
+      "0 ou 1"
+    ],
+    [
+      90.87,
+      7,
+      "Initialement à la même valeur"
+    ],
+    [
+      93.23,
+      11,
+      "Une perturbation extérieure"
+    ],
+    [
+      98.87,
+      19.87,
+      "Maintenir l’état global"
+    ],
+    [
+      132.84,
+      19.87,
+      "Juste avant le voisinage"
+    ],
+    [
+      133.36,
+      20,
+      "Regarder les quatre cellules"
+    ],
+    [
+      137.4,
+      23,
+      "La majorité de la croix"
+    ],
+    [
+      138.64,
+      23.52,
+      "On considère que la grille est modulo"
+    ],
+    [
+      148.12,
+      33,
+      "Retour au vote : un défaut unitaire"
+    ],
+    [
+      151.66,
+      35.480000000000004,
+      "Corrigé"
+    ],
+    [
+      153.02,
+      39.18,
+      "Mais cette première idée"
+    ],
+    [
+      173.46,
+      48.68000000000001,
+      "Par exemple ici"
+    ],
+    [
+      174.64,
+      51.129999999999995,
+      "Le carré de deux par deux"
+    ],
+    [
+      176.2,
+      53.480000000000004,
+      "Pour chacune des cellules à 1"
+    ],
+    [
+      178.08,
+      57.480000000000004,
+      "Majorité du voisinage"
+    ],
+    [
+      184.76,
+      68.61,
+      "La limite de la règle en croix"
+    ],
+    [
+      199.77,
+      68.61,
+      "Une règle qui fait justement cela"
+    ],
+    [
+      202.61,
+      70.48,
+      "La règle de Toom"
+    ],
+    [
+      203.1,
+      71.03,
+      "Le coin du carré"
+    ],
+    [
+      214.33,
+      71.03,
+      "Voisinage de trois cellules"
+    ],
+    [
+      218.55,
+      72.58,
+      "En haut et à gauche"
+    ],
+    [
+      222.15,
+      74.68,
+      "Le carré est corrigé"
+    ],
+    [
+      225.55,
+      92.73,
+      "Défauts locaux plus gros"
+    ],
+    [
+      228.27,
+      98.48,
+      "Ajout d’erreurs en bas"
+    ],
+    [
+      233.91,
+      106.61,
+      "Érosion par le haut gauche"
+    ],
+    [
+      236.15,
+      113.68,
+      "Toute la zone restaurée"
+    ],
+    [
+      237.96,
+      121.48,
+      "Simulation en temps réel"
+    ],
+    [
+      240.88,
+      124.98,
+      "Taux de perturbation et courbe"
+    ],
+    [
+      247.55,
+      145.45999999999998,
+      "État logique global maintenu"
+    ],
+    [
+      252.37,
+      149.57999999999998,
+      "La mémoire torique"
+    ],
+    [
+      259.25,
+      152.88,
+      "Toute une colonne à 1"
+    ],
+    [
+      264.61,
+      158.98,
+      "Augmenter la taille"
+    ],
+    [
+      267.91,
+      163.48,
+      "Le segment s’érode"
+    ],
+    [
+      280.01,
+      171.41,
+      "Enfin pas tout à fait"
+    ],
+    [
+      282.13,
+      175.07999999999998,
+      "Valeur limite de perturbation"
+    ],
+    [
+      291.25,
+      200.8896,
+      "Ne peut maintenir son état global"
+    ],
+    [
+      294.03,
+      201.48,
+      "Les erreurs s’accumulent"
+    ],
+    [
+      297.73,
+      213.48,
+      "Deux régimes"
+    ],
+    [
+      301.79,
+      216.03,
+      "Au-dessus de la valeur critique"
+    ],
+    [
+      304.45,
+      220.88,
+      "Il n’y a pas de solution"
+    ],
+    [
+      311.23,
+      227.48,
+      "En dessous de la valeur critique"
+    ],
+    [
+      313.08,
+      229.98,
+      "Plus vous ajoutez de cellules"
+    ],
+    [
+      317.97,
+      235.2304,
+      "Plus la durée de vie augmente"
+    ],
+    [
+      325.64,
+      247.5504,
+      "La grille plus grande bascule plus tard"
+    ],
+    [
+      329.51,
+      260.4466667,
+      "Fin de la démonstration"
+    ]
+  ],
+  "review": [
+    [
+      157.95,
+      "Raccord syllabique sur « restent stables »"
+    ],
+    [
+      301.77,
+      "« au-delà » repris du même WAV pour le régime au-dessus du seuil"
+    ]
+  ]
+}

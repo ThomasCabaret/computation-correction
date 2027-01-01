@@ -1,0 +1,630 @@
+{
+  "fps": 25,
+  "sequence_frames": 6036,
+  "audio": [
+    {
+      "source_in": 316,
+      "source_out": 761,
+      "start": 0
+    },
+    {
+      "source_in": 868,
+      "source_out": 1483,
+      "start": 445
+    },
+    {
+      "source_in": 1588,
+      "source_out": 1688,
+      "start": 1060
+    },
+    {
+      "source_in": 2135,
+      "source_out": 2842,
+      "start": 1160
+    },
+    {
+      "source_in": 2930,
+      "source_out": 3046,
+      "start": 1867
+    },
+    {
+      "source_in": 3252,
+      "source_out": 3957,
+      "start": 1983
+    },
+    {
+      "source_in": 3967,
+      "source_out": 3984,
+      "start": 2688
+    },
+    {
+      "source_in": 4328,
+      "source_out": 6196,
+      "start": 2705
+    },
+    {
+      "source_in": 6303,
+      "source_out": 6724,
+      "start": 4573
+    },
+    {
+      "source_in": 6978,
+      "source_out": 7201,
+      "start": 4994
+    },
+    {
+      "source_in": 7263,
+      "source_out": 7544,
+      "start": 5217
+    },
+    {
+      "source_in": 7117,
+      "source_out": 7138,
+      "start": 5498
+    },
+    {
+      "source_in": 7567,
+      "source_out": 7974,
+      "start": 5519
+    },
+    {
+      "source_in": 8129,
+      "source_out": 8239,
+      "start": 5926
+    }
+  ],
+  "video": [
+    {
+      "start": 1169,
+      "end": 1199,
+      "source_in": 0,
+      "source_out": 30,
+      "hold": false,
+      "label": "Imaginez une grille"
+    },
+    {
+      "start": 1199,
+      "end": 1226,
+      "source_in": 30,
+      "source_out": 30,
+      "hold": true,
+      "label": "Imaginez une grille"
+    },
+    {
+      "start": 1226,
+      "end": 1256,
+      "source_in": 30,
+      "source_out": 60,
+      "hold": false,
+      "label": "Imaginez une grille"
+    },
+    {
+      "start": 1256,
+      "end": 1297,
+      "source_in": 60,
+      "source_out": 175,
+      "hold": false,
+      "label": "0 ou 1"
+    },
+    {
+      "start": 1297,
+      "end": 1356,
+      "source_in": 175,
+      "source_out": 275,
+      "hold": false,
+      "label": "Initialement à la même valeur"
+    },
+    {
+      "start": 1356,
+      "end": 1497,
+      "source_in": 275,
+      "source_out": 497,
+      "hold": false,
+      "label": "Une perturbation extérieure"
+    },
+    {
+      "start": 1497,
+      "end": 2052,
+      "source_in": 497,
+      "source_out": 497,
+      "hold": true,
+      "label": "Maintenir l’état global"
+    },
+    {
+      "start": 2052,
+      "end": 2053,
+      "source_in": 497,
+      "source_out": 498,
+      "hold": false,
+      "label": "Juste avant le voisinage"
+    },
+    {
+      "start": 2053,
+      "end": 2063,
+      "source_in": 498,
+      "source_out": 498,
+      "hold": true,
+      "label": "Juste avant le voisinage"
+    },
+    {
+      "start": 2063,
+      "end": 2065,
+      "source_in": 498,
+      "source_out": 500,
+      "hold": false,
+      "label": "Juste avant le voisinage"
+    },
+    {
+      "start": 2065,
+      "end": 2102,
+      "source_in": 500,
+      "source_out": 537,
+      "hold": false,
+      "label": "Regarder les quatre cellules"
+    },
+    {
+      "start": 2102,
+      "end": 2128,
+      "source_in": 537,
+      "source_out": 537,
+      "hold": true,
+      "label": "Regarder les quatre cellules"
+    },
+    {
+      "start": 2128,
+      "end": 2166,
+      "source_in": 537,
+      "source_out": 575,
+      "hold": false,
+      "label": "Regarder les quatre cellules"
+    },
+    {
+      "start": 2166,
+      "end": 2172,
+      "source_in": 575,
+      "source_out": 581,
+      "hold": false,
+      "label": "La majorité de la croix"
+    },
+    {
+      "start": 2172,
+      "end": 2190,
+      "source_in": 581,
+      "source_out": 581,
+      "hold": true,
+      "label": "La majorité de la croix"
+    },
+    {
+      "start": 2190,
+      "end": 2197,
+      "source_in": 581,
+      "source_out": 588,
+      "hold": false,
+      "label": "La majorité de la croix"
+    },
+    {
+      "start": 2197,
+      "end": 2434,
+      "source_in": 588,
+      "source_out": 825,
+      "hold": false,
+      "label": "On considère que la grille est modulo"
+    },
+    {
+      "start": 2434,
+      "end": 2465,
+      "source_in": 825,
+      "source_out": 856,
+      "hold": false,
+      "label": "Retour au vote : un défaut unitaire"
+    },
+    {
+      "start": 2465,
+      "end": 2492,
+      "source_in": 856,
+      "source_out": 856,
+      "hold": true,
+      "label": "Retour au vote : un défaut unitaire"
+    },
+    {
+      "start": 2492,
+      "end": 2523,
+      "source_in": 856,
+      "source_out": 887,
+      "hold": false,
+      "label": "Retour au vote : un défaut unitaire"
+    },
+    {
+      "start": 2523,
+      "end": 2557,
+      "source_in": 887,
+      "source_out": 980,
+      "hold": false,
+      "label": "Corrigé"
+    },
+    {
+      "start": 2557,
+      "end": 2713,
+      "source_in": 980,
+      "source_out": 1217,
+      "hold": false,
+      "label": "Mais cette première idée"
+    },
+    {
+      "start": 2713,
+      "end": 2743,
+      "source_in": 1217,
+      "source_out": 1279,
+      "hold": false,
+      "label": "Par exemple ici"
+    },
+    {
+      "start": 2743,
+      "end": 2782,
+      "source_in": 1279,
+      "source_out": 1337,
+      "hold": false,
+      "label": "Le carré de deux par deux"
+    },
+    {
+      "start": 2782,
+      "end": 2829,
+      "source_in": 1337,
+      "source_out": 1437,
+      "hold": false,
+      "label": "Pour chacune des cellules à 1"
+    },
+    {
+      "start": 2829,
+      "end": 2996,
+      "source_in": 1437,
+      "source_out": 1716,
+      "hold": false,
+      "label": "Majorité du voisinage"
+    },
+    {
+      "start": 2996,
+      "end": 3371,
+      "source_in": 1716,
+      "source_out": 1716,
+      "hold": true,
+      "label": "La limite de la règle en croix"
+    },
+    {
+      "start": 3371,
+      "end": 3394,
+      "source_in": 1716,
+      "source_out": 1739,
+      "hold": false,
+      "label": "Une règle qui fait justement cela"
+    },
+    {
+      "start": 3394,
+      "end": 3419,
+      "source_in": 1739,
+      "source_out": 1739,
+      "hold": true,
+      "label": "Une règle qui fait justement cela"
+    },
+    {
+      "start": 3419,
+      "end": 3442,
+      "source_in": 1739,
+      "source_out": 1762,
+      "hold": false,
+      "label": "Une règle qui fait justement cela"
+    },
+    {
+      "start": 3442,
+      "end": 3455,
+      "source_in": 1762,
+      "source_out": 1776,
+      "hold": false,
+      "label": "La règle de Toom"
+    },
+    {
+      "start": 3455,
+      "end": 3735,
+      "source_in": 1776,
+      "source_out": 1776,
+      "hold": true,
+      "label": "Le coin du carré"
+    },
+    {
+      "start": 3735,
+      "end": 3754,
+      "source_in": 1776,
+      "source_out": 1795,
+      "hold": false,
+      "label": "Voisinage de trois cellules"
+    },
+    {
+      "start": 3754,
+      "end": 3821,
+      "source_in": 1795,
+      "source_out": 1795,
+      "hold": true,
+      "label": "Voisinage de trois cellules"
+    },
+    {
+      "start": 3821,
+      "end": 3841,
+      "source_in": 1795,
+      "source_out": 1815,
+      "hold": false,
+      "label": "Voisinage de trois cellules"
+    },
+    {
+      "start": 3841,
+      "end": 3867,
+      "source_in": 1815,
+      "source_out": 1841,
+      "hold": false,
+      "label": "En haut et à gauche"
+    },
+    {
+      "start": 3867,
+      "end": 3905,
+      "source_in": 1841,
+      "source_out": 1841,
+      "hold": true,
+      "label": "En haut et à gauche"
+    },
+    {
+      "start": 3905,
+      "end": 3931,
+      "source_in": 1841,
+      "source_out": 1867,
+      "hold": false,
+      "label": "En haut et à gauche"
+    },
+    {
+      "start": 3931,
+      "end": 4016,
+      "source_in": 1867,
+      "source_out": 2319,
+      "hold": false,
+      "label": "Le carré est corrigé"
+    },
+    {
+      "start": 4016,
+      "end": 4084,
+      "source_in": 2319,
+      "source_out": 2462,
+      "hold": false,
+      "label": "Défauts locaux plus gros"
+    },
+    {
+      "start": 4084,
+      "end": 4225,
+      "source_in": 2462,
+      "source_out": 2666,
+      "hold": false,
+      "label": "Ajout d’erreurs en bas"
+    },
+    {
+      "start": 4225,
+      "end": 4281,
+      "source_in": 2666,
+      "source_out": 2842,
+      "hold": false,
+      "label": "Érosion par le haut gauche"
+    },
+    {
+      "start": 4281,
+      "end": 4326,
+      "source_in": 2842,
+      "source_out": 3037,
+      "hold": false,
+      "label": "Toute la zone restaurée"
+    },
+    {
+      "start": 4326,
+      "end": 4399,
+      "source_in": 3037,
+      "source_out": 3125,
+      "hold": false,
+      "label": "Simulation en temps réel"
+    },
+    {
+      "start": 4399,
+      "end": 4566,
+      "source_in": 3125,
+      "source_out": 3637,
+      "hold": false,
+      "label": "Taux de perturbation et courbe"
+    },
+    {
+      "start": 4566,
+      "end": 4579,
+      "source_in": 3637,
+      "source_out": 3740,
+      "hold": false,
+      "label": "État logique global maintenu"
+    },
+    {
+      "start": 4579,
+      "end": 4645,
+      "source_in": 3740,
+      "source_out": 3806,
+      "hold": false,
+      "label": "La mémoire torique"
+    },
+    {
+      "start": 4645,
+      "end": 4735,
+      "source_in": 3806,
+      "source_out": 3806,
+      "hold": true,
+      "label": "La mémoire torique"
+    },
+    {
+      "start": 4735,
+      "end": 4751,
+      "source_in": 3806,
+      "source_out": 3822,
+      "hold": false,
+      "label": "La mémoire torique"
+    },
+    {
+      "start": 4751,
+      "end": 4885,
+      "source_in": 3822,
+      "source_out": 3975,
+      "hold": false,
+      "label": "Toute une colonne à 1"
+    },
+    {
+      "start": 4885,
+      "end": 4968,
+      "source_in": 3975,
+      "source_out": 4087,
+      "hold": false,
+      "label": "Augmenter la taille"
+    },
+    {
+      "start": 4968,
+      "end": 5016,
+      "source_in": 4087,
+      "source_out": 4286,
+      "hold": false,
+      "label": "Le segment s’érode"
+    },
+    {
+      "start": 5016,
+      "end": 5069,
+      "source_in": 4286,
+      "source_out": 4377,
+      "hold": false,
+      "label": "Enfin pas tout à fait"
+    },
+    {
+      "start": 5069,
+      "end": 5235,
+      "source_in": 4377,
+      "source_out": 5023,
+      "hold": false,
+      "label": "Valeur limite de perturbation"
+    },
+    {
+      "start": 5235,
+      "end": 5242,
+      "source_in": 5023,
+      "source_out": 5030,
+      "hold": false,
+      "label": "Ne peut maintenir son état global"
+    },
+    {
+      "start": 5242,
+      "end": 5298,
+      "source_in": 5030,
+      "source_out": 5030,
+      "hold": true,
+      "label": "Ne peut maintenir son état global"
+    },
+    {
+      "start": 5298,
+      "end": 5305,
+      "source_in": 5030,
+      "source_out": 5037,
+      "hold": false,
+      "label": "Ne peut maintenir son état global"
+    },
+    {
+      "start": 5305,
+      "end": 5397,
+      "source_in": 5037,
+      "source_out": 5337,
+      "hold": false,
+      "label": "Les erreurs s’accumulent"
+    },
+    {
+      "start": 5397,
+      "end": 5435,
+      "source_in": 5337,
+      "source_out": 5337,
+      "hold": true,
+      "label": "Deux régimes"
+    },
+    {
+      "start": 5435,
+      "end": 5499,
+      "source_in": 5337,
+      "source_out": 5401,
+      "hold": false,
+      "label": "Deux régimes"
+    },
+    {
+      "start": 5499,
+      "end": 5563,
+      "source_in": 5401,
+      "source_out": 5522,
+      "hold": false,
+      "label": "Au-dessus de la valeur critique"
+    },
+    {
+      "start": 5563,
+      "end": 5606,
+      "source_in": 5522,
+      "source_out": 5565,
+      "hold": false,
+      "label": "Il n’y a pas de solution"
+    },
+    {
+      "start": 5606,
+      "end": 5611,
+      "source_in": 5565,
+      "source_out": 5565,
+      "hold": true,
+      "label": "Il n’y a pas de solution"
+    },
+    {
+      "start": 5611,
+      "end": 5733,
+      "source_in": 5565,
+      "source_out": 5687,
+      "hold": false,
+      "label": "Il n’y a pas de solution"
+    },
+    {
+      "start": 5733,
+      "end": 5779,
+      "source_in": 5687,
+      "source_out": 5750,
+      "hold": false,
+      "label": "En dessous de la valeur critique"
+    },
+    {
+      "start": 5779,
+      "end": 5901,
+      "source_in": 5750,
+      "source_out": 5881,
+      "hold": false,
+      "label": "Plus vous ajoutez de cellules"
+    },
+    {
+      "start": 5901,
+      "end": 5938,
+      "source_in": 5881,
+      "source_out": 6189,
+      "hold": false,
+      "label": "Plus la durée de vie augmente"
+    },
+    {
+      "start": 5938,
+      "end": 6035,
+      "source_in": 6189,
+      "source_out": 6511,
+      "hold": false,
+      "label": "La grille plus grande bascule plus tard"
+    },
+    {
+      "start": 6035,
+      "end": 6036,
+      "source_in": 6511,
+      "source_out": 6511,
+      "hold": true,
+      "label": "Fin de la démonstration"
+    }
+  ]
+}

@@ -27,9 +27,18 @@ La planche [Horloge commune et désynchronisation](http://127.0.0.1:8080/illustr
 
 Les [planches sur l’auto-organisation](http://127.0.0.1:8080/illustrations.html?id=auto-organisation) illustrent le calcul asynchrone puis comparent la hiérarchie de Gács préparée au départ en 1986 à celle qui grandit au cours du calcul en 2001. Les pyramides indiquent une profondeur illustrative.
 
-[Mémoire de Toom · Partie 1](http://127.0.0.1:8080/scenes.html?scene=toom-partie-1&paused) montre la croix, le vote de Toom (centre, haut, gauche), le suivi du bruit et l’érosion d’une colonne devenue segment après agrandissement. Le champ recadré affiche l’état logique majoritaire de la grille torique de 36 × 36. La grille, la jauge et la courbe se figent à la première majorité de 1. La comparaison finale rejoue une grille 8 × 8 à 17 % de perturbation et deux grilles de taille différente à 5,7 %. Dans cette comparaison, chaque grille et sa courbe se figent au début de leur première bascule confirmée par six cycles à majorité de 1. Les blocs scriptés sont dans `scenes/toom-part-one.js`, `scenes/toom-experiments.js` et `scenes/toom-comparison.js`. L’export en séquence PNG HD s’obtient avec `npm run render -- --scene toom-partie-1 --fps 30`.
+[Mémoire de Toom · Partie 1](http://127.0.0.1:8080/scenes.html?scene=toom-partie-1&paused) montre la croix, les connexions entre les bords opposés de la grille modulo, le vote de Toom (centre, haut, gauche), le suivi du bruit et l’érosion d’une colonne devenue segment après agrandissement. Le champ recadré affiche l’état logique majoritaire de la grille torique de 36 × 36. La grille, la jauge et la courbe se figent à la première majorité de 1. La comparaison finale rejoue une grille 8 × 8 à 17 % de perturbation et deux grilles de taille différente à 5,7 %. Dans cette comparaison, chaque grille et sa courbe se figent au début de leur première bascule confirmée par six cycles à majorité de 1. Les blocs scriptés sont dans `scenes/toom-part-one.js`, `scenes/toom-experiments.js` et `scenes/toom-comparison.js`. L’export en séquence PNG HD à 25 i/s s’obtient avec `npm run render -- --scene toom-partie-1 --fps 25`.
 
 Le taux affiché est la probabilité d’inversion d’une cellule, identique dans les deux sens. L’amplitude du bruit sur le diagramme de phase vaut la somme de ces deux probabilités. [Diagramme de phase de Toom, figure 12](https://iontrap.duke.edu/files/2025/03/RevModPhys.95.031001.pdf#page=23).
+
+## Montage dans Adobe Premiere Pro
+
+1. Déposer les WAV nettoyés dans `media/clean/`.
+2. Prémontage de la voix, une séquence audio par passage plein écran. Importer le [XML des voix](premiere/montages/Voix-Premontage-Premiere.xml) dans Premiere pour revoir les coupes, les reprises et les pauses.
+3. Après correction dans Premiere, exporter **un WAV stéréo 48 kHz par séquence entière**, en conservant son numéro. Déposer les WAV validés dans `media/voix-validees/`. Pour transmettre aussi les points d’entrée et de sortie corrigés dans les rushs, joindre le XML Final Cut Pro des séquences.
+4. Caler les images sur les voix validées, à 25 i/s pour cet épisode. Importer le XML du premier montage vidéo dans Premiere pour reprendre les coupes. Utiliser des arrêts sur image pour tenir les plans et garder les mouvements à vitesse native ou accélérée.
+
+Le [projet Premiere](premiere/EpCorrectionComputation.prproj), les XML et les décisions de coupe sont versionnés dans `premiere/`. Les rushs, les WAV exportés, les rendus et les caches restent locaux dans `media/` et `output/` ou dans les dossiers Adobe ignorés par Git. Le [guide de montage](premiere/README.md) détaille les chemins et le correctif de vitesse validé avec Toom.
 
 ## GitHub Pages
 

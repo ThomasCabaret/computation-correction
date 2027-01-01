@@ -1,0 +1,70 @@
+﻿Repère;Position montage;Position source Toom;Action jusqu’au repère suivant
+Imaginez une grille;00:00:46:19;00:00:00:00;100.0 %
+Imaginez une grille;00:00:47:24;00:00:01:05;Arrêt
+Imaginez une grille;00:00:49:01;00:00:01:05;100.0 %
+0 ou 1;00:00:50:06;00:00:02:10;280.5 %
+Initialement à la même valeur;00:00:51:22;00:00:07:00;169.5 %
+Une perturbation extérieure;00:00:54:06;00:00:11:00;157.4 %
+Maintenir l’état global;00:00:59:22;00:00:19:22;Arrêt
+Juste avant le voisinage;00:01:22:02;00:00:19:22;100.0 %
+Juste avant le voisinage;00:01:22:03;00:00:19:23;Arrêt
+Juste avant le voisinage;00:01:22:13;00:00:19:23;100.0 %
+Regarder les quatre cellules;00:01:22:15;00:00:20:00;100.0 %
+Regarder les quatre cellules;00:01:24:02;00:00:21:12;Arrêt
+Regarder les quatre cellules;00:01:25:03;00:00:21:12;100.0 %
+La majorité de la croix;00:01:26:16;00:00:23:00;100.0 %
+La majorité de la croix;00:01:26:22;00:00:23:06;Arrêt
+La majorité de la croix;00:01:27:15;00:00:23:06;100.0 %
+On considère que la grille est modulo;00:01:27:22;00:00:23:13;100.0 %
+Retour au vote : un défaut unitaire;00:01:37:09;00:00:33:00;100.0 %
+Retour au vote : un défaut unitaire;00:01:38:15;00:00:34:06;Arrêt
+Retour au vote : un défaut unitaire;00:01:39:17;00:00:34:06;100.0 %
+Corrigé;00:01:40:23;00:00:35:12;273.5 %
+Mais cette première idée;00:01:42:07;00:00:39:05;151.9 %
+Par exemple ici;00:01:48:13;00:00:48:17;206.7 %
+Le carré de deux par deux;00:01:49:18;00:00:51:04;148.7 %
+Pour chacune des cellules à 1;00:01:51:07;00:00:53:12;212.8 %
+Majorité du voisinage;00:01:53:04;00:00:57:12;167.1 %
+La limite de la règle en croix;00:01:59:21;00:01:08:16;Arrêt
+Une règle qui fait justement cela;00:02:14:21;00:01:08:16;100.0 %
+Une règle qui fait justement cela;00:02:15:19;00:01:09:14;Arrêt
+Une règle qui fait justement cela;00:02:16:19;00:01:09:14;100.0 %
+La règle de Toom;00:02:17:17;00:01:10:12;107.7 %
+Le coin du carré;00:02:18:05;00:01:11:01;Arrêt
+Voisinage de trois cellules;00:02:29:10;00:01:11:01;100.0 %
+Voisinage de trois cellules;00:02:30:04;00:01:11:20;Arrêt
+Voisinage de trois cellules;00:02:32:21;00:01:11:20;100.0 %
+En haut et à gauche;00:02:33:16;00:01:12:15;100.0 %
+En haut et à gauche;00:02:34:17;00:01:13:16;Arrêt
+En haut et à gauche;00:02:36:05;00:01:13:16;100.0 %
+Le carré est corrigé;00:02:37:06;00:01:14:17;531.8 %
+Défauts locaux plus gros;00:02:40:16;00:01:32:19;210.3 %
+Ajout d’erreurs en bas;00:02:43:09;00:01:38:12;144.7 %
+Érosion par le haut gauche;00:02:49:00;00:01:46:16;314.3 %
+Toute la zone restaurée;00:02:51:06;00:01:53:17;433.3 %
+Simulation en temps réel;00:02:53:01;00:02:01:12;120.5 %
+Taux de perturbation et courbe;00:02:55:24;00:02:05:00;306.6 %
+État logique global maintenu;00:03:02:16;00:02:25:12;792.3 %
+La mémoire torique;00:03:03:04;00:02:29:15;100.0 %
+La mémoire torique;00:03:05:20;00:02:32:06;Arrêt
+La mémoire torique;00:03:09:10;00:02:32:06;100.0 %
+Toute une colonne à 1;00:03:10:01;00:02:32:22;114.2 %
+Augmenter la taille;00:03:15:10;00:02:39:00;134.9 %
+Le segment s’érode;00:03:18:18;00:02:43:12;414.6 %
+Enfin pas tout à fait;00:03:20:16;00:02:51:11;171.7 %
+Valeur limite de perturbation;00:03:22:19;00:02:55:02;389.2 %
+Ne peut maintenir son état global;00:03:29:10;00:03:20:23;100.0 %
+Ne peut maintenir son état global;00:03:29:17;00:03:21:05;Arrêt
+Ne peut maintenir son état global;00:03:31:23;00:03:21:05;100.0 %
+Les erreurs s’accumulent;00:03:32:05;00:03:21:12;326.1 %
+Deux régimes;00:03:35:22;00:03:33:12;Arrêt
+Deux régimes;00:03:37:10;00:03:33:12;100.0 %
+Au-dessus de la valeur critique;00:03:39:24;00:03:36:01;189.1 %
+Il n’y a pas de solution;00:03:42:13;00:03:40:22;100.0 %
+Il n’y a pas de solution;00:03:44:06;00:03:42:15;Arrêt
+Il n’y a pas de solution;00:03:44:11;00:03:42:15;100.0 %
+En dessous de la valeur critique;00:03:49:08;00:03:47:12;137.0 %
+Plus vous ajoutez de cellules;00:03:51:04;00:03:50:00;107.4 %
+Plus la durée de vie augmente;00:03:56:01;00:03:55:06;832.4 %
+La grille plus grande bascule plus tard;00:03:57:13;00:04:07:14;332.0 %
+Fin de la démonstration;00:04:01:10;00:04:20:11;Arrêt

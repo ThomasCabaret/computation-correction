@@ -1,3 +1,40 @@
 node_modules/
 tmp/
 output/
+
+# Rushs audio et vidéo locaux.
+/[Mm]edia/
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.aif
+*.aiff
+*.flac
+*.ogg
+*.mp4
+*.mov
+*.mxf
+*.mkv
+*.avi
+*.webm
+*.m4v
+*.m2ts
+*.braw
+*.r3d
+
+# Cache, sauvegardes automatiques et aperçus Adobe.
+/premiere/**/Adobe Premiere Pro Auto-Save/
+/premiere/**/Adobe Premiere Pro Audio Previews/
+/premiere/**/Adobe Premiere Pro Video Previews/
+/premiere/**/Adobe Premiere Pro Captured Audio/
+/premiere/**/Adobe Premiere Pro Captured Video/
+/premiere/**/Media Cache/
+/premiere/**/Media Cache Files/
+/premiere/**/Peak Files/
+/premiere/**/*.prin
+/premiere/**/*.pek
+/premiere/**/*.cfa
+/premiere/**/*.prprev
+/premiere/**/*.prlock
+/premiere/**/__pycache__/

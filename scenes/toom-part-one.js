@@ -4,7 +4,9 @@ import { createToomExperiments, EXPERIMENT_DURATION } from './toom-experiments.j
 import { COMPARISON_DURATION, createToomComparison } from './toom-comparison.js';
 
 export const TOOM_SIZE = 8;
-export const OPENING_DURATION = 112;
+export const WRAP_START = 23.52;
+export const WRAP_DURATION = 9.48;
+export const OPENING_DURATION = 112 + WRAP_DURATION;
 export const COMPARISON_START = OPENING_DURATION + EXPERIMENT_DURATION;
 const COUNT = TOOM_SIZE ** 2;
 const CELLS = Array.from({ length: COUNT }, (_, index) => index);
@@ -140,19 +142,22 @@ export function createToomPartOne() {
 
   const experiments = createToomExperiments();
   const comparison = createToomComparison(experiments.sample(EXPERIMENT_DURATION));
-  const chapters = [
+  const openingChapters = [
     [0, 'Grille vide'], [2.4, 'Remplissage'], [7, 'Initialisation à zéro'], [11, 'Perturbations'],
     [20, 'Voisinage en croix'], [29.7, 'Corrections en série'], [41.65, 'Carré stable'],
     [44, 'Les quatre votes du carré'], [61, 'Règle de Toom'], [83.25, 'Défaut irrégulier'],
     [87.45, 'Propagation par le vote majoritaire'], [firstErosion, 'Érosion du défaut'],
     [restoredAt, 'Grille restaurée'],
+  ].map(([at, title]) => [at < WRAP_START ? at : at + WRAP_DURATION, title]);
+  const chapters = [
+    ...openingChapters,
+    [WRAP_START, 'Les bords de la grille modulo'],
+    [WRAP_START + WRAP_DURATION, 'Retour au vote en croix'],
     ...experiments.chapters.map(([at, title]) => [OPENING_DURATION + at, title]),
     ...comparison.chapters.map(([at, title]) => [COMPARISON_START + at, title]),
-  ];
+  ].sort(([left], [right]) => left - right);
 
-  return film('toom-partie-1', 'Mémoire de Toom · Partie 1', COMPARISON_START + COMPARISON_DURATION, chapters, time => {
-    if (time >= COMPARISON_START) return comparison.sample(time - COMPARISON_START);
-    if (time >= OPENING_DURATION) return experiments.sample(time - OPENING_DURATION);
+  function openingFrame(time) {
     const cycle = snapshots.findLastIndex(snapshot => snapshot.at <= time);
     const cells = snapshots[cycle].state;
     const cue = cues.find(({ start, end }) => start <= time && time < end);
@@ -167,5 +172,14 @@ export function createToomPartOne() {
       cycle, state: cells, cue, vote, highlights, flashes,
       phase: applied ? 'correction' : cue ? (vote === null ? 'neighbors' : 'vote') : 'grid',
     };
+  }
+
+  const wrapFrame = openingFrame(WRAP_START);
+  return film('toom-partie-1', 'Mémoire de Toom · Partie 1', COMPARISON_START + COMPARISON_DURATION, chapters, time => {
+    if (time >= COMPARISON_START) return comparison.sample(time - COMPARISON_START);
+    if (time >= OPENING_DURATION) return experiments.sample(time - OPENING_DURATION);
+    if (time < WRAP_START) return openingFrame(time);
+    if (time < WRAP_START + WRAP_DURATION) return { ...wrapFrame, wrap: time - WRAP_START };
+    return openingFrame(time - WRAP_DURATION);
   });
 }

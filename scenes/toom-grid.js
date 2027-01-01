@@ -5,15 +5,19 @@ const RED = '#ed5d59';
 const ORANGE = '#f2a55c';
 const FLASH = { wave: '#a5dcee', noise: RED, correction: C.green, spread: ORANGE };
 
+export function toomGridGeometry(size, { x, y, pitch }) {
+  const cell = pitch * (94 / 104);
+  const span = pitch * (size - 1) + cell;
+  return { cell, left: x - span / 2, top: y - span / 2 };
+}
+
 export function drawToomGrid(ctx, frame) {
   const parentAlpha = ctx.globalAlpha;
   const { state, cue, vote, highlights, flashes, size = Math.sqrt(state.length),
     camera = { x: WIDTH / 2, y: HEIGHT / 2, pitch: 104 } } = frame;
   const pitch = camera.pitch;
-  const cell = pitch * (94 / 104);
+  const { cell, left, top } = toomGridGeometry(size, camera);
   const scale = pitch / 104;
-  const left = camera.x - (pitch * (size - 1) + cell) / 2;
-  const top = camera.y - (pitch * (size - 1) + cell) / 2;
   const crop = camera.crop ?? HEIGHT;
   const extent = camera.extent ?? size;
   const effects = new Map(flashes.flatMap(flash => flash.cells.map(index => [index, flash])));

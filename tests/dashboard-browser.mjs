@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdir, readFile } from 'node:fs/promises';
 import { animations, defaultAnimationStyle } from '../catalog.js';
 import { illustrations } from '../illustrations/catalog.js';
+import { WRAP_DURATION } from '../scenes/toom-part-one.js';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:8080';
 async function downloadIllustration(page, format) {
@@ -129,16 +130,16 @@ try {
     const defaultStyle = defaultAnimationStyle(scene);
     assert.equal(info.style, defaultStyle);
     if (scene.id === 'toom-partie-1') {
-      const colors = await page.evaluate(() => {
+      const colors = await page.evaluate(offset => {
         const ctx = document.querySelector('#film-annotations').getContext('2d');
         const pixels = [[87, 565, 145], [88.5, 565, 145], [125.5, 167, 216], [154.4, 565, 145]];
         const colors = pixels.map(([time, x, y]) => {
-          scenePlayer.seek(time);
+          scenePlayer.seek(time + offset);
           return [...ctx.getImageData(x, y, 1, 1).data];
         });
         scenePlayer.seek(0);
         return colors;
-      });
+      }, WRAP_DURATION);
       assert.deepEqual(colors, Array.from({ length: 4 }, () => [49, 95, 124, 255]),
         'Les cases hors du voisinage gardent leur luminosité pendant les corrections rapides.');
     }

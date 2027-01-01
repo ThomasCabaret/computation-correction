@@ -1,0 +1,2338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xmeml>
+<xmeml version="4">
+  <sequence id="sequence-toom-conformee">
+    <name>0168 – Toom · montage conforme à l’aperçu</name>
+    <duration>6036</duration>
+    <rate>
+      <timebase>25</timebase>
+      <ntsc>FALSE</ntsc>
+    </rate>
+    <timecode>
+      <rate>
+        <timebase>25</timebase>
+        <ntsc>FALSE</ntsc>
+      </rate>
+      <string>00:00:00:00</string>
+      <frame>0</frame>
+      <displayformat>NDF</displayformat>
+    </timecode>
+    <media>
+      <video>
+        <format>
+          <samplecharacteristics>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <width>1920</width>
+            <height>1080</height>
+            <anamorphic>FALSE</anamorphic>
+            <pixelaspectratio>square</pixelaspectratio>
+            <fielddominance>none</fielddominance>
+          </samplecharacteristics>
+        </format>
+        <track>
+          <clipitem id="v-1">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Imaginez une grille</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1169</start>
+            <end>1199</end>
+            <in>0</in>
+            <out>30</out>
+            <file id="file-toom-conformee">
+              <name>Toom-cale-25ips.mp4</name>
+              <pathurl>file://localhost/C:/CodeProjects/ComputationCorrection/output/montage/toom/Toom-cale-25ips.mp4</pathurl>
+              <rate>
+                <timebase>25</timebase>
+                <ntsc>FALSE</ntsc>
+              </rate>
+              <duration>4867</duration>
+              <media>
+                <video>
+                  <samplecharacteristics>
+                    <rate>
+                      <timebase>25</timebase>
+                      <ntsc>FALSE</ntsc>
+                    </rate>
+                    <width>1920</width>
+                    <height>1080</height>
+                    <anamorphic>FALSE</anamorphic>
+                    <pixelaspectratio>square</pixelaspectratio>
+                    <fielddominance>none</fielddominance>
+                  </samplecharacteristics>
+                </video>
+              </media>
+            </file>
+          </clipitem>
+          <clipitem id="v-2">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · Imaginez une grille</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1199</start>
+            <end>1226</end>
+            <in>30</in>
+            <out>57</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-3">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Imaginez une grille</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1226</start>
+            <end>1256</end>
+            <in>57</in>
+            <out>87</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-4">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>0 ou 1</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1256</start>
+            <end>1297</end>
+            <in>87</in>
+            <out>128</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-5">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Initialement à la même valeur</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1297</start>
+            <end>1356</end>
+            <in>128</in>
+            <out>187</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-6">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Une perturbation extérieure</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1356</start>
+            <end>1497</end>
+            <in>187</in>
+            <out>328</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-7">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · Maintenir l’état global</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1497</start>
+            <end>2052</end>
+            <in>328</in>
+            <out>883</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-8">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Juste avant le voisinage</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2052</start>
+            <end>2053</end>
+            <in>883</in>
+            <out>884</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-9">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · Juste avant le voisinage</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2053</start>
+            <end>2063</end>
+            <in>884</in>
+            <out>894</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-10">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Juste avant le voisinage</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2063</start>
+            <end>2065</end>
+            <in>894</in>
+            <out>896</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-11">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Regarder les quatre cellules</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2065</start>
+            <end>2102</end>
+            <in>896</in>
+            <out>933</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-12">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · Regarder les quatre cellules</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2102</start>
+            <end>2128</end>
+            <in>933</in>
+            <out>959</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-13">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Regarder les quatre cellules</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2128</start>
+            <end>2166</end>
+            <in>959</in>
+            <out>997</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-14">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>La majorité de la croix</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2166</start>
+            <end>2172</end>
+            <in>997</in>
+            <out>1003</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-15">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · La majorité de la croix</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2172</start>
+            <end>2190</end>
+            <in>1003</in>
+            <out>1021</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-16">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>La majorité de la croix</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2190</start>
+            <end>2197</end>
+            <in>1021</in>
+            <out>1028</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-17">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>On considère que la grille est modulo</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2197</start>
+            <end>2434</end>
+            <in>1028</in>
+            <out>1265</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-18">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Retour au vote : un défaut unitaire</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2434</start>
+            <end>2465</end>
+            <in>1265</in>
+            <out>1296</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-19">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · Retour au vote : un défaut unitaire</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2465</start>
+            <end>2492</end>
+            <in>1296</in>
+            <out>1323</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-20">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Retour au vote : un défaut unitaire</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2492</start>
+            <end>2523</end>
+            <in>1323</in>
+            <out>1354</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-21">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Corrigé</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2523</start>
+            <end>2557</end>
+            <in>1354</in>
+            <out>1388</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-22">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Mais cette première idée</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2557</start>
+            <end>2713</end>
+            <in>1388</in>
+            <out>1544</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-23">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Par exemple ici</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2713</start>
+            <end>2743</end>
+            <in>1544</in>
+            <out>1574</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-24">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Le carré de deux par deux</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2743</start>
+            <end>2782</end>
+            <in>1574</in>
+            <out>1613</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-25">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Pour chacune des cellules à 1</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2782</start>
+            <end>2829</end>
+            <in>1613</in>
+            <out>1660</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-26">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Majorité du voisinage</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2829</start>
+            <end>2996</end>
+            <in>1660</in>
+            <out>1827</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-27">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · La limite de la règle en croix</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2996</start>
+            <end>3371</end>
+            <in>1827</in>
+            <out>2202</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-28">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Une règle qui fait justement cela</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3371</start>
+            <end>3394</end>
+            <in>2202</in>
+            <out>2225</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-29">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · Une règle qui fait justement cela</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3394</start>
+            <end>3419</end>
+            <in>2225</in>
+            <out>2250</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-30">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Une règle qui fait justement cela</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3419</start>
+            <end>3442</end>
+            <in>2250</in>
+            <out>2273</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-31">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>La règle de Toom</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3442</start>
+            <end>3455</end>
+            <in>2273</in>
+            <out>2286</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-32">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · Le coin du carré</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3455</start>
+            <end>3735</end>
+            <in>2286</in>
+            <out>2566</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-33">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Voisinage de trois cellules</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3735</start>
+            <end>3754</end>
+            <in>2566</in>
+            <out>2585</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-34">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · Voisinage de trois cellules</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3754</start>
+            <end>3821</end>
+            <in>2585</in>
+            <out>2652</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-35">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Voisinage de trois cellules</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3821</start>
+            <end>3841</end>
+            <in>2652</in>
+            <out>2672</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-36">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>En haut et à gauche</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3841</start>
+            <end>3867</end>
+            <in>2672</in>
+            <out>2698</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-37">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · En haut et à gauche</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3867</start>
+            <end>3905</end>
+            <in>2698</in>
+            <out>2736</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-38">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>En haut et à gauche</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3905</start>
+            <end>3931</end>
+            <in>2736</in>
+            <out>2762</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-39">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Le carré est corrigé</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3931</start>
+            <end>4016</end>
+            <in>2762</in>
+            <out>2847</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-40">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Défauts locaux plus gros</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4016</start>
+            <end>4084</end>
+            <in>2847</in>
+            <out>2915</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-41">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Ajout d’erreurs en bas</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4084</start>
+            <end>4225</end>
+            <in>2915</in>
+            <out>3056</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-42">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Érosion par le haut gauche</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4225</start>
+            <end>4281</end>
+            <in>3056</in>
+            <out>3112</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-43">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Toute la zone restaurée</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4281</start>
+            <end>4326</end>
+            <in>3112</in>
+            <out>3157</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-44">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Simulation en temps réel</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4326</start>
+            <end>4399</end>
+            <in>3157</in>
+            <out>3230</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-45">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Taux de perturbation et courbe</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4399</start>
+            <end>4566</end>
+            <in>3230</in>
+            <out>3397</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-46">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>État logique global maintenu</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4566</start>
+            <end>4579</end>
+            <in>3397</in>
+            <out>3410</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-47">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>La mémoire torique</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4579</start>
+            <end>4645</end>
+            <in>3410</in>
+            <out>3476</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-48">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · La mémoire torique</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4645</start>
+            <end>4735</end>
+            <in>3476</in>
+            <out>3566</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-49">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>La mémoire torique</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4735</start>
+            <end>4751</end>
+            <in>3566</in>
+            <out>3582</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-50">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Toute une colonne à 1</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4751</start>
+            <end>4885</end>
+            <in>3582</in>
+            <out>3716</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-51">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Augmenter la taille</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4885</start>
+            <end>4968</end>
+            <in>3716</in>
+            <out>3799</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-52">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Le segment s’érode</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4968</start>
+            <end>5016</end>
+            <in>3799</in>
+            <out>3847</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-53">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Enfin pas tout à fait</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5016</start>
+            <end>5069</end>
+            <in>3847</in>
+            <out>3900</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-54">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Valeur limite de perturbation</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5069</start>
+            <end>5235</end>
+            <in>3900</in>
+            <out>4066</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-55">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Ne peut maintenir son état global</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5235</start>
+            <end>5242</end>
+            <in>4066</in>
+            <out>4073</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-56">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · Ne peut maintenir son état global</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5242</start>
+            <end>5298</end>
+            <in>4073</in>
+            <out>4129</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-57">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Ne peut maintenir son état global</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5298</start>
+            <end>5305</end>
+            <in>4129</in>
+            <out>4136</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-58">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Les erreurs s’accumulent</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5305</start>
+            <end>5397</end>
+            <in>4136</in>
+            <out>4228</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-59">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · Deux régimes</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5397</start>
+            <end>5435</end>
+            <in>4228</in>
+            <out>4266</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-60">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Deux régimes</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5435</start>
+            <end>5499</end>
+            <in>4266</in>
+            <out>4330</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-61">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Au-dessus de la valeur critique</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5499</start>
+            <end>5563</end>
+            <in>4330</in>
+            <out>4394</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-62">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Il n’y a pas de solution</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5563</start>
+            <end>5606</end>
+            <in>4394</in>
+            <out>4437</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-63">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · Il n’y a pas de solution</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5606</start>
+            <end>5611</end>
+            <in>4437</in>
+            <out>4442</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-64">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Il n’y a pas de solution</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5611</start>
+            <end>5733</end>
+            <in>4442</in>
+            <out>4564</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-65">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>En dessous de la valeur critique</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5733</start>
+            <end>5779</end>
+            <in>4564</in>
+            <out>4610</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-66">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Plus vous ajoutez de cellules</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5779</start>
+            <end>5901</end>
+            <in>4610</in>
+            <out>4732</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-67">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Plus la durée de vie augmente</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5901</start>
+            <end>5938</end>
+            <in>4732</in>
+            <out>4769</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-68">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>La grille plus grande bascule plus tard</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5938</start>
+            <end>6035</end>
+            <in>4769</in>
+            <out>4866</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+          <clipitem id="v-69">
+            <masterclipid>master-toom-conformee</masterclipid>
+            <name>Arrêt · Fin de la démonstration</name>
+            <enabled>TRUE</enabled>
+            <duration>4867</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>6035</start>
+            <end>6036</end>
+            <in>4866</in>
+            <out>4867</out>
+            <file id="file-toom-conformee" />
+          </clipitem>
+        </track>
+      </video>
+      <audio>
+        <numOutputChannels>2</numOutputChannels>
+        <format>
+          <samplecharacteristics>
+            <depth>16</depth>
+            <samplerate>48000</samplerate>
+          </samplecharacteristics>
+        </format>
+        <track currentExplodedTrackIndex="0" totalExplodedTrackCount="2" premiereTrackType="Stereo">
+          <clipitem id="a-1-1" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>0</start>
+            <end>445</end>
+            <in>316</in>
+            <out>761</out>
+            <file id="file-wav">
+              <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+              <pathurl>file://localhost/C:/CodeProjects/ComputationCorrection/Media/clean/TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</pathurl>
+              <rate>
+                <timebase>25</timebase>
+                <ntsc>FALSE</ntsc>
+              </rate>
+              <duration>8370</duration>
+              <media>
+                <audio>
+                  <samplecharacteristics>
+                    <depth>16</depth>
+                    <samplerate>48000</samplerate>
+                  </samplecharacteristics>
+                  <channelcount>2</channelcount>
+                </audio>
+              </media>
+            </file>
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-1</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>1</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-1</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>1</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-1-2" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>445</start>
+            <end>1060</end>
+            <in>868</in>
+            <out>1483</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-2</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>2</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-2</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>2</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-1-3" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1060</start>
+            <end>1160</end>
+            <in>1588</in>
+            <out>1688</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-3</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>3</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-3</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>3</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-1-4" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1160</start>
+            <end>1867</end>
+            <in>2135</in>
+            <out>2842</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-4</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>4</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-4</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>4</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-1-5" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1867</start>
+            <end>1983</end>
+            <in>2930</in>
+            <out>3046</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-5</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>5</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-5</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>5</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-1-6" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1983</start>
+            <end>2688</end>
+            <in>3252</in>
+            <out>3957</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-6</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>6</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-6</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>6</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-1-7" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2688</start>
+            <end>2705</end>
+            <in>3967</in>
+            <out>3984</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-7</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>7</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-7</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>7</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-1-8" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2705</start>
+            <end>4573</end>
+            <in>4328</in>
+            <out>6196</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-8</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>8</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-8</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>8</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-1-9" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4573</start>
+            <end>4994</end>
+            <in>6303</in>
+            <out>6724</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-9</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>9</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-9</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>9</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-1-10" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4994</start>
+            <end>5217</end>
+            <in>6978</in>
+            <out>7201</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-10</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>10</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-10</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>10</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-1-11" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5217</start>
+            <end>5498</end>
+            <in>7263</in>
+            <out>7544</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-11</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>11</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-11</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>11</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-1-12" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5498</start>
+            <end>5519</end>
+            <in>7117</in>
+            <out>7138</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-12</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>12</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-12</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>12</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-1-13" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5519</start>
+            <end>5926</end>
+            <in>7567</in>
+            <out>7974</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-13</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>13</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-13</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>13</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-1-14" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5926</start>
+            <end>6036</end>
+            <in>8129</in>
+            <out>8239</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-14</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>14</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-14</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>14</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+        </track>
+        <track currentExplodedTrackIndex="1" totalExplodedTrackCount="2" premiereTrackType="Stereo">
+          <clipitem id="a-2-1" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>0</start>
+            <end>445</end>
+            <in>316</in>
+            <out>761</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-1</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>1</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-1</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>1</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-2-2" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>445</start>
+            <end>1060</end>
+            <in>868</in>
+            <out>1483</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-2</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>2</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-2</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>2</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-2-3" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1060</start>
+            <end>1160</end>
+            <in>1588</in>
+            <out>1688</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-3</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>3</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-3</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>3</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-2-4" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1160</start>
+            <end>1867</end>
+            <in>2135</in>
+            <out>2842</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-4</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>4</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-4</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>4</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-2-5" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1867</start>
+            <end>1983</end>
+            <in>2930</in>
+            <out>3046</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-5</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>5</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-5</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>5</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-2-6" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1983</start>
+            <end>2688</end>
+            <in>3252</in>
+            <out>3957</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-6</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>6</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-6</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>6</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-2-7" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2688</start>
+            <end>2705</end>
+            <in>3967</in>
+            <out>3984</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-7</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>7</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-7</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>7</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-2-8" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2705</start>
+            <end>4573</end>
+            <in>4328</in>
+            <out>6196</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-8</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>8</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-8</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>8</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-2-9" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4573</start>
+            <end>4994</end>
+            <in>6303</in>
+            <out>6724</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-9</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>9</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-9</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>9</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-2-10" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>4994</start>
+            <end>5217</end>
+            <in>6978</in>
+            <out>7201</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-10</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>10</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-10</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>10</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-2-11" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5217</start>
+            <end>5498</end>
+            <in>7263</in>
+            <out>7544</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-11</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>11</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-11</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>11</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-2-12" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5498</start>
+            <end>5519</end>
+            <in>7117</in>
+            <out>7138</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-12</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>12</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-12</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>12</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-2-13" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5519</start>
+            <end>5926</end>
+            <in>7567</in>
+            <out>7974</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-13</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>13</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-13</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>13</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+          <clipitem id="a-2-14" premiereChannelType="stereo">
+            <masterclipid>master-wav</masterclipid>
+            <name>TASCAM_0168-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>8370</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>5926</start>
+            <end>6036</end>
+            <in>8129</in>
+            <out>8239</out>
+            <file id="file-wav" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <link>
+              <linkclipref>a-1-14</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>14</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>a-2-14</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>14</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+          </clipitem>
+        </track>
+      </audio>
+    </media>
+    <marker>
+      <comment>Toom source 00:00:00:00</comment>
+      <name>Imaginez une grille</name>
+      <in>1169</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:00:02:10</comment>
+      <name>0 ou 1</name>
+      <in>1256</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:00:07:00</comment>
+      <name>Initialement à la même valeur</name>
+      <in>1297</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:00:11:00</comment>
+      <name>Une perturbation extérieure</name>
+      <in>1356</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:00:19:22</comment>
+      <name>Maintenir l’état global</name>
+      <in>1497</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:00:19:22</comment>
+      <name>Juste avant le voisinage</name>
+      <in>2052</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:00:20:00</comment>
+      <name>Regarder les quatre cellules</name>
+      <in>2065</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:00:23:00</comment>
+      <name>La majorité de la croix</name>
+      <in>2166</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:00:23:13</comment>
+      <name>On considère que la grille est modulo</name>
+      <in>2197</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:00:33:00</comment>
+      <name>Retour au vote : un défaut unitaire</name>
+      <in>2434</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:00:35:12</comment>
+      <name>Corrigé</name>
+      <in>2523</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:00:39:05</comment>
+      <name>Mais cette première idée</name>
+      <in>2557</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:00:48:17</comment>
+      <name>Par exemple ici</name>
+      <in>2713</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:00:51:04</comment>
+      <name>Le carré de deux par deux</name>
+      <in>2743</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:00:53:12</comment>
+      <name>Pour chacune des cellules à 1</name>
+      <in>2782</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:00:57:12</comment>
+      <name>Majorité du voisinage</name>
+      <in>2829</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:01:08:16</comment>
+      <name>La limite de la règle en croix</name>
+      <in>2996</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:01:08:16</comment>
+      <name>Une règle qui fait justement cela</name>
+      <in>3371</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:01:10:12</comment>
+      <name>La règle de Toom</name>
+      <in>3442</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:01:11:01</comment>
+      <name>Le coin du carré</name>
+      <in>3455</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:01:11:01</comment>
+      <name>Voisinage de trois cellules</name>
+      <in>3735</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:01:12:15</comment>
+      <name>En haut et à gauche</name>
+      <in>3841</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:01:14:17</comment>
+      <name>Le carré est corrigé</name>
+      <in>3931</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:01:32:19</comment>
+      <name>Défauts locaux plus gros</name>
+      <in>4016</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:01:38:12</comment>
+      <name>Ajout d’erreurs en bas</name>
+      <in>4084</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:01:46:16</comment>
+      <name>Érosion par le haut gauche</name>
+      <in>4225</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:01:53:17</comment>
+      <name>Toute la zone restaurée</name>
+      <in>4281</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:02:01:12</comment>
+      <name>Simulation en temps réel</name>
+      <in>4326</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:02:05:00</comment>
+      <name>Taux de perturbation et courbe</name>
+      <in>4399</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:02:25:12</comment>
+      <name>État logique global maintenu</name>
+      <in>4566</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:02:29:15</comment>
+      <name>La mémoire torique</name>
+      <in>4579</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:02:32:22</comment>
+      <name>Toute une colonne à 1</name>
+      <in>4751</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:02:39:00</comment>
+      <name>Augmenter la taille</name>
+      <in>4885</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:02:43:12</comment>
+      <name>Le segment s’érode</name>
+      <in>4968</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:02:51:11</comment>
+      <name>Enfin pas tout à fait</name>
+      <in>5016</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:02:55:02</comment>
+      <name>Valeur limite de perturbation</name>
+      <in>5069</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:03:20:23</comment>
+      <name>Ne peut maintenir son état global</name>
+      <in>5235</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:03:21:12</comment>
+      <name>Les erreurs s’accumulent</name>
+      <in>5305</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:03:33:12</comment>
+      <name>Deux régimes</name>
+      <in>5397</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:03:36:01</comment>
+      <name>Au-dessus de la valeur critique</name>
+      <in>5499</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:03:40:22</comment>
+      <name>Il n’y a pas de solution</name>
+      <in>5563</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:03:47:12</comment>
+      <name>En dessous de la valeur critique</name>
+      <in>5733</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:03:50:00</comment>
+      <name>Plus vous ajoutez de cellules</name>
+      <in>5779</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:03:55:06</comment>
+      <name>Plus la durée de vie augmente</name>
+      <in>5901</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:04:07:14</comment>
+      <name>La grille plus grande bascule plus tard</name>
+      <in>5938</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <comment>Toom source 00:04:20:11</comment>
+      <name>Fin de la démonstration</name>
+      <in>6035</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>À réécouter · Raccord syllabique sur « restent stables »</name>
+      <in>2680</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>À réécouter · « au-delà » repris du même WAV pour le régime au-dessus du seuil</name>
+      <in>5498</in>
+      <out>-1</out>
+    </marker>
+  </sequence>
+</xmeml>

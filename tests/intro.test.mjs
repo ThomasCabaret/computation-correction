@@ -6,7 +6,7 @@ import { additionHistory } from '../scenes/terminal-addition.js';
 import { BOARD_H, BOARD_W, modernWiring } from '../scenes/modern-wiring.js';
 import { majorityStep } from '../simulation.js';
 import { EXPERIMENT_TIMES } from '../scenes/toom-experiments.js';
-import { COMPARISON_START, OPENING_DURATION } from '../scenes/toom-part-one.js';
+import { COMPARISON_START, OPENING_DURATION, WRAP_DURATION, WRAP_START } from '../scenes/toom-part-one.js';
 
 test('les indices du cerveau suivent la narration de haut en bas, puis de gauche à droite', () => {
   const scene = getScene('cerveau').create();
@@ -65,24 +65,41 @@ test('la scène de Toom déroule les perturbations et révèle la majorité en c
   assert.ok(ones(5) > 0 && ones(5) < 64);
   assert.ok(scene.sample(9).state.every(bit => bit === 0));
   assert.ok(scene.sample(11.25).flashes.some(flash => flash.kind === 'noise'));
-  const firstVote = scene.sample(25);
+  const firstVote = scene.sample(25 + WRAP_DURATION);
   assert.equal(firstVote.highlights.length, 5);
   assert.equal(firstVote.vote, 0);
   assert.equal(firstVote.cue.emphasis, 'isolated');
   assert.deepEqual(firstVote.state, scene.sample(20).state);
   assert.equal(firstVote.flashes.length, 0);
-  assert.equal(scene.sample(26.4).state[firstVote.cue.target], 0);
-  assert.equal(scene.sample(30).cue.emphasis, 'tint');
-  assert.equal(ones(38.5), 0);
+  assert.equal(scene.sample(26.4 + WRAP_DURATION).state[firstVote.cue.target], 0);
+  assert.equal(scene.sample(30 + WRAP_DURATION).cue.emphasis, 'tint');
+  assert.equal(ones(38.5 + WRAP_DURATION), 0);
+});
+
+test('la parenthèse modulo fige les cellules puis reprend la même démonstration', () => {
+  const scene = getScene('toom-partie-1').create();
+  const before = scene.sample(WRAP_START - .01);
+  const after = scene.sample(WRAP_START + WRAP_DURATION);
+  for (const elapsed of [0, 3.5, 7.5, 9.4]) {
+    const frame = scene.sample(WRAP_START + elapsed);
+    assert.ok(Math.abs(frame.wrap - elapsed) < 1e-8);
+    assert.deepEqual(frame.state, before.state);
+  }
+  assert.equal(after.wrap, undefined);
+  assert.deepEqual(after.state, before.state);
+  assert.deepEqual(after.highlights, before.highlights);
+  assert.deepEqual(after.cue, before.cue);
+  assert.equal(after.vote, before.vote);
 });
 
 test('les quatre croix maintiennent le carré et Toom l’érode depuis le coin nord-ouest', () => {
   const scene = getScene('toom-partie-1').create();
-  const square = scene.sample(42).state;
+  const sample = t => scene.sample(t + WRAP_DURATION);
+  const square = sample(42).state;
   assert.equal(square.filter(bit => bit === 1).length, 4);
   const targets = new Set();
   for (const seconds of [46, 50, 54, 58]) {
-    const snapshot = scene.sample(seconds);
+    const snapshot = sample(seconds);
     assert.deepEqual(snapshot.state, square);
     assert.equal(snapshot.highlights.length, 5);
     assert.equal(snapshot.vote, 1);
@@ -91,28 +108,29 @@ test('les quatre croix maintiennent le carré et Toom l’érode depuis le coin 
     targets.add(snapshot.cue.target);
   }
   assert.deepEqual(targets, new Set([27, 28, 35, 36]));
-  const toom = scene.sample(64);
+  const toom = sample(64);
   assert.deepEqual(toom.highlights, [27, 19, 26]);
   assert.equal(toom.vote, 0);
   assert.equal(toom.cue.emphasis, 'outline');
   for (const [seconds, count] of [[66, 3], [70, 2], [74, 1], [79, 0]]) {
-    assert.equal(scene.sample(seconds).state.filter(bit => bit === 1).length, count);
+    assert.equal(sample(seconds).state.filter(bit => bit === 1).length, count);
   }
 });
 
 test('le défaut irrégulier suit les pas toriques synchrones et la dernière image tient', () => {
   const scene = getScene('toom-partie-1').create();
-  let state = scene.sample(86).state;
+  const sample = t => scene.sample(t + WRAP_DURATION);
+  let state = sample(86).state;
   assert.equal(state.filter(bit => bit === 1).length, 22);
   let at = 89;
   for (let step = 0; state.includes(1); step++) {
     assert.ok(step < 16);
     const next = majorityStep(state, 8, -1);
     const spread = next.changed.filter(index => next.state[index] === 1);
-    const shown = scene.sample(at + .01);
+    const shown = sample(at + .01);
     assert.deepEqual([...shown.state], [...next.state]);
     assert.deepEqual(shown.flashes.find(flash => flash.kind === 'spread')?.cells ?? [], spread);
-    const vote = scene.sample(at - (spread.length ? .45 : .15));
+    const vote = sample(at - (spread.length ? .45 : .15));
     assert.equal(vote.cue.emphasis, 'tint');
     if (spread.length) assert.equal(vote.vote, 1);
     state = next.state;
