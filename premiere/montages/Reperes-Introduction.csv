@@ -1,0 +1,9 @@
+﻿Plan;Début montage (s);Fin montage (s);Scène;Image entrée;Image sortie
+La machine de Turing;0.0;11.72;machine-turing;0;310
+Les automates cellulaires;11.72;15.8;automate-terminal;45;180
+L’architecture de von Neumann;15.8;28.64;architecture-von-neumann;0;360
+Des composants faillibles;28.64;33.36;composants-faillibles;0;160
+Des composants faillibles;33.36;41.04;composants-faillibles;160;382
+Arrêt · Des composants faillibles;41.04;41.8;composants-faillibles;382;382
+Des composants faillibles;41.8;44.0;composants-faillibles;382;437
+Des composants faillibles;44.0;45.48;composants-faillibles;437;482

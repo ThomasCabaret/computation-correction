@@ -35,7 +35,7 @@ Le taux affiché est la probabilité d’inversion d’une cellule, identique da
 
 1. Déposer les WAV nettoyés dans `media/clean/`.
 2. Prémontage de la voix, une séquence audio par passage plein écran. Importer le [XML des voix](premiere/montages/Voix-Premontage-Premiere.xml) dans Premiere pour revoir les coupes, les reprises et les pauses.
-3. Après correction dans Premiere, exporter **un WAV stéréo 48 kHz par séquence entière**, en conservant son numéro. Déposer les WAV validés dans `media/voix-validees/`. Pour transmettre aussi les points d’entrée et de sortie corrigés dans les rushs, joindre le XML Final Cut Pro des séquences.
+3. Après correction dans Premiere, exporter **le XML Final Cut Pro de chaque séquence**, en conservant son numéro. Le XML et les WAV source permettent de reconstruire les coupes corrigées. Pour transmettre les effets audio déjà rendus, exporter la séquence entière en WAV stéréo 48 kHz dans `media/voix-validees/`.
 4. Caler les images sur les voix validées, à 25 i/s pour cet épisode. Importer le XML du premier montage vidéo dans Premiere pour reprendre les coupes. Utiliser des arrêts sur image pour tenir les plans et garder les mouvements à vitesse native ou accélérée.
 
 Le [projet Premiere](premiere/EpCorrectionComputation.prproj), les XML et les décisions de coupe sont versionnés dans `premiere/`. Les rushs, les WAV exportés, les rendus et les caches restent locaux dans `media/` et `output/` ou dans les dossiers Adobe ignorés par Git. Le [guide de montage](premiere/README.md) détaille les chemins et le correctif de vitesse validé avec Toom.

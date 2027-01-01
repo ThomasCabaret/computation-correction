@@ -1,70 +1,68 @@
-﻿Repère;Position montage;Position source Toom;Action jusqu’au repère suivant
-Imaginez une grille;00:00:46:19;00:00:00:00;100.0 %
-Imaginez une grille;00:00:47:24;00:00:01:05;Arrêt
-Imaginez une grille;00:00:49:01;00:00:01:05;100.0 %
-0 ou 1;00:00:50:06;00:00:02:10;280.5 %
-Initialement à la même valeur;00:00:51:22;00:00:07:00;169.5 %
-Une perturbation extérieure;00:00:54:06;00:00:11:00;157.4 %
-Maintenir l’état global;00:00:59:22;00:00:19:22;Arrêt
-Juste avant le voisinage;00:01:22:02;00:00:19:22;100.0 %
-Juste avant le voisinage;00:01:22:03;00:00:19:23;Arrêt
-Juste avant le voisinage;00:01:22:13;00:00:19:23;100.0 %
-Regarder les quatre cellules;00:01:22:15;00:00:20:00;100.0 %
-Regarder les quatre cellules;00:01:24:02;00:00:21:12;Arrêt
-Regarder les quatre cellules;00:01:25:03;00:00:21:12;100.0 %
-La majorité de la croix;00:01:26:16;00:00:23:00;100.0 %
-La majorité de la croix;00:01:26:22;00:00:23:06;Arrêt
-La majorité de la croix;00:01:27:15;00:00:23:06;100.0 %
-On considère que la grille est modulo;00:01:27:22;00:00:23:13;100.0 %
-Retour au vote : un défaut unitaire;00:01:37:09;00:00:33:00;100.0 %
-Retour au vote : un défaut unitaire;00:01:38:15;00:00:34:06;Arrêt
-Retour au vote : un défaut unitaire;00:01:39:17;00:00:34:06;100.0 %
-Corrigé;00:01:40:23;00:00:35:12;273.5 %
-Mais cette première idée;00:01:42:07;00:00:39:05;151.9 %
-Par exemple ici;00:01:48:13;00:00:48:17;206.7 %
-Le carré de deux par deux;00:01:49:18;00:00:51:04;148.7 %
-Pour chacune des cellules à 1;00:01:51:07;00:00:53:12;212.8 %
-Majorité du voisinage;00:01:53:04;00:00:57:12;167.1 %
-La limite de la règle en croix;00:01:59:21;00:01:08:16;Arrêt
-Une règle qui fait justement cela;00:02:14:21;00:01:08:16;100.0 %
-Une règle qui fait justement cela;00:02:15:19;00:01:09:14;Arrêt
-Une règle qui fait justement cela;00:02:16:19;00:01:09:14;100.0 %
-La règle de Toom;00:02:17:17;00:01:10:12;107.7 %
-Le coin du carré;00:02:18:05;00:01:11:01;Arrêt
-Voisinage de trois cellules;00:02:29:10;00:01:11:01;100.0 %
-Voisinage de trois cellules;00:02:30:04;00:01:11:20;Arrêt
-Voisinage de trois cellules;00:02:32:21;00:01:11:20;100.0 %
-En haut et à gauche;00:02:33:16;00:01:12:15;100.0 %
-En haut et à gauche;00:02:34:17;00:01:13:16;Arrêt
-En haut et à gauche;00:02:36:05;00:01:13:16;100.0 %
-Le carré est corrigé;00:02:37:06;00:01:14:17;531.8 %
-Défauts locaux plus gros;00:02:40:16;00:01:32:19;210.3 %
-Ajout d’erreurs en bas;00:02:43:09;00:01:38:12;144.7 %
-Érosion par le haut gauche;00:02:49:00;00:01:46:16;314.3 %
-Toute la zone restaurée;00:02:51:06;00:01:53:17;433.3 %
-Simulation en temps réel;00:02:53:01;00:02:01:12;120.5 %
-Taux de perturbation et courbe;00:02:55:24;00:02:05:00;306.6 %
-État logique global maintenu;00:03:02:16;00:02:25:12;792.3 %
-La mémoire torique;00:03:03:04;00:02:29:15;100.0 %
-La mémoire torique;00:03:05:20;00:02:32:06;Arrêt
-La mémoire torique;00:03:09:10;00:02:32:06;100.0 %
-Toute une colonne à 1;00:03:10:01;00:02:32:22;114.2 %
-Augmenter la taille;00:03:15:10;00:02:39:00;134.9 %
-Le segment s’érode;00:03:18:18;00:02:43:12;414.6 %
-Enfin pas tout à fait;00:03:20:16;00:02:51:11;171.7 %
-Valeur limite de perturbation;00:03:22:19;00:02:55:02;389.2 %
-Ne peut maintenir son état global;00:03:29:10;00:03:20:23;100.0 %
-Ne peut maintenir son état global;00:03:29:17;00:03:21:05;Arrêt
-Ne peut maintenir son état global;00:03:31:23;00:03:21:05;100.0 %
-Les erreurs s’accumulent;00:03:32:05;00:03:21:12;326.1 %
-Deux régimes;00:03:35:22;00:03:33:12;Arrêt
-Deux régimes;00:03:37:10;00:03:33:12;100.0 %
-Au-dessus de la valeur critique;00:03:39:24;00:03:36:01;189.1 %
-Il n’y a pas de solution;00:03:42:13;00:03:40:22;100.0 %
-Il n’y a pas de solution;00:03:44:06;00:03:42:15;Arrêt
-Il n’y a pas de solution;00:03:44:11;00:03:42:15;100.0 %
-En dessous de la valeur critique;00:03:49:08;00:03:47:12;137.0 %
-Plus vous ajoutez de cellules;00:03:51:04;00:03:50:00;107.4 %
-Plus la durée de vie augmente;00:03:56:01;00:03:55:06;832.4 %
-La grille plus grande bascule plus tard;00:03:57:13;00:04:07:14;332.0 %
-Fin de la démonstration;00:04:01:10;00:04:20:11;Arrêt
+﻿Plan;Début montage (s);Fin montage (s);Scène;Image entrée;Image sortie
+Imaginez une grille;0.0;1.2;toom-partie-1;0;30
+Arrêt · Imaginez une grille;1.2;2.64;toom-partie-1;30;30
+Imaginez une grille;2.64;3.84;toom-partie-1;30;60
+0 ou 1;3.84;5.48;toom-partie-1;60;175
+Initialement à la même valeur;5.48;7.84;toom-partie-1;175;275
+Une perturbation extérieure;7.84;13.48;toom-partie-1;275;497
+Maintenir l’état global;13.48;35.68;toom-partie-1;497;497
+Juste avant le voisinage;35.68;35.72;toom-partie-1;497;498
+Arrêt · Juste avant le voisinage;35.72;36.12;toom-partie-1;498;498
+Juste avant le voisinage;36.12;36.2;toom-partie-1;498;500
+Regarder les quatre cellules;36.2;37.68;toom-partie-1;500;537
+Arrêt · Regarder les quatre cellules;37.68;38.72;toom-partie-1;537;537
+Regarder les quatre cellules;38.72;40.24;toom-partie-1;537;575
+La majorité de la croix;40.24;40.48;toom-partie-1;575;581
+Arrêt · La majorité de la croix;40.48;41.2;toom-partie-1;581;581
+La majorité de la croix;41.2;41.48;toom-partie-1;581;588
+On considère que la grille est modulo;41.48;50.96;toom-partie-1;588;825
+Retour au vote : un défaut unitaire;50.96;52.2;toom-partie-1;825;856
+Arrêt · Retour au vote : un défaut unitaire;52.2;53.28;toom-partie-1;856;856
+Retour au vote : un défaut unitaire;53.28;54.52;toom-partie-1;856;887
+Corrigé;54.52;55.88;toom-partie-1;887;980
+Mais cette première idée;55.88;62.12;toom-partie-1;980;1217
+Par exemple ici;62.12;63.32;toom-partie-1;1217;1279
+Le carré de deux par deux;63.32;64.44;toom-partie-1;1279;1337
+Pour chacune des cellules à 1;64.44;66.08;toom-partie-1;1337;1437
+Majorité du voisinage;66.08;72.76;toom-partie-1;1437;1716
+La limite de la règle en croix;72.76;84.6;toom-partie-1;1716;1716
+Une règle qui fait justement cela;84.6;85.52;toom-partie-1;1716;1739
+Arrêt · Une règle qui fait justement cela;85.52;86.52;toom-partie-1;1739;1739
+Une règle qui fait justement cela;86.52;87.44;toom-partie-1;1739;1762
+La règle de Toom;87.44;87.96;toom-partie-1;1762;1776
+Le coin du carré;87.96;96.84;toom-partie-1;1776;1776
+Voisinage de trois cellules;96.84;97.6;toom-partie-1;1776;1795
+Arrêt · Voisinage de trois cellules;97.6;100.28;toom-partie-1;1795;1795
+Voisinage de trois cellules;100.28;101.08;toom-partie-1;1795;1815
+En haut et à gauche;101.08;102.12;toom-partie-1;1815;1841
+Arrêt · En haut et à gauche;102.12;103.64;toom-partie-1;1841;1841
+En haut et à gauche;103.64;104.68;toom-partie-1;1841;1867
+Le carré est corrigé;104.68;108.08;toom-partie-1;1867;2319
+Défauts locaux plus gros;108.08;110.8;toom-partie-1;2319;2462
+Ajout d’erreurs en bas;110.8;116.44;toom-partie-1;2462;2666
+Érosion par le haut gauche;116.44;118.68;toom-partie-1;2666;2842
+Toute la zone restaurée;118.68;120.48;toom-partie-1;2842;3037
+Simulation en temps réel;120.48;123.4;toom-partie-1;3037;3125
+Taux de perturbation et courbe;123.4;130.08;toom-partie-1;3125;3575
+Arrêt · L’état logique est maintenu;130.08;130.28;toom-partie-1;3575;3575
+L’état logique est maintenu;130.28;132.76;toom-partie-1;3575;3637
+Fin du suivi, passage à la mémoire torique;132.76;138.08;toom-partie-1;3637;3822
+Toute une colonne à 1;138.08;143.44;toom-partie-1;3822;3975
+Augmenter la taille;143.44;146.76;toom-partie-1;3975;4087
+Le segment s’érode;146.76;149.08;toom-partie-1;4087;4286
+Enfin pas tout à fait;149.08;151.2;toom-partie-1;4286;4377
+Valeur limite de perturbation;151.2;157.84;toom-partie-1;4377;5023
+Ne peut maintenir son état global;157.84;158.12;toom-partie-1;5023;5030
+Arrêt · Ne peut maintenir son état global;158.12;160.36;toom-partie-1;5030;5030
+Ne peut maintenir son état global;160.36;160.64;toom-partie-1;5030;5037
+Les erreurs s’accumulent;160.64;164.32;toom-partie-1;5037;5337
+Arrêt · Deux régimes;164.32;165.84;toom-partie-1;5337;5337
+Deux régimes;165.84;168.4;toom-partie-1;5337;5401
+Au-dessus de la valeur critique;168.4;170.68;toom-partie-1;5401;5522
+Il n’y a pas de solution;170.68;172.4;toom-partie-1;5522;5565
+Arrêt · Il n’y a pas de solution;172.4;172.6;toom-partie-1;5565;5565
+Il n’y a pas de solution;172.6;177.48;toom-partie-1;5565;5687
+En dessous de la valeur critique;177.48;179.32;toom-partie-1;5687;5750
+Plus vous ajoutez de cellules;179.32;182.44;toom-partie-1;5750;5881
+Plus la durée de vie augmente;182.44;183.92;toom-partie-1;5881;6189
+La grille plus grande bascule plus tard;183.92;187.84;toom-partie-1;6189;6512

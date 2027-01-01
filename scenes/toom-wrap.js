@@ -80,8 +80,6 @@ export function drawToomWrap(ctx, frame) {
 
   const xLeft = cx(-1) - half - 76, xRight = cx(size) + half + 76;
   const yTop = cy(-1) - half - 45, yBottom = cy(size) + half + 45;
-  const xNorth = cx(2) - pitch / 2, xSouth = cx(5) + pitch / 2;
-  const yWest = cy(2) - pitch / 2, yEast = cy(5) + pitch / 2;
 
   ctx.save();
   const alpha = ctx.globalAlpha;
@@ -95,11 +93,11 @@ export function drawToomWrap(ctx, frame) {
     ctx.setLineDash([]);
     drawArrow(ctx, [
       [cx(2), cy(-1) - half], [cx(2), yTop], [xLeft, yTop], [xLeft, yBottom],
-      [xNorth, yBottom], [xNorth, cy(last)], [cx(2) - half + 15, cy(last)],
+      [cx(2), yBottom], [cx(2), cy(last) + half - 15],
     ], north, CYAN);
     drawArrow(ctx, [
       [cx(5), cy(size) + half], [cx(5), yBottom], [xRight, yBottom], [xRight, yTop],
-      [xSouth, yTop], [xSouth, cy(0)], [cx(5) + half - 15, cy(0)],
+      [cx(5), yTop], [cx(5), cy(0) - half + 15],
     ], south, GOLD);
   }
   if (horizontal > 0) {
@@ -112,11 +110,11 @@ export function drawToomWrap(ctx, frame) {
     ctx.setLineDash([]);
     drawArrow(ctx, [
       [cx(-1) - half, cy(2)], [xLeft, cy(2)], [xLeft, yTop], [xRight, yTop],
-      [xRight, yWest], [cx(last), yWest], [cx(last), cy(2) - half + 15],
+      [xRight, cy(2)], [cx(last) + half - 15, cy(2)],
     ], west, CYAN);
     drawArrow(ctx, [
       [cx(size) + half, cy(5)], [xRight, cy(5)], [xRight, yBottom], [xLeft, yBottom],
-      [xLeft, yEast], [cx(0), yEast], [cx(0), cy(5) + half - 15],
+      [xLeft, cy(5)], [cx(0) - half + 15, cy(5)],
     ], east, GOLD);
   }
   ctx.restore();

@@ -1,0 +1,95 @@
+{
+  "fps": 25,
+  "sequence_frames": 1137,
+  "audio": [
+    {
+      "source_in": 316,
+      "source_out": 761,
+      "start": 0
+    },
+    {
+      "source_in": 874,
+      "source_out": 1478,
+      "start": 445
+    },
+    {
+      "source_in": 1600,
+      "source_out": 1688,
+      "start": 1049
+    }
+  ],
+  "video": [
+    {
+      "start": 0,
+      "end": 293,
+      "source_in": 0,
+      "source_out": 310,
+      "label": "La machine de Turing",
+      "scene": "machine-turing",
+      "hold": false
+    },
+    {
+      "start": 293,
+      "end": 395,
+      "source_in": 45,
+      "source_out": 180,
+      "label": "Les automates cellulaires",
+      "scene": "automate-terminal",
+      "hold": false
+    },
+    {
+      "start": 395,
+      "end": 716,
+      "source_in": 0,
+      "source_out": 360,
+      "label": "L’architecture de von Neumann",
+      "scene": "architecture-von-neumann",
+      "hold": false
+    },
+    {
+      "start": 716,
+      "end": 834,
+      "source_in": 0,
+      "source_out": 160,
+      "label": "Des composants faillibles",
+      "scene": "composants-faillibles",
+      "hold": false
+    },
+    {
+      "start": 834,
+      "end": 1026,
+      "source_in": 160,
+      "source_out": 382,
+      "label": "Des composants faillibles",
+      "scene": "composants-faillibles",
+      "hold": false
+    },
+    {
+      "start": 1026,
+      "end": 1045,
+      "source_in": 382,
+      "source_out": 382,
+      "label": "Arrêt · Des composants faillibles",
+      "scene": "composants-faillibles",
+      "hold": true
+    },
+    {
+      "start": 1045,
+      "end": 1100,
+      "source_in": 382,
+      "source_out": 437,
+      "label": "Des composants faillibles",
+      "scene": "composants-faillibles",
+      "hold": false
+    },
+    {
+      "start": 1100,
+      "end": 1137,
+      "source_in": 437,
+      "source_out": 482,
+      "label": "Des composants faillibles",
+      "scene": "composants-faillibles",
+      "hold": false
+    }
+  ]
+}

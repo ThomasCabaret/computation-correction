@@ -2,6 +2,7 @@ import argparse
 import json
 import subprocess
 from pathlib import Path
+from urllib.parse import unquote
 from xml.etree import ElementTree as xml
 
 root = Path(__file__).resolve().parents[1]
@@ -24,7 +25,8 @@ fps = timeline["fps"]
 start = video[0]["start"]
 end = video[-1]["end"]
 duration = end - start
-media_path = output_directory / "Toom-cale-25ips.mp4"
+archive = xml.parse(xml_archive)
+media_path = output_directory / archive.findtext("./sequence/media/video/track/clipitem/file/name")
 
 # This is the same frame selection as the approved review preview, at full resolution.
 def make_media():
@@ -61,10 +63,8 @@ def make_media():
 
 
 def build_xml():
-    document = xml.parse(xml_archive)
+    document = archive
     sequence = document.getroot().find("sequence")
-    sequence.find("name").text = "0168 – Toom · montage conforme à l’aperçu"
-    sequence.set("id", "sequence-toom-conformee")
     clips = sequence.findall("media/video/track/clipitem")
     for index, (clip, item) in enumerate(zip(clips, video, strict=True), 1):
         bounds = [int(clip.findtext(field)) for field in ("start", "end", "in", "out")]
@@ -73,7 +73,7 @@ def build_xml():
     if sequence.findall(".//effect[effectid='timeremap']"):
         raise ValueError("Le montage conforme doit rester à vitesse native.")
     for file in document.findall(".//file/pathurl"):
-        filename = file.text.rsplit("/", 1)[-1]
+        filename = unquote(file.text.rsplit("/", 1)[-1])
         source = media_path if filename == media_path.name else project / "media" / "clean" / filename
         file.text = source.as_uri().replace("file:///", "file://localhost/")
     xml.indent(document, space="  ")

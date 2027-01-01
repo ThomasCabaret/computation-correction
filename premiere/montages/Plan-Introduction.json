@@ -1,0 +1,37 @@
+{
+  "voix": "premiere/01 – Introduction.xml",
+  "nom": "01 – Introduction · montage",
+  "sortie": "output/montage/introduction",
+  "xml": "Introduction-Montage-Premiere.xml",
+  "media": "Introduction-25ips.mp4",
+  "plans": [
+    {
+      "nom": "La machine de Turing",
+      "scene": "machine-turing",
+      "style": "retro-80",
+      "dossier": "sources/turing",
+      "points": [["debut", 0], [24.36, 12.4]]
+    },
+    {
+      "nom": "Les automates cellulaires",
+      "scene": "automate-terminal",
+      "style": "monitoring",
+      "dossier": "sources/automates",
+      "points": [[24.36, 1.8], [28.44, 7.2]]
+    },
+    {
+      "nom": "L’architecture de von Neumann",
+      "scene": "architecture-von-neumann",
+      "style": "plan-technique",
+      "dossier": "sources/von-neumann",
+      "points": [[28.44, 0], [45.8, 14.4]]
+    },
+    {
+      "nom": "Des composants faillibles",
+      "scene": "composants-faillibles",
+      "style": "circuit-graphite",
+      "dossier": "sources/carte",
+      "points": [[45.8, 0], [50.52, 6.4], [58.20, 15.28], [66.04, 17.48], ["fin", 19.28]]
+    }
+  ]
+}
