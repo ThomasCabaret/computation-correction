@@ -1,0 +1,52 @@
+{
+  "voix": "premiere/07 – Soldats en marche.xml",
+  "nom": "07 – Soldats en marche · montage",
+  "sortie": "output/montage/soldats-en-marche",
+  "xml": "Soldats-en-marche-Montage-Premiere.xml",
+  "media": "Soldats-en-marche-25ips.mp4",
+  "plans": [
+    {
+      "nom": "Rappel · l’automate synchrone de Du bit au volume",
+      "scene": "du-bit-au-volume",
+      "dossier": "../du-bit-au-volume/sources/volume",
+      "points": [
+        ["debut", 7.3, "Rappel · le calcul génération par génération"],
+        [286.5, 10, "Rappel · reprendre l’automate cellulaire initial"],
+        [289.08, 14.5]
+      ]
+    },
+    {
+      "nom": "La transformation des soldats en marche",
+      "scene": "asynchrone-2d",
+      "dossier": "sources/asynchrone",
+      "points": [
+        [289.08, 4.2, "Transformer l’automate synchrone"],
+        [296.68, 7.9, "Mettre à jour sans coordination globale"],
+        [305.56, 10, "La transformation des soldats en marche"],
+        [311.07, 11.7, "Passer à l’automate modifié"],
+        [314.27, 13.2, "L’état courant est mémorisé"],
+        [316.63, 14.7, "Ajouter l’état précédent"],
+        [318.37, 17.4, "Ajouter le compteur modulo 3"],
+        [330.08, 19, "L’horloge ne garde que trois dates"],
+        [333.89, 20.2, "Revenir à la date 0"],
+        [340.56, 22.3, "Comparer les dates entre voisins"],
+        [346.24, 26.5, "Une cellule se réveille"],
+        [351.44, 32, "Des réveils aléatoires"],
+        [357.24, 37.5, "Mettre en évidence le voisin en retard"],
+        [358.96, 38.3, "Lire la date précédente"],
+        [362.02, 39, "La cellule ne se met pas à jour"],
+        [370.76, 44, "Un autre réveil peut avancer"],
+        [372.9, 46.5, "Repérer les états du voisin en avance"],
+        [375.28, 47.6, "Le voisin a déjà avancé"],
+        [380.16, 48, "Lire l’état précédent mémorisé"],
+        [387.08, 56.3, "Retour à l’automate complet"],
+        [388.35, 60, "Le front avance de manière irrégulière"],
+        [391.27, 64.9, "Tous les sites ne progressent pas au même rythme"],
+        [393.33, 68.8, "Des cellules retardent tout un secteur"],
+        [396.17, 74, "Le secteur se remet à avancer"],
+        [402.28, 79, "Les lignes complètes reproduisent le calcul synchrone"],
+        ["fin", 88]
+      ]
+    }
+  ]
+}

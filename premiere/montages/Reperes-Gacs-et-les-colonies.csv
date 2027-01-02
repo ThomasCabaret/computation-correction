@@ -1,0 +1,74 @@
+﻿Plan;Début montage (s);Fin montage (s);Scène;Image entrée;Image sortie
+Insert · portrait de Péter Gács et article de 1986;0.0;5.36;;;
+Rappel · la construction à base de mémoires de Toom;5.36;6.88;du-bit-au-volume;2450;2488
+Arrêt · Rappel · la construction à base de mémoires de Toom;6.88;6.96;du-bit-au-volume;2488;2488
+Rappel · la construction à base de mémoires de Toom;6.96;8.44;du-bit-au-volume;2488;2525
+Rappel · le volume autocorrecteur en fonctionnement;8.44;11.6;du-bit-au-volume;2525;2604
+Les règles usuelles d’un automate cellulaire;11.6;11.72;automate-programmable;0;3
+Arrêt · Les règles usuelles d’un automate cellulaire;11.72;12.16;automate-programmable;3;3
+Les règles usuelles d’un automate cellulaire;12.16;13.64;automate-programmable;3;40
+Un automate à une dimension;13.64;13.84;automate-programmable;40;45
+Arrêt · Un automate à une dimension;13.84;14.4;automate-programmable;45;45
+Un automate à une dimension;14.4;16.4;automate-programmable;45;95
+Un nombre fini d’états par cellule;16.4;16.56;automate-programmable;95;99
+Arrêt · Un nombre fini d’états par cellule;16.56;19.32;automate-programmable;99;99
+Un nombre fini d’états par cellule;19.32;20.56;automate-programmable;99;130
+Les états du voisinage déterminent la génération suivante;20.56;20.72;automate-programmable;130;134
+Arrêt · Les états du voisinage déterminent la génération suivante;20.72;22.76;automate-programmable;134;134
+Les états du voisinage déterminent la génération suivante;22.76;23.2;automate-programmable;134;145
+L’automate de Gács;23.2;23.48;automate-programmable;145;152
+Arrêt · L’automate de Gács;23.48;24.16;automate-programmable;152;152
+L’automate de Gács;24.16;24.88;automate-programmable;152;170
+Bien davantage que deux états;24.88;25.12;automate-programmable;170;176
+Arrêt · Bien davantage que deux états;25.12;25.52;automate-programmable;176;176
+Bien davantage que deux états;25.52;28.4;automate-programmable;176;248
+Un grand nombre de règles de transition;28.4;29.32;automate-programmable;248;271
+Arrêt · Un grand nombre de règles de transition;29.32;30.76;automate-programmable;271;271
+Un grand nombre de règles de transition;30.76;30.92;automate-programmable;271;275
+La possibilité de programmer l’automate;30.92;34.84;automate-programmable;275;373
+Arrêt · La possibilité de programmer l’automate;34.84;37.04;automate-programmable;373;373
+La possibilité de programmer l’automate;37.04;37.52;automate-programmable;373;385
+Changer le contenu de la bande initiale;37.52;41.56;automate-programmable;385;518
+Encoder un autre automate sur la bande;41.56;47.16;automate-programmable;518;663
+L’automate à émuler et sa configuration sont encodés;47.16;49.12;automate-programmable;663;793
+La bande programmée passe au calcul;49.12;52.04;automate-programmable;793;1000
+Dézoomer en espace et en temps;52.04;57.6;automate-programmable;1000;1550
+Lire les états de l’automate cible;57.6;60.24;automate-programmable;1550;1675
+Reconnaître les transitions de l’automate émulé;60.24;62.8;automate-programmable;1675;1745
+Insert · renvoi vers l’épisode sur les réplicateurs;62.8;74.48;;;
+Reprendre l’exemple de la règle 90;74.48;76.52;automate-programmable;1745;1796
+Arrêt · Reprendre l’exemple de la règle 90;76.52;78.72;automate-programmable;1796;1796
+Reprendre l’exemple de la règle 90;78.72;79.6;automate-programmable;1796;1818
+Le programme peut décrire un autre automate 1D;79.6;80.8;automate-programmable;1818;1848
+Arrêt · Le programme peut décrire un autre automate 1D;80.8;85.44;automate-programmable;1848;1848
+Le programme peut décrire un autre automate 1D;85.44;86.64;automate-programmable;1848;1878
+Reprogrammer la bande;86.64;86.68;automate-programmable;1878;1879
+Arrêt · Reprogrammer la bande;86.68;91.6;automate-programmable;1879;1879
+Reprogrammer la bande;91.6;92.44;automate-programmable;1879;1900
+Encoder l’automate de Gács lui-même;92.44;93.92;automate-programmable;1900;2175
+Démarrer l’émulation imbriquée;93.92;96.96;automate-programmable;2175;2425
+Lire l’automate de Gács à l’échelle suivante;96.96;99.68;automate-programmable;2425;2675
+Monter encore d’une échelle;99.68;101.28;automate-programmable;2675;2925
+Dernier dézoom vers l’automate cible;101.28;103.84;automate-programmable;2925;3175
+Retrouver la règle 90;103.84;105.64;automate-programmable;3175;3238
+Que gagne-t-on avec les émulations imbriquées ?;105.64;106.04;automate-programmable;3238;3248
+Arrêt · Que gagne-t-on avec les émulations imbriquées ?;106.04;108.52;automate-programmable;3248;3248
+Que gagne-t-on avec les émulations imbriquées ?;108.52;109.6;automate-programmable;3248;3275
+Comparer la fiabilité des deux échelles;109.6;117.76;automate-programmable;3275;3510
+La version simulée et la version de base;117.76;119.64;automate-programmable;3510;3557
+Arrêt · La version simulée et la version de base;119.64;123.24;automate-programmable;3557;3557
+La version simulée et la version de base;123.24;123.88;automate-programmable;3557;3573
+Les générations microscopiques;123.88;123.92;automate-programmable;3573;3574
+Arrêt · Les générations microscopiques;123.92;127.44;automate-programmable;3574;3574
+Les générations microscopiques;127.44;127.52;automate-programmable;3574;3576
+Arrêt · Comparer une cellule et le bloc qui l’émule;127.52;132.28;automate-programmable;3576;3576
+Comparer une cellule et le bloc qui l’émule;132.28;132.84;automate-programmable;3576;3590
+Arrêt · Comparer les taux d’erreur;132.84;133.8;automate-programmable;3590;3590
+Comparer les taux d’erreur;133.8;134.56;automate-programmable;3590;3609
+Le taux d’erreur plus faible du bloc;134.56;136.08;automate-programmable;3609;3647
+Arrêt · Le taux d’erreur plus faible du bloc;136.08;136.44;automate-programmable;3647;3647
+Le taux d’erreur plus faible du bloc;136.44;138.56;automate-programmable;3647;3700
+Choisir la fiabilité d’un calcul donné;138.56;141.92;automate-programmable;3700;3804
+Choisir le nombre de couches;141.92;144.96;automate-programmable;3804;3943
+Atteindre l’automate cible;144.96;148.32;automate-programmable;3943;4088
+L’automate émulé au bout des couches;148.32;149.28;automate-programmable;4088;4150

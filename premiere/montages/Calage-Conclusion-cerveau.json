@@ -1,0 +1,221 @@
+{
+  "fps": 25,
+  "sequence_frames": 1630,
+  "audio": [
+    {
+      "source_in": 249,
+      "source_out": 550,
+      "start": 0
+    },
+    {
+      "source_in": 575,
+      "source_out": 747,
+      "start": 301
+    },
+    {
+      "source_in": 867,
+      "source_out": 2024,
+      "start": 473
+    }
+  ],
+  "video": [
+    {
+      "start": 0,
+      "end": 93,
+      "source_in": 2225,
+      "source_out": 2360,
+      "label": "Rappel · le circuit de von Neumann en fonctionnement",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 93,
+      "end": 301,
+      "source_in": null,
+      "source_out": null,
+      "label": "Insert · la portée théorique du résultat de Gács",
+      "scene": null,
+      "hold": false
+    },
+    {
+      "start": 301,
+      "end": 393,
+      "source_in": 154,
+      "source_out": 246,
+      "label": "Rappel · les nombreux états de l’automate",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 393,
+      "end": 558,
+      "source_in": 2540,
+      "source_out": 2960,
+      "label": "Rappel · le coût en temps des émulations imbriquées",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 558,
+      "end": 619,
+      "source_in": 0,
+      "source_out": 0,
+      "label": "Arrêt · Une structure physique familière",
+      "scene": "cerveau",
+      "hold": true
+    },
+    {
+      "start": 619,
+      "end": 689,
+      "source_in": 0,
+      "source_out": 70,
+      "label": "Une structure physique familière",
+      "scene": "cerveau",
+      "hold": false
+    },
+    {
+      "start": 689,
+      "end": 715,
+      "source_in": 70,
+      "source_out": 70,
+      "label": "Arrêt · Un réseau à identifier",
+      "scene": "cerveau",
+      "hold": true
+    },
+    {
+      "start": 715,
+      "end": 748,
+      "source_in": 70,
+      "source_out": 103,
+      "label": "Un réseau à identifier",
+      "scene": "cerveau",
+      "hold": false
+    },
+    {
+      "start": 748,
+      "end": 854,
+      "source_in": 103,
+      "source_out": 218,
+      "label": "Les composants faillibles",
+      "scene": "cerveau",
+      "hold": false
+    },
+    {
+      "start": 854,
+      "end": 902,
+      "source_in": 218,
+      "source_out": 330,
+      "label": "Les perturbations extérieures",
+      "scene": "cerveau",
+      "hold": false
+    },
+    {
+      "start": 902,
+      "end": 1003,
+      "source_in": 330,
+      "source_out": 448,
+      "label": "L’absence d’horloge globale",
+      "scene": "cerveau",
+      "hold": false
+    },
+    {
+      "start": 1003,
+      "end": 1080,
+      "source_in": 448,
+      "source_out": 630,
+      "label": "La fiabilité du calcul d’ensemble",
+      "scene": "cerveau",
+      "hold": false
+    },
+    {
+      "start": 1080,
+      "end": 1116,
+      "source_in": 630,
+      "source_out": 740,
+      "label": "Révéler la silhouette",
+      "scene": "cerveau",
+      "hold": false
+    },
+    {
+      "start": 1116,
+      "end": 1142,
+      "source_in": 740,
+      "source_out": 846,
+      "label": "Le cerveau",
+      "scene": "cerveau",
+      "hold": false
+    },
+    {
+      "start": 1142,
+      "end": 1357,
+      "source_in": 846,
+      "source_out": 846,
+      "label": "Arrêt · La structure du cerveau",
+      "scene": "cerveau",
+      "hold": true
+    },
+    {
+      "start": 1357,
+      "end": 1378,
+      "source_in": 846,
+      "source_out": 867,
+      "label": "La structure du cerveau",
+      "scene": "cerveau",
+      "hold": false
+    },
+    {
+      "start": 1378,
+      "end": 1512,
+      "source_in": 867,
+      "source_out": 867,
+      "label": "Arrêt · La réalisation physique elle-même",
+      "scene": "cerveau",
+      "hold": true
+    },
+    {
+      "start": 1512,
+      "end": 1530,
+      "source_in": 867,
+      "source_out": 885,
+      "label": "La réalisation physique elle-même",
+      "scene": "cerveau",
+      "hold": false
+    },
+    {
+      "start": 1530,
+      "end": 1556,
+      "source_in": 885,
+      "source_out": 885,
+      "label": "Arrêt · L’objet fonctionnel",
+      "scene": "cerveau",
+      "hold": true
+    },
+    {
+      "start": 1556,
+      "end": 1579,
+      "source_in": 885,
+      "source_out": 908,
+      "label": "L’objet fonctionnel",
+      "scene": "cerveau",
+      "hold": false
+    },
+    {
+      "start": 1579,
+      "end": 1616,
+      "source_in": 908,
+      "source_out": 980,
+      "label": "Le cerveau s’illumine",
+      "scene": "cerveau",
+      "hold": false
+    },
+    {
+      "start": 1616,
+      "end": 1630,
+      "source_in": 980,
+      "source_out": 1003,
+      "label": "Éclat final",
+      "scene": "cerveau",
+      "hold": false
+    }
+  ]
+}

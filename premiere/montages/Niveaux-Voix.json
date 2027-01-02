@@ -1,0 +1,66 @@
+[
+  {
+    "wav": "TASCAM_0168-esv2-25p-bg-50p-music-5p.wav",
+    "avant": {
+      "lufs": -20.9,
+      "range_lu": 5.1,
+      "true_peak_db": -3.9
+    },
+    "apres": {
+      "lufs": -16.0,
+      "range_lu": 3.9,
+      "true_peak_db": -3.1
+    },
+    "gain_median_db": 5.3,
+    "over_limiter_threshold_percent": 0.0443,
+    "frames": 16072202
+  },
+  {
+    "wav": "TASCAM_0169-esv2-25p-bg-50p-music-5p.wav",
+    "avant": {
+      "lufs": -21.0,
+      "range_lu": 4.6,
+      "true_peak_db": -3.2
+    },
+    "apres": {
+      "lufs": -16.3,
+      "range_lu": 3.2,
+      "true_peak_db": -3.1
+    },
+    "gain_median_db": 5.12,
+    "over_limiter_threshold_percent": 0.037,
+    "frames": 18296582
+  },
+  {
+    "wav": "TASCAM_0170-esv2-25p-bg-50p-music-5p.wav",
+    "avant": {
+      "lufs": -21.4,
+      "range_lu": 5.2,
+      "true_peak_db": -3.1
+    },
+    "apres": {
+      "lufs": -16.1,
+      "range_lu": 4.0,
+      "true_peak_db": -3.1
+    },
+    "gain_median_db": 5.72,
+    "over_limiter_threshold_percent": 0.0468,
+    "frames": 19999346
+  },
+  {
+    "wav": "TASCAM_0171-esv2-25p-bg-50p-music-5p.wav",
+    "avant": {
+      "lufs": -21.2,
+      "range_lu": 4.3,
+      "true_peak_db": -3.5
+    },
+    "apres": {
+      "lufs": -16.1,
+      "range_lu": 3.1,
+      "true_peak_db": -3.2
+    },
+    "gain_median_db": 5.65,
+    "over_limiter_threshold_percent": 0.0934,
+    "frames": 4179174
+  }
+]

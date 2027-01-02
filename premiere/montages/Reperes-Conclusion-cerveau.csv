@@ -1,0 +1,23 @@
+﻿Plan;Début montage (s);Fin montage (s);Scène;Image entrée;Image sortie
+Rappel · le circuit de von Neumann en fonctionnement;0.0;3.72;von-neumann;2225;2360
+Insert · la portée théorique du résultat de Gács;3.72;12.04;;;
+Rappel · les nombreux états de l’automate;12.04;15.72;automate-programmable;154;246
+Rappel · le coût en temps des émulations imbriquées;15.72;22.32;automate-programmable;2540;2960
+Arrêt · Une structure physique familière;22.32;24.76;cerveau;0;0
+Une structure physique familière;24.76;27.56;cerveau;0;70
+Arrêt · Un réseau à identifier;27.56;28.6;cerveau;70;70
+Un réseau à identifier;28.6;29.92;cerveau;70;103
+Les composants faillibles;29.92;34.16;cerveau;103;218
+Les perturbations extérieures;34.16;36.08;cerveau;218;330
+L’absence d’horloge globale;36.08;40.12;cerveau;330;448
+La fiabilité du calcul d’ensemble;40.12;43.2;cerveau;448;630
+Révéler la silhouette;43.2;44.64;cerveau;630;740
+Le cerveau;44.64;45.68;cerveau;740;846
+Arrêt · La structure du cerveau;45.68;54.28;cerveau;846;846
+La structure du cerveau;54.28;55.12;cerveau;846;867
+Arrêt · La réalisation physique elle-même;55.12;60.48;cerveau;867;867
+La réalisation physique elle-même;60.48;61.2;cerveau;867;885
+Arrêt · L’objet fonctionnel;61.2;62.24;cerveau;885;885
+L’objet fonctionnel;62.24;63.16;cerveau;885;908
+Le cerveau s’illumine;63.16;64.64;cerveau;908;980
+Éclat final;64.64;65.2;cerveau;980;1003

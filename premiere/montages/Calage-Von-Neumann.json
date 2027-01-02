@@ -1,0 +1,548 @@
+{
+  "fps": 25,
+  "sequence_frames": 3139,
+  "audio": [
+    {
+      "source_in": 5680,
+      "source_out": 6049,
+      "start": 0
+    },
+    {
+      "source_in": 6101,
+      "source_out": 6265,
+      "start": 369
+    },
+    {
+      "source_in": 6284,
+      "source_out": 6444,
+      "start": 533
+    },
+    {
+      "source_in": 6648,
+      "source_out": 8081,
+      "start": 693
+    },
+    {
+      "source_in": 8095,
+      "source_out": 8369,
+      "start": 2126
+    },
+    {
+      "source_in": 8451,
+      "source_out": 8569,
+      "start": 2400
+    },
+    {
+      "source_in": 8645,
+      "source_out": 8780,
+      "start": 2518
+    },
+    {
+      "source_in": 8861,
+      "source_out": 9119,
+      "start": 2653
+    },
+    {
+      "source_in": 9200,
+      "source_out": 9428,
+      "start": 2911
+    }
+  ],
+  "video": [
+    {
+      "start": 0,
+      "end": 55,
+      "source_in": 0,
+      "source_out": 75,
+      "label": "Vue du circuit",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 55,
+      "end": 276,
+      "source_in": 75,
+      "source_out": 296,
+      "label": "L’information entre à gauche",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 276,
+      "end": 322,
+      "source_in": 296,
+      "source_out": 296,
+      "label": "Arrêt · L’information entre à gauche",
+      "scene": "von-neumann",
+      "hold": true
+    },
+    {
+      "start": 322,
+      "end": 336,
+      "source_in": 296,
+      "source_out": 310,
+      "label": "L’information entre à gauche",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 336,
+      "end": 369,
+      "source_in": 310,
+      "source_out": 350,
+      "label": "Le résultat arrive à droite",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 369,
+      "end": 394,
+      "source_in": 350,
+      "source_out": 375,
+      "label": "Comment fiabiliser le circuit",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 394,
+      "end": 631,
+      "source_in": 375,
+      "source_out": 375,
+      "label": "Arrêt · Comment fiabiliser le circuit",
+      "scene": "von-neumann",
+      "hold": true
+    },
+    {
+      "start": 631,
+      "end": 656,
+      "source_in": 375,
+      "source_out": 400,
+      "label": "Comment fiabiliser le circuit",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 656,
+      "end": 743,
+      "source_in": 400,
+      "source_out": 500,
+      "label": "La construction de von Neumann",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 743,
+      "end": 806,
+      "source_in": 500,
+      "source_out": 600,
+      "label": "Dupliquer le circuit",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 806,
+      "end": 818,
+      "source_in": 600,
+      "source_out": 612,
+      "label": "Le millefeuille de copies",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 818,
+      "end": 829,
+      "source_in": 612,
+      "source_out": 612,
+      "label": "Arrêt · Le millefeuille de copies",
+      "scene": "von-neumann",
+      "hold": true
+    },
+    {
+      "start": 829,
+      "end": 942,
+      "source_in": 612,
+      "source_out": 725,
+      "label": "Le millefeuille de copies",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 942,
+      "end": 959,
+      "source_in": 725,
+      "source_out": 742,
+      "label": "Un faisceau représente un bit",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 959,
+      "end": 1054,
+      "source_in": 742,
+      "source_out": 742,
+      "label": "Arrêt · Un faisceau représente un bit",
+      "scene": "von-neumann",
+      "hold": true
+    },
+    {
+      "start": 1054,
+      "end": 1087,
+      "source_in": 742,
+      "source_out": 775,
+      "label": "Un faisceau représente un bit",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 1087,
+      "end": 1181,
+      "source_in": 775,
+      "source_out": 975,
+      "label": "La valeur majoritaire du faisceau",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 1181,
+      "end": 1241,
+      "source_in": 975,
+      "source_out": 975,
+      "label": "Arrêt · Ajouter les couches de correction",
+      "scene": "von-neumann",
+      "hold": true
+    },
+    {
+      "start": 1241,
+      "end": 1279,
+      "source_in": 975,
+      "source_out": 1013,
+      "label": "Ajouter les couches de correction",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 1279,
+      "end": 1284,
+      "source_in": 1013,
+      "source_out": 1013,
+      "label": "Arrêt · Insérer une couche après le calcul",
+      "scene": "von-neumann",
+      "hold": true
+    },
+    {
+      "start": 1284,
+      "end": 1391,
+      "source_in": 1013,
+      "source_out": 1120,
+      "label": "Insérer une couche après le calcul",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 1391,
+      "end": 1421,
+      "source_in": 1120,
+      "source_out": 1150,
+      "label": "Les portes de correction sont faillibles",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 1421,
+      "end": 1464,
+      "source_in": 1150,
+      "source_out": 1150,
+      "label": "Arrêt · Les portes de correction sont faillibles",
+      "scene": "von-neumann",
+      "hold": true
+    },
+    {
+      "start": 1464,
+      "end": 1489,
+      "source_in": 1150,
+      "source_out": 1175,
+      "label": "Les portes de correction sont faillibles",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 1489,
+      "end": 1545,
+      "source_in": 1175,
+      "source_out": 1175,
+      "label": "Arrêt · Zoom sur un faisceau",
+      "scene": "von-neumann",
+      "hold": true
+    },
+    {
+      "start": 1545,
+      "end": 1620,
+      "source_in": 1175,
+      "source_out": 1250,
+      "label": "Zoom sur un faisceau",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 1620,
+      "end": 1677,
+      "source_in": 1250,
+      "source_out": 1365,
+      "label": "Les portes vertes brassent les copies",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 1677,
+      "end": 1682,
+      "source_in": 1365,
+      "source_out": 1370,
+      "label": "Les trois entrées du vote",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 1682,
+      "end": 1688,
+      "source_in": 1370,
+      "source_out": 1370,
+      "label": "Arrêt · Les trois entrées du vote",
+      "scene": "von-neumann",
+      "hold": true
+    },
+    {
+      "start": 1688,
+      "end": 1768,
+      "source_in": 1370,
+      "source_out": 1450,
+      "label": "Les trois entrées du vote",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 1768,
+      "end": 1848,
+      "source_in": 1450,
+      "source_out": 1550,
+      "label": "La porte produit la valeur majoritaire",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 1848,
+      "end": 1860,
+      "source_in": 1550,
+      "source_out": 1562,
+      "label": "Comparer la topologie des connexions",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 1860,
+      "end": 1913,
+      "source_in": 1562,
+      "source_out": 1562,
+      "label": "Arrêt · Comparer la topologie des connexions",
+      "scene": "von-neumann",
+      "hold": true
+    },
+    {
+      "start": 1913,
+      "end": 1926,
+      "source_in": 1562,
+      "source_out": 1575,
+      "label": "Comparer la topologie des connexions",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 1926,
+      "end": 2068,
+      "source_in": 1575,
+      "source_out": 1717,
+      "label": "Les voisinages dans Toom",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 2068,
+      "end": 2122,
+      "source_in": 1717,
+      "source_out": 1717,
+      "label": "Arrêt · Les voisinages dans Toom",
+      "scene": "von-neumann",
+      "hold": true
+    },
+    {
+      "start": 2122,
+      "end": 2130,
+      "source_in": 1717,
+      "source_out": 1725,
+      "label": "Les voisinages dans Toom",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 2130,
+      "end": 2172,
+      "source_in": 1725,
+      "source_out": 1767,
+      "label": "Les connexions dans le faisceau",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 2172,
+      "end": 2259,
+      "source_in": 1767,
+      "source_out": 1767,
+      "label": "Arrêt · Les connexions dans le faisceau",
+      "scene": "von-neumann",
+      "hold": true
+    },
+    {
+      "start": 2259,
+      "end": 2312,
+      "source_in": 1767,
+      "source_out": 1820,
+      "label": "Les connexions dans le faisceau",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 2312,
+      "end": 2386,
+      "source_in": 1820,
+      "source_out": 1894,
+      "label": "Les trois brins peuvent être éloignés",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 2386,
+      "end": 2401,
+      "source_in": 1894,
+      "source_out": 1894,
+      "label": "Arrêt · Les trois brins peuvent être éloignés",
+      "scene": "von-neumann",
+      "hold": true
+    },
+    {
+      "start": 2401,
+      "end": 2432,
+      "source_in": 1894,
+      "source_out": 1925,
+      "label": "Les trois brins peuvent être éloignés",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 2432,
+      "end": 2476,
+      "source_in": 1925,
+      "source_out": 2075,
+      "label": "Retour au circuit complet",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 2476,
+      "end": 2534,
+      "source_in": 2075,
+      "source_out": 2143,
+      "label": "Les couches de calcul",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 2534,
+      "end": 2593,
+      "source_in": 2143,
+      "source_out": 2225,
+      "label": "Les couches de brassage et de correction",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 2593,
+      "end": 2653,
+      "source_in": 2225,
+      "source_out": 2725,
+      "label": "Le circuit fonctionne avec des portes faillibles",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 2653,
+      "end": 2787,
+      "source_in": 2725,
+      "source_out": 3075,
+      "label": "Les deux régimes",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 2787,
+      "end": 2886,
+      "source_in": 3075,
+      "source_out": 3190,
+      "label": "Le seuil critique",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 2886,
+      "end": 2912,
+      "source_in": 3190,
+      "source_out": 3240,
+      "label": "Au-dessus du seuil",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 2912,
+      "end": 2940,
+      "source_in": 3240,
+      "source_out": 3268,
+      "label": "Sous le seuil",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 2940,
+      "end": 2942,
+      "source_in": 3268,
+      "source_out": 3268,
+      "label": "Arrêt · Sous le seuil",
+      "scene": "von-neumann",
+      "hold": true
+    },
+    {
+      "start": 2942,
+      "end": 2984,
+      "source_in": 3268,
+      "source_out": 3310,
+      "label": "Sous le seuil",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 2984,
+      "end": 3043,
+      "source_in": 3310,
+      "source_out": 3420,
+      "label": "Ajouter des épaisseurs de redondance",
+      "scene": "von-neumann",
+      "hold": false
+    },
+    {
+      "start": 3043,
+      "end": 3139,
+      "source_in": 3420,
+      "source_out": 3525,
+      "label": "La probabilité de réussite augmente",
+      "scene": "von-neumann",
+      "hold": false
+    }
+  ]
+}

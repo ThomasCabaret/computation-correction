@@ -1,0 +1,535 @@
+{
+  "fps": 25,
+  "sequence_frames": 2114,
+  "audio": [
+    {
+      "source_in": 7055,
+      "source_out": 7311,
+      "start": 0
+    },
+    {
+      "source_in": 7417,
+      "source_out": 7522,
+      "start": 256
+    },
+    {
+      "source_in": 7639,
+      "source_out": 8032,
+      "start": 361
+    },
+    {
+      "source_in": 8252,
+      "source_out": 8623,
+      "start": 754
+    },
+    {
+      "source_in": 8656,
+      "source_out": 8836,
+      "start": 1125
+    },
+    {
+      "source_in": 8931,
+      "source_out": 9110,
+      "start": 1305
+    },
+    {
+      "source_in": 9269,
+      "source_out": 9431,
+      "start": 1484
+    },
+    {
+      "source_in": 9504,
+      "source_out": 9572,
+      "start": 1646
+    },
+    {
+      "source_in": 9677,
+      "source_out": 9944,
+      "start": 1714
+    },
+    {
+      "source_in": 10040,
+      "source_out": 10173,
+      "start": 1981
+    }
+  ],
+  "video": [
+    {
+      "start": 0,
+      "end": 9,
+      "source_in": 183,
+      "source_out": 192,
+      "label": "Rappel · le calcul génération par génération",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 9,
+      "end": 49,
+      "source_in": 192,
+      "source_out": 192,
+      "label": "Arrêt · Rappel · le calcul génération par génération",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 49,
+      "end": 107,
+      "source_in": 192,
+      "source_out": 250,
+      "label": "Rappel · le calcul génération par génération",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 107,
+      "end": 172,
+      "source_in": 250,
+      "source_out": 363,
+      "label": "Rappel · reprendre l’automate cellulaire initial",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 172,
+      "end": 256,
+      "source_in": 105,
+      "source_out": 198,
+      "label": "Transformer l’automate synchrone",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 256,
+      "end": 270,
+      "source_in": 198,
+      "source_out": 212,
+      "label": "Mettre à jour sans coordination globale",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 270,
+      "end": 323,
+      "source_in": 212,
+      "source_out": 212,
+      "label": "Arrêt · Mettre à jour sans coordination globale",
+      "scene": "asynchrone-2d",
+      "hold": true
+    },
+    {
+      "start": 323,
+      "end": 361,
+      "source_in": 212,
+      "source_out": 250,
+      "label": "Mettre à jour sans coordination globale",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 361,
+      "end": 394,
+      "source_in": 250,
+      "source_out": 283,
+      "label": "La transformation des soldats en marche",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 394,
+      "end": 489,
+      "source_in": 283,
+      "source_out": 283,
+      "label": "Arrêt · La transformation des soldats en marche",
+      "scene": "asynchrone-2d",
+      "hold": true
+    },
+    {
+      "start": 489,
+      "end": 499,
+      "source_in": 283,
+      "source_out": 293,
+      "label": "La transformation des soldats en marche",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 499,
+      "end": 528,
+      "source_in": 293,
+      "source_out": 322,
+      "label": "Passer à l’automate modifié",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 528,
+      "end": 571,
+      "source_in": 322,
+      "source_out": 322,
+      "label": "Arrêt · Passer à l’automate modifié",
+      "scene": "asynchrone-2d",
+      "hold": true
+    },
+    {
+      "start": 571,
+      "end": 579,
+      "source_in": 322,
+      "source_out": 330,
+      "label": "Passer à l’automate modifié",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 579,
+      "end": 598,
+      "source_in": 330,
+      "source_out": 349,
+      "label": "L’état courant est mémorisé",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 598,
+      "end": 619,
+      "source_in": 349,
+      "source_out": 349,
+      "label": "Arrêt · L’état courant est mémorisé",
+      "scene": "asynchrone-2d",
+      "hold": true
+    },
+    {
+      "start": 619,
+      "end": 638,
+      "source_in": 349,
+      "source_out": 368,
+      "label": "L’état courant est mémorisé",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 638,
+      "end": 681,
+      "source_in": 368,
+      "source_out": 435,
+      "label": "Ajouter l’état précédent",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 681,
+      "end": 709,
+      "source_in": 435,
+      "source_out": 463,
+      "label": "Ajouter le compteur modulo 3",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 709,
+      "end": 742,
+      "source_in": 463,
+      "source_out": 463,
+      "label": "Arrêt · Ajouter le compteur modulo 3",
+      "scene": "asynchrone-2d",
+      "hold": true
+    },
+    {
+      "start": 742,
+      "end": 754,
+      "source_in": 463,
+      "source_out": 475,
+      "label": "Ajouter le compteur modulo 3",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 754,
+      "end": 769,
+      "source_in": 475,
+      "source_out": 490,
+      "label": "L’horloge ne garde que trois dates",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 769,
+      "end": 834,
+      "source_in": 490,
+      "source_out": 490,
+      "label": "Arrêt · L’horloge ne garde que trois dates",
+      "scene": "asynchrone-2d",
+      "hold": true
+    },
+    {
+      "start": 834,
+      "end": 849,
+      "source_in": 490,
+      "source_out": 505,
+      "label": "L’horloge ne garde que trois dates",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 849,
+      "end": 875,
+      "source_in": 505,
+      "source_out": 531,
+      "label": "Revenir à la date 0",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 875,
+      "end": 989,
+      "source_in": 531,
+      "source_out": 531,
+      "label": "Arrêt · Revenir à la date 0",
+      "scene": "asynchrone-2d",
+      "hold": true
+    },
+    {
+      "start": 989,
+      "end": 1016,
+      "source_in": 531,
+      "source_out": 558,
+      "label": "Revenir à la date 0",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1016,
+      "end": 1100,
+      "source_in": 558,
+      "source_out": 642,
+      "label": "Comparer les dates entre voisins",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1100,
+      "end": 1104,
+      "source_in": 642,
+      "source_out": 642,
+      "label": "Arrêt · Comparer les dates entre voisins",
+      "scene": "asynchrone-2d",
+      "hold": true
+    },
+    {
+      "start": 1104,
+      "end": 1125,
+      "source_in": 642,
+      "source_out": 663,
+      "label": "Comparer les dates entre voisins",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1125,
+      "end": 1255,
+      "source_in": 663,
+      "source_out": 800,
+      "label": "Une cellule se réveille",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1255,
+      "end": 1305,
+      "source_in": 800,
+      "source_out": 938,
+      "label": "Des réveils aléatoires",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1305,
+      "end": 1323,
+      "source_in": 938,
+      "source_out": 956,
+      "label": "Mettre en évidence le voisin en retard",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1323,
+      "end": 1346,
+      "source_in": 956,
+      "source_out": 956,
+      "label": "Arrêt · Mettre en évidence le voisin en retard",
+      "scene": "asynchrone-2d",
+      "hold": true
+    },
+    {
+      "start": 1346,
+      "end": 1348,
+      "source_in": 956,
+      "source_out": 958,
+      "label": "Mettre en évidence le voisin en retard",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1348,
+      "end": 1356,
+      "source_in": 958,
+      "source_out": 966,
+      "label": "Lire la date précédente",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1356,
+      "end": 1415,
+      "source_in": 966,
+      "source_out": 966,
+      "label": "Arrêt · Lire la date précédente",
+      "scene": "asynchrone-2d",
+      "hold": true
+    },
+    {
+      "start": 1415,
+      "end": 1424,
+      "source_in": 966,
+      "source_out": 975,
+      "label": "Lire la date précédente",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1424,
+      "end": 1484,
+      "source_in": 975,
+      "source_out": 1100,
+      "label": "La cellule ne se met pas à jour",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1484,
+      "end": 1537,
+      "source_in": 1100,
+      "source_out": 1163,
+      "label": "Un autre réveil peut avancer",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1537,
+      "end": 1556,
+      "source_in": 1163,
+      "source_out": 1182,
+      "label": "Repérer les états du voisin en avance",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1556,
+      "end": 1589,
+      "source_in": 1182,
+      "source_out": 1182,
+      "label": "Arrêt · Repérer les états du voisin en avance",
+      "scene": "asynchrone-2d",
+      "hold": true
+    },
+    {
+      "start": 1589,
+      "end": 1597,
+      "source_in": 1182,
+      "source_out": 1190,
+      "label": "Repérer les états du voisin en avance",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1597,
+      "end": 1602,
+      "source_in": 1190,
+      "source_out": 1195,
+      "label": "Le voisin a déjà avancé",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1602,
+      "end": 1641,
+      "source_in": 1195,
+      "source_out": 1195,
+      "label": "Arrêt · Le voisin a déjà avancé",
+      "scene": "asynchrone-2d",
+      "hold": true
+    },
+    {
+      "start": 1641,
+      "end": 1646,
+      "source_in": 1195,
+      "source_out": 1200,
+      "label": "Le voisin a déjà avancé",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1646,
+      "end": 1714,
+      "source_in": 1200,
+      "source_out": 1408,
+      "label": "Lire l’état précédent mémorisé",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1714,
+      "end": 1746,
+      "source_in": 1408,
+      "source_out": 1500,
+      "label": "Retour à l’automate complet",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1746,
+      "end": 1819,
+      "source_in": 1500,
+      "source_out": 1623,
+      "label": "Le front avance de manière irrégulière",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1819,
+      "end": 1870,
+      "source_in": 1623,
+      "source_out": 1720,
+      "label": "Tous les sites ne progressent pas au même rythme",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1870,
+      "end": 1941,
+      "source_in": 1720,
+      "source_out": 1850,
+      "label": "Des cellules retardent tout un secteur",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1941,
+      "end": 1998,
+      "source_in": 1850,
+      "source_out": 1975,
+      "label": "Le secteur se remet à avancer",
+      "scene": "asynchrone-2d",
+      "hold": false
+    },
+    {
+      "start": 1998,
+      "end": 2114,
+      "source_in": 1975,
+      "source_out": 2200,
+      "label": "Les lignes complètes reproduisent le calcul synchrone",
+      "scene": "asynchrone-2d",
+      "hold": false
+    }
+  ]
+}

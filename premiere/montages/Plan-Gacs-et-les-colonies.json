@@ -1,0 +1,78 @@
+{
+  "voix": "premiere/06 – Gács et les colonies.xml",
+  "nom": "06 – Gács et les colonies · montage",
+  "sortie": "output/montage/gacs-et-les-colonies",
+  "xml": "Gacs-et-les-colonies-Montage-Premiere.xml",
+  "media": "Gacs-et-les-colonies-25ips.mp4",
+  "plans": [
+    {
+      "nom": "Insert · portrait de Péter Gács et article de 1986",
+      "vide": ["debut", 80.08]
+    },
+    {
+      "nom": "Rappel · le calcul autocorrecteur en trois dimensions",
+      "scene": "du-bit-au-volume",
+      "dossier": "../du-bit-au-volume/sources/volume",
+      "points": [
+        [80.08, 98, "Rappel · la construction à base de mémoires de Toom"],
+        [83.15, 101, "Rappel · le volume autocorrecteur en fonctionnement"],
+        [86.31, 104.16]
+      ]
+    },
+    {
+      "nom": "Un automate à une dimension programmable",
+      "scene": "automate-programmable",
+      "dossier": "sources/gacs",
+      "points": [
+        [86.31, 0, "Les règles usuelles d’un automate cellulaire"],
+        [88.35, 1.6, "Un automate à une dimension"],
+        [91.11, 3.8, "Un nombre fini d’états par cellule"],
+        [100.38, 5.2, "Les états du voisinage déterminent la génération suivante"],
+        [103.81, 5.8, "L’automate de Gács"],
+        [105.73, 6.8, "Bien davantage que deux états"],
+        [114.71, 9.9, "Un grand nombre de règles de transition"],
+        [118.27, 11, "La possibilité de programmer l’automate"],
+        [124.87, 15.4, "Changer le contenu de la bande initiale"],
+        [131.25, 20.7, "Encoder un autre automate sur la bande"],
+        [136.85, 26.5, "L’automate à émuler et sa configuration sont encodés"],
+        [138.81, 31.7, "La bande programmée passe au calcul"],
+        [141.71, 40, "Dézoomer en espace et en temps"],
+        [151.91, 62, "Lire les états de l’automate cible"],
+        [154.57, 67, "Reconnaître les transitions de l’automate émulé"],
+        [157.12, 69.8]
+      ]
+    },
+    {
+      "nom": "Insert · renvoi vers l’épisode sur les réplicateurs",
+      "vide": [157.12, 183.2]
+    },
+    {
+      "nom": "L’émulation imbriquée et le gain de fiabilité",
+      "scene": "automate-programmable",
+      "dossier": "sources/gacs",
+      "points": [
+        [183.2, 69.8, "Reprendre l’exemple de la règle 90"],
+        [188.33, 72.7, "Le programme peut décrire un autre automate 1D"],
+        [195.37, 75.1, "Reprogrammer la bande"],
+        [202.25, 76, "Encoder l’automate de Gács lui-même"],
+        [206.88, 87, "Démarrer l’émulation imbriquée"],
+        [209.9, 97, "Lire l’automate de Gács à l’échelle suivante"],
+        [212.64, 107, "Monter encore d’une échelle"],
+        [214.26, 117, "Dernier dézoom vers l’automate cible"],
+        [216.82, 127, "Retrouver la règle 90"],
+        [219.16, 129.5, "Que gagne-t-on avec les émulations imbriquées ?"],
+        [223.12, 131, "Comparer la fiabilité des deux échelles"],
+        [231.3, 140.4, "La version simulée et la version de base"],
+        [237.4, 142.92, "Les générations microscopiques"],
+        [244.48, 143.04, "Comparer une cellule et le bloc qui l’émule"],
+        [249.8, 143.6, "Comparer les taux d’erreur"],
+        [251.52, 144.35, "Le taux d’erreur plus faible du bloc"],
+        [259.59, 148, "Choisir la fiabilité d’un calcul donné"],
+        [262.95, 152.16, "Choisir le nombre de couches"],
+        [265.99, 157.7, "Atteindre l’automate cible"],
+        [269.35, 163.5, "L’automate émulé au bout des couches"],
+        ["fin", 166]
+      ]
+    }
+  ]
+}

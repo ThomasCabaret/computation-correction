@@ -1,0 +1,48 @@
+{
+  "voix": "premiere/04 – Circuit de von Neumann.xml",
+  "nom": "04 – Circuit de von Neumann · montage",
+  "sortie": "output/montage/von-neumann",
+  "xml": "Von-Neumann-Montage-Premiere.xml",
+  "media": "Von-Neumann-25ips.mp4",
+  "plans": [
+    {
+      "nom": "Le circuit de von Neumann",
+      "scene": "von-neumann",
+      "style": "original",
+      "dossier": "sources/circuit",
+      "points": [
+        ["debut", 0, "Vue du circuit"],
+        [229.4, 3, "L’information entre à gauche"],
+        [240.66, 12.4, "Le résultat arrive à droite"],
+        [244.04, 14, "Comment fiabiliser le circuit"],
+        [256.28, 16, "La construction de von Neumann"],
+        [267.92, 20, "Dupliquer le circuit"],
+        [270.46, 24, "Le millefeuille de copies"],
+        [275.88, 29, "Un faisceau représente un bit"],
+        [281.7, 31, "La valeur majoritaire du faisceau"],
+        [285.46, 39, "Ajouter les couches de correction"],
+        [289.38, 40.5, "Insérer une couche après le calcul"],
+        [293.86, 44.8, "Les portes de correction sont faillibles"],
+        [297.76, 47, "Zoom sur un faisceau"],
+        [303.0, 50, "Les portes vertes brassent les copies"],
+        [305.28, 54.6, "Les trois entrées du vote"],
+        [308.92, 58, "La porte produit la valeur majoritaire"],
+        [312.13, 62, "Comparer la topologie des connexions"],
+        [315.25, 63, "Les voisinages dans Toom"],
+        [323.96, 69, "Les connexions dans le faisceau"],
+        [331.25, 72.8, "Les trois brins peuvent être éloignés"],
+        [339.31, 77, "Retour au circuit complet"],
+        [341.07, 83, "Les couches de calcul"],
+        [346.45, 85.7, "Les couches de brassage et de correction"],
+        [348.81, 89, "Le circuit fonctionne avec des portes faillibles"],
+        [354.44, 109, "Les deux régimes"],
+        [359.79, 123, "Le seuil critique"],
+        [363.77, 127.6, "Au-dessus du seuil"],
+        [368.04, 129.6, "Sous le seuil"],
+        [370.91, 132.4, "Ajouter des épaisseurs de redondance"],
+        [373.27, 136.8, "La probabilité de réussite augmente"],
+        ["fin", 141]
+      ]
+    }
+  ]
+}

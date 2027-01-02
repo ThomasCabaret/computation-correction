@@ -1,0 +1,34 @@
+{
+  "voix": "premiere/05 – Densité d’information.xml",
+  "nom": "05 – Densité d’information · montage",
+  "sortie": "output/montage/densite-information",
+  "xml": "Densite-information-Montage-Premiere.xml",
+  "media": "Densite-information-25ips.mp4",
+  "plans": [
+    {
+      "nom": "Stabilité, redondance et densité d’information",
+      "scene": "densite-information",
+      "dossier": "sources/densite",
+      "points": [
+        ["debut", 0, "Les représentations bruitées au fil des cycles"],
+        [16.97, 3.2, "Le bruit se maintient dans une même plage"],
+        [20.17, 7.7, "La densité d’information"],
+        [22.97, 10.3, "Deux représentations redondantes"],
+        [26.69, 12.35, "Un seul bit dans chaque représentation"],
+        [28.73, 13.5, "Ajouter de la redondance"],
+        [30.99, 22, "La densité d’information tend vers zéro"],
+        [32.57, 24.7]
+      ]
+    },
+    {
+      "nom": "Insert · Daniel Spielman et les modèles de 1996",
+      "vide": [32.57, 40.53]
+    },
+    {
+      "nom": "Vignette · La Théorie de l’Information",
+      "image": "premiere/assets/ThInformationThumbnail.jpg",
+      "plage": [40.53, "fin"],
+      "zoom": [1.05, 1]
+    }
+  ]
+}

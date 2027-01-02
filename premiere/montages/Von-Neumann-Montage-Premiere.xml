@@ -1,0 +1,2254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xmeml>
+<xmeml version="4">
+  <sequence id="sequence-image-Plan-Von-Neumann" TL.SQAudioVisibleBase="0" TL.SQVideoVisibleBase="0" TL.SQVisibleBaseTime="0" TL.SQAVDividerPosition="0.5" TL.SQHideShyTracks="0" TL.SQHeaderWidth="204" Monitor.ProgramZoomOut="31894248960000" Monitor.ProgramZoomIn="0" TL.SQTimePerPixel="0.0622324160922436" MZ.EditLine="0" MZ.Sequence.PreviewFrameSizeHeight="1080" MZ.Sequence.PreviewFrameSizeWidth="1920" MZ.Sequence.AudioTimeDisplayFormat="200" MZ.Sequence.PreviewRenderingClassID="1297106761" MZ.Sequence.PreviewRenderingPresetCodec="1297107278" MZ.Sequence.PreviewRenderingPresetPath="EncoderPresets/SequencePreview/d1a7275c-0f2f-41e8-89f5-3a75ab997b57/I-Frame Only MPEG.epr" MZ.Sequence.PreviewUseMaxBitDepth="false" MZ.Sequence.EditingModeGUID="d1a7275c-0f2f-41e8-89f5-3a75ab997b57" MZ.Sequence.VideoTimeDisplayFormat="101" MZ.ZeroPoint="0" explodedTracks="true">
+    <duration>3139</duration>
+    <rate>
+      <timebase>25</timebase>
+      <ntsc>FALSE</ntsc>
+    </rate>
+    <name>04 – Circuit de von Neumann · montage</name>
+    <media>
+      <video>
+        <format>
+          <samplecharacteristics>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <codec>
+              <name>Apple ProRes 422</name>
+              <appspecificdata>
+                <appname>Final Cut Pro</appname>
+                <appmanufacturer>Apple Inc.</appmanufacturer>
+                <appversion>7.0</appversion>
+                <data>
+                  <qtcodec>
+                    <codecname>Apple ProRes 422</codecname>
+                    <codectypename>Apple ProRes 422</codectypename>
+                    <codectypecode>apcn</codectypecode>
+                    <codecvendorcode>appl</codecvendorcode>
+                    <spatialquality>1024</spatialquality>
+                    <temporalquality>0</temporalquality>
+                    <keyframerate>0</keyframerate>
+                    <datarate>0</datarate>
+                  </qtcodec>
+                </data>
+              </appspecificdata>
+            </codec>
+            <width>1920</width>
+            <height>1080</height>
+            <anamorphic>FALSE</anamorphic>
+            <pixelaspectratio>square</pixelaspectratio>
+            <fielddominance>none</fielddominance>
+            <colordepth>24</colordepth>
+          </samplecharacteristics>
+        </format>
+        <track TL.SQTrackShy="0" TL.SQTrackExpandedHeight="41" TL.SQTrackExpanded="0" MZ.TrackTargeted="1">
+          <enabled>TRUE</enabled>
+          <locked>FALSE</locked>
+          <clipitem id="montage-v-1">
+            <name>Vue du circuit</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>0</start>
+            <end>55</end>
+            <in>0</in>
+            <out>55</out>
+            <file id="file-montage-image">
+              <name>Von-Neumann-25ips.mp4</name>
+              <pathurl>file://localhost/C:/CodeProjects/ComputationCorrection/output/montage/von-neumann/Von-Neumann-25ips.mp4</pathurl>
+              <rate>
+                <timebase>25</timebase>
+                <ntsc>FALSE</ntsc>
+              </rate>
+              <duration>3139</duration>
+              <media>
+                <video>
+                  <samplecharacteristics>
+                    <rate>
+                      <timebase>25</timebase>
+                      <ntsc>FALSE</ntsc>
+                    </rate>
+                    <codec>
+                      <name>Apple ProRes 422</name>
+                      <appspecificdata>
+                        <appname>Final Cut Pro</appname>
+                        <appmanufacturer>Apple Inc.</appmanufacturer>
+                        <appversion>7.0</appversion>
+                        <data>
+                          <qtcodec>
+                            <codecname>Apple ProRes 422</codecname>
+                            <codectypename>Apple ProRes 422</codectypename>
+                            <codectypecode>apcn</codectypecode>
+                            <codecvendorcode>appl</codecvendorcode>
+                            <spatialquality>1024</spatialquality>
+                            <temporalquality>0</temporalquality>
+                            <keyframerate>0</keyframerate>
+                            <datarate>0</datarate>
+                          </qtcodec>
+                        </data>
+                      </appspecificdata>
+                    </codec>
+                    <width>1920</width>
+                    <height>1080</height>
+                    <anamorphic>FALSE</anamorphic>
+                    <pixelaspectratio>square</pixelaspectratio>
+                    <fielddominance>none</fielddominance>
+                    <colordepth>24</colordepth>
+                  </samplecharacteristics>
+                </video>
+              </media>
+            </file>
+          </clipitem>
+          <clipitem id="montage-v-2">
+            <name>L’information entre à gauche</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>55</start>
+            <end>276</end>
+            <in>55</in>
+            <out>276</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-3">
+            <name>Arrêt · L’information entre à gauche</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>276</start>
+            <end>322</end>
+            <in>276</in>
+            <out>322</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-4">
+            <name>L’information entre à gauche</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>322</start>
+            <end>336</end>
+            <in>322</in>
+            <out>336</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-5">
+            <name>Le résultat arrive à droite</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>336</start>
+            <end>369</end>
+            <in>336</in>
+            <out>369</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-6">
+            <name>Comment fiabiliser le circuit</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>369</start>
+            <end>394</end>
+            <in>369</in>
+            <out>394</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-7">
+            <name>Arrêt · Comment fiabiliser le circuit</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>394</start>
+            <end>631</end>
+            <in>394</in>
+            <out>631</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-8">
+            <name>Comment fiabiliser le circuit</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>631</start>
+            <end>656</end>
+            <in>631</in>
+            <out>656</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-9">
+            <name>La construction de von Neumann</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>656</start>
+            <end>743</end>
+            <in>656</in>
+            <out>743</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-10">
+            <name>Dupliquer le circuit</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>743</start>
+            <end>806</end>
+            <in>743</in>
+            <out>806</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-11">
+            <name>Le millefeuille de copies</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>806</start>
+            <end>818</end>
+            <in>806</in>
+            <out>818</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-12">
+            <name>Arrêt · Le millefeuille de copies</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>818</start>
+            <end>829</end>
+            <in>818</in>
+            <out>829</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-13">
+            <name>Le millefeuille de copies</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>829</start>
+            <end>942</end>
+            <in>829</in>
+            <out>942</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-14">
+            <name>Un faisceau représente un bit</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>942</start>
+            <end>959</end>
+            <in>942</in>
+            <out>959</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-15">
+            <name>Arrêt · Un faisceau représente un bit</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>959</start>
+            <end>1054</end>
+            <in>959</in>
+            <out>1054</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-16">
+            <name>Un faisceau représente un bit</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1054</start>
+            <end>1087</end>
+            <in>1054</in>
+            <out>1087</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-17">
+            <name>La valeur majoritaire du faisceau</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1087</start>
+            <end>1181</end>
+            <in>1087</in>
+            <out>1181</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-18">
+            <name>Arrêt · Ajouter les couches de correction</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1181</start>
+            <end>1241</end>
+            <in>1181</in>
+            <out>1241</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-19">
+            <name>Ajouter les couches de correction</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1241</start>
+            <end>1279</end>
+            <in>1241</in>
+            <out>1279</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-20">
+            <name>Arrêt · Insérer une couche après le calcul</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1279</start>
+            <end>1284</end>
+            <in>1279</in>
+            <out>1284</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-21">
+            <name>Insérer une couche après le calcul</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1284</start>
+            <end>1391</end>
+            <in>1284</in>
+            <out>1391</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-22">
+            <name>Les portes de correction sont faillibles</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1391</start>
+            <end>1421</end>
+            <in>1391</in>
+            <out>1421</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-23">
+            <name>Arrêt · Les portes de correction sont faillibles</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1421</start>
+            <end>1464</end>
+            <in>1421</in>
+            <out>1464</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-24">
+            <name>Les portes de correction sont faillibles</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1464</start>
+            <end>1489</end>
+            <in>1464</in>
+            <out>1489</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-25">
+            <name>Arrêt · Zoom sur un faisceau</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1489</start>
+            <end>1545</end>
+            <in>1489</in>
+            <out>1545</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-26">
+            <name>Zoom sur un faisceau</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1545</start>
+            <end>1620</end>
+            <in>1545</in>
+            <out>1620</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-27">
+            <name>Les portes vertes brassent les copies</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1620</start>
+            <end>1677</end>
+            <in>1620</in>
+            <out>1677</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-28">
+            <name>Les trois entrées du vote</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1677</start>
+            <end>1682</end>
+            <in>1677</in>
+            <out>1682</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-29">
+            <name>Arrêt · Les trois entrées du vote</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1682</start>
+            <end>1688</end>
+            <in>1682</in>
+            <out>1688</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-30">
+            <name>Les trois entrées du vote</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1688</start>
+            <end>1768</end>
+            <in>1688</in>
+            <out>1768</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-31">
+            <name>La porte produit la valeur majoritaire</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1768</start>
+            <end>1848</end>
+            <in>1768</in>
+            <out>1848</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-32">
+            <name>Comparer la topologie des connexions</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1848</start>
+            <end>1860</end>
+            <in>1848</in>
+            <out>1860</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-33">
+            <name>Arrêt · Comparer la topologie des connexions</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1860</start>
+            <end>1913</end>
+            <in>1860</in>
+            <out>1913</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-34">
+            <name>Comparer la topologie des connexions</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1913</start>
+            <end>1926</end>
+            <in>1913</in>
+            <out>1926</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-35">
+            <name>Les voisinages dans Toom</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1926</start>
+            <end>2068</end>
+            <in>1926</in>
+            <out>2068</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-36">
+            <name>Arrêt · Les voisinages dans Toom</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2068</start>
+            <end>2122</end>
+            <in>2068</in>
+            <out>2122</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-37">
+            <name>Les voisinages dans Toom</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2122</start>
+            <end>2130</end>
+            <in>2122</in>
+            <out>2130</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-38">
+            <name>Les connexions dans le faisceau</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2130</start>
+            <end>2172</end>
+            <in>2130</in>
+            <out>2172</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-39">
+            <name>Arrêt · Les connexions dans le faisceau</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2172</start>
+            <end>2259</end>
+            <in>2172</in>
+            <out>2259</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-40">
+            <name>Les connexions dans le faisceau</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2259</start>
+            <end>2312</end>
+            <in>2259</in>
+            <out>2312</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-41">
+            <name>Les trois brins peuvent être éloignés</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2312</start>
+            <end>2386</end>
+            <in>2312</in>
+            <out>2386</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-42">
+            <name>Arrêt · Les trois brins peuvent être éloignés</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2386</start>
+            <end>2401</end>
+            <in>2386</in>
+            <out>2401</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-43">
+            <name>Les trois brins peuvent être éloignés</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2401</start>
+            <end>2432</end>
+            <in>2401</in>
+            <out>2432</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-44">
+            <name>Retour au circuit complet</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2432</start>
+            <end>2476</end>
+            <in>2432</in>
+            <out>2476</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-45">
+            <name>Les couches de calcul</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2476</start>
+            <end>2534</end>
+            <in>2476</in>
+            <out>2534</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-46">
+            <name>Les couches de brassage et de correction</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2534</start>
+            <end>2593</end>
+            <in>2534</in>
+            <out>2593</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-47">
+            <name>Le circuit fonctionne avec des portes faillibles</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2593</start>
+            <end>2653</end>
+            <in>2593</in>
+            <out>2653</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-48">
+            <name>Les deux régimes</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2653</start>
+            <end>2787</end>
+            <in>2653</in>
+            <out>2787</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-49">
+            <name>Le seuil critique</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2787</start>
+            <end>2886</end>
+            <in>2787</in>
+            <out>2886</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-50">
+            <name>Au-dessus du seuil</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2886</start>
+            <end>2912</end>
+            <in>2886</in>
+            <out>2912</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-51">
+            <name>Sous le seuil</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2912</start>
+            <end>2940</end>
+            <in>2912</in>
+            <out>2940</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-52">
+            <name>Arrêt · Sous le seuil</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2940</start>
+            <end>2942</end>
+            <in>2940</in>
+            <out>2942</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-53">
+            <name>Sous le seuil</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2942</start>
+            <end>2984</end>
+            <in>2942</in>
+            <out>2984</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-54">
+            <name>Ajouter des épaisseurs de redondance</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2984</start>
+            <end>3043</end>
+            <in>2984</in>
+            <out>3043</out>
+            <file id="file-montage-image" />
+          </clipitem>
+          <clipitem id="montage-v-55">
+            <name>La probabilité de réussite augmente</name>
+            <masterclipid>master-montage-image</masterclipid>
+            <enabled>TRUE</enabled>
+            <duration>3139</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3043</start>
+            <end>3139</end>
+            <in>3043</in>
+            <out>3139</out>
+            <file id="file-montage-image" />
+          </clipitem>
+        </track>
+      </video>
+      <audio>
+        <numOutputChannels>2</numOutputChannels>
+        <format>
+          <samplecharacteristics>
+            <depth>16</depth>
+            <samplerate>48000</samplerate>
+          </samplecharacteristics>
+        </format>
+        <outputs>
+          <group>
+            <index>1</index>
+            <numchannels>1</numchannels>
+            <downmix>0</downmix>
+            <channel>
+              <index>1</index>
+            </channel>
+          </group>
+          <group>
+            <index>2</index>
+            <numchannels>1</numchannels>
+            <downmix>0</downmix>
+            <channel>
+              <index>2</index>
+            </channel>
+          </group>
+        </outputs>
+        <track TL.SQTrackAudioKeyframeStyle="0" TL.SQTrackShy="0" TL.SQTrackExpandedHeight="75" TL.SQTrackExpanded="0" MZ.TrackTargeted="1" PannerCurrentValue="0.5" PannerStartKeyframe="-91445760000000000,0.5,0,0,0,0,0,0" PannerName="Balance" currentExplodedTrackIndex="0" totalExplodedTrackCount="2" premiereTrackType="Stereo">
+          <clipitem id="clipitem-31" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>0</start>
+            <end>369</end>
+            <in>5680</in>
+            <out>6049</out>
+            <pproTicksIn>57712435200000</pproTicksIn>
+            <pproTicksOut>61461711360000</pproTicksOut>
+            <file id="file-2">
+              <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+              <pathurl>file://localhost/C%3a/CodeProjects/ComputationCorrection/Media/clean/TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</pathurl>
+              <rate>
+                <timebase>25</timebase>
+                <ntsc>FALSE</ntsc>
+              </rate>
+              <duration>9529</duration>
+              <timecode>
+                <rate>
+                  <timebase>25</timebase>
+                  <ntsc>FALSE</ntsc>
+                </rate>
+                <string>00:00:00:00</string>
+                <frame>0</frame>
+                <displayformat>NDF</displayformat>
+              </timecode>
+              <media>
+                <audio>
+                  <samplecharacteristics>
+                    <depth>16</depth>
+                    <samplerate>48000</samplerate>
+                  </samplecharacteristics>
+                  <channelcount>1</channelcount>
+                  <layout>stereo</layout>
+                  <audiochannel>
+                    <sourcechannel>1</sourcechannel>
+                    <channellabel>left</channellabel>
+                  </audiochannel>
+                </audio>
+                <audio>
+                  <samplecharacteristics>
+                    <depth>16</depth>
+                    <samplerate>48000</samplerate>
+                  </samplecharacteristics>
+                  <channelcount>1</channelcount>
+                  <layout>stereo</layout>
+                  <audiochannel>
+                    <sourcechannel>2</sourcechannel>
+                    <channellabel>right</channellabel>
+                  </audiochannel>
+                </audio>
+              </media>
+            </file>
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-31</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>1</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-40</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>1</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-32" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>369</start>
+            <end>533</end>
+            <in>6101</in>
+            <out>6265</out>
+            <pproTicksIn>61990064640000</pproTicksIn>
+            <pproTicksOut>63656409600000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-32</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>2</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-41</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>2</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-33" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>533</start>
+            <end>693</end>
+            <in>6284</in>
+            <out>6444</out>
+            <pproTicksIn>63849461760000</pproTicksIn>
+            <pproTicksOut>65475164160000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-33</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>3</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-42</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>3</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-34" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>693</start>
+            <end>2126</end>
+            <in>6648</in>
+            <out>8081</out>
+            <pproTicksIn>67547934720000</pproTicksIn>
+            <pproTicksOut>82108131840000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-34</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>4</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-43</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>4</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-35" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2126</start>
+            <end>2400</end>
+            <in>8095</in>
+            <out>8369</out>
+            <pproTicksIn>82250380800000</pproTicksIn>
+            <pproTicksOut>85034396160000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-35</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>5</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-44</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>5</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-36" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2400</start>
+            <end>2518</end>
+            <in>8451</in>
+            <out>8569</out>
+            <pproTicksIn>85867568640000</pproTicksIn>
+            <pproTicksOut>87066524160000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-36</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>6</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-45</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>6</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-37" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2518</start>
+            <end>2653</end>
+            <in>8645</in>
+            <out>8780</out>
+            <pproTicksIn>87838732800000</pproTicksIn>
+            <pproTicksOut>89210419200000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-37</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>7</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-46</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>7</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-38" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2653</start>
+            <end>2911</end>
+            <in>8861</in>
+            <out>9119</out>
+            <pproTicksIn>90033431040000</pproTicksIn>
+            <pproTicksOut>92654876160000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-38</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>8</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-47</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>8</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-39" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2911</start>
+            <end>3139</end>
+            <in>9200</in>
+            <out>9428</out>
+            <pproTicksIn>93477888000000</pproTicksIn>
+            <pproTicksOut>95794513920000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-39</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>9</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-48</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>9</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <enabled>TRUE</enabled>
+          <locked>FALSE</locked>
+          <outputchannelindex>1</outputchannelindex>
+        </track>
+        <track TL.SQTrackAudioKeyframeStyle="0" TL.SQTrackShy="0" TL.SQTrackExpandedHeight="75" TL.SQTrackExpanded="0" MZ.TrackTargeted="1" PannerCurrentValue="0.5" PannerStartKeyframe="-91445760000000000,0.5,0,0,0,0,0,0" PannerName="Balance" currentExplodedTrackIndex="1" totalExplodedTrackCount="2" premiereTrackType="Stereo">
+          <clipitem id="clipitem-40" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>0</start>
+            <end>369</end>
+            <in>5680</in>
+            <out>6049</out>
+            <pproTicksIn>57712435200000</pproTicksIn>
+            <pproTicksOut>61461711360000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-31</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>1</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-40</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>1</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-41" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>369</start>
+            <end>533</end>
+            <in>6101</in>
+            <out>6265</out>
+            <pproTicksIn>61990064640000</pproTicksIn>
+            <pproTicksOut>63656409600000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-32</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>2</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-41</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>2</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-42" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>533</start>
+            <end>693</end>
+            <in>6284</in>
+            <out>6444</out>
+            <pproTicksIn>63849461760000</pproTicksIn>
+            <pproTicksOut>65475164160000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-33</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>3</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-42</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>3</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-43" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>693</start>
+            <end>2126</end>
+            <in>6648</in>
+            <out>8081</out>
+            <pproTicksIn>67547934720000</pproTicksIn>
+            <pproTicksOut>82108131840000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-34</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>4</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-43</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>4</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-44" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2126</start>
+            <end>2400</end>
+            <in>8095</in>
+            <out>8369</out>
+            <pproTicksIn>82250380800000</pproTicksIn>
+            <pproTicksOut>85034396160000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-35</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>5</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-44</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>5</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-45" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2400</start>
+            <end>2518</end>
+            <in>8451</in>
+            <out>8569</out>
+            <pproTicksIn>85867568640000</pproTicksIn>
+            <pproTicksOut>87066524160000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-36</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>6</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-45</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>6</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-46" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2518</start>
+            <end>2653</end>
+            <in>8645</in>
+            <out>8780</out>
+            <pproTicksIn>87838732800000</pproTicksIn>
+            <pproTicksOut>89210419200000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-37</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>7</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-46</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>7</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-47" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2653</start>
+            <end>2911</end>
+            <in>8861</in>
+            <out>9119</out>
+            <pproTicksIn>90033431040000</pproTicksIn>
+            <pproTicksOut>92654876160000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-38</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>8</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-47</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>8</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <clipitem id="clipitem-48" premiereChannelType="stereo">
+            <masterclipid>masterclip-2</masterclipid>
+            <name>TASCAM_0169-esv2-25p-bg-50p-music-5p.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>9529</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2911</start>
+            <end>3139</end>
+            <in>9200</in>
+            <out>9428</out>
+            <pproTicksIn>93477888000000</pproTicksIn>
+            <pproTicksOut>95794513920000</pproTicksOut>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <pproBypass>false</pproBypass>
+                <parameter authoringApp="PremierePro">
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1</value>
+                </parameter>
+              </effect>
+            </filter>
+            <link>
+              <linkclipref>clipitem-39</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+              <clipindex>9</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <link>
+              <linkclipref>clipitem-48</linkclipref>
+              <mediatype>audio</mediatype>
+              <trackindex>2</trackindex>
+              <clipindex>9</clipindex>
+              <groupindex>1</groupindex>
+            </link>
+            <logginginfo>
+              <description />
+              <scene />
+              <shottake />
+              <lognote />
+              <good />
+              <originalvideofilename />
+              <originalaudiofilename />
+            </logginginfo>
+            <colorinfo>
+              <lut />
+              <lut1 />
+              <asc_sop />
+              <asc_sat />
+              <lut2 />
+            </colorinfo>
+          </clipitem>
+          <enabled>TRUE</enabled>
+          <locked>FALSE</locked>
+          <outputchannelindex>2</outputchannelindex>
+        </track>
+      </audio>
+    </media>
+    <timecode>
+      <rate>
+        <timebase>25</timebase>
+        <ntsc>FALSE</ntsc>
+      </rate>
+      <string>00:00:00:00</string>
+      <frame>0</frame>
+      <displayformat>NDF</displayformat>
+    </timecode>
+    <marker>
+      <comment />
+      <name>À réécouter · « pour atteindre une probabilité »</name>
+      <in>3012</in>
+      <out>-1</out>
+    </marker>
+    <labels>
+      <label2>Forest</label2>
+    </labels>
+    <logginginfo>
+      <description />
+      <scene />
+      <shottake />
+      <lognote />
+      <good />
+      <originalvideofilename />
+      <originalaudiofilename />
+    </logginginfo>
+  </sequence>
+</xmeml>

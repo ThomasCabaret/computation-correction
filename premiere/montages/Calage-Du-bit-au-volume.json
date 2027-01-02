@@ -1,0 +1,785 @@
+{
+  "fps": 25,
+  "sequence_frames": 4021,
+  "audio": [
+    {
+      "source_in": 507,
+      "source_out": 840,
+      "start": 0
+    },
+    {
+      "source_in": 912,
+      "source_out": 1149,
+      "start": 333
+    },
+    {
+      "source_in": 1167,
+      "source_out": 1303,
+      "start": 570
+    },
+    {
+      "source_in": 1455,
+      "source_out": 1846,
+      "start": 706
+    },
+    {
+      "source_in": 1908,
+      "source_out": 2209,
+      "start": 1097
+    },
+    {
+      "source_in": 2223,
+      "source_out": 2374,
+      "start": 1398
+    },
+    {
+      "source_in": 2395,
+      "source_out": 2533,
+      "start": 1549
+    },
+    {
+      "source_in": 2545,
+      "source_out": 2641,
+      "start": 1687
+    },
+    {
+      "source_in": 2656,
+      "source_out": 3096,
+      "start": 1783
+    },
+    {
+      "source_in": 3111,
+      "source_out": 3180,
+      "start": 2223
+    },
+    {
+      "source_in": 3294,
+      "source_out": 3451,
+      "start": 2292
+    },
+    {
+      "source_in": 3477,
+      "source_out": 3822,
+      "start": 2449
+    },
+    {
+      "source_in": 3870,
+      "source_out": 4214,
+      "start": 2794
+    },
+    {
+      "source_in": 4455,
+      "source_out": 4586,
+      "start": 3138
+    },
+    {
+      "source_in": 4606,
+      "source_out": 5358,
+      "start": 3269
+    }
+  ],
+  "video": [
+    {
+      "start": 0,
+      "end": 19,
+      "source_in": 0,
+      "source_out": 19,
+      "label": "Une ligne, deux états",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 19,
+      "end": 175,
+      "source_in": 19,
+      "source_out": 19,
+      "label": "Arrêt · Une ligne, deux états",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 175,
+      "end": 194,
+      "source_in": 19,
+      "source_out": 38,
+      "label": "Une ligne, deux états",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 194,
+      "end": 223,
+      "source_in": 38,
+      "source_out": 67,
+      "label": "La règle locale de transition",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 223,
+      "end": 369,
+      "source_in": 67,
+      "source_out": 67,
+      "label": "Arrêt · La règle locale de transition",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 369,
+      "end": 382,
+      "source_in": 67,
+      "source_out": 80,
+      "label": "La règle locale de transition",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 382,
+      "end": 395,
+      "source_in": 80,
+      "source_out": 93,
+      "label": "Un exemple de transition",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 395,
+      "end": 477,
+      "source_in": 93,
+      "source_out": 93,
+      "label": "Arrêt · Un exemple de transition",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 477,
+      "end": 491,
+      "source_in": 93,
+      "source_out": 107,
+      "label": "Un exemple de transition",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 491,
+      "end": 501,
+      "source_in": 107,
+      "source_out": 117,
+      "label": "Les deux voisins de la cellule",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 501,
+      "end": 514,
+      "source_in": 117,
+      "source_out": 117,
+      "label": "Arrêt · Les deux voisins de la cellule",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 514,
+      "end": 539,
+      "source_in": 117,
+      "source_out": 142,
+      "label": "Les deux voisins de la cellule",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 539,
+      "end": 551,
+      "source_in": 142,
+      "source_out": 154,
+      "label": "La cellule passe au blanc",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 551,
+      "end": 612,
+      "source_in": 154,
+      "source_out": 154,
+      "label": "Arrêt · La cellule passe au blanc",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 612,
+      "end": 641,
+      "source_in": 154,
+      "source_out": 183,
+      "label": "La cellule passe au blanc",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 641,
+      "end": 650,
+      "source_in": 183,
+      "source_out": 192,
+      "label": "Les générations se déroulent",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 650,
+      "end": 699,
+      "source_in": 192,
+      "source_out": 192,
+      "label": "Arrêt · Les générations se déroulent",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 699,
+      "end": 845,
+      "source_in": 192,
+      "source_out": 338,
+      "label": "Les générations se déroulent",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 845,
+      "end": 863,
+      "source_in": 338,
+      "source_out": 356,
+      "label": "Simuler un calcul cible",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 863,
+      "end": 1078,
+      "source_in": 356,
+      "source_out": 356,
+      "label": "Arrêt · Simuler un calcul cible",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 1078,
+      "end": 1097,
+      "source_in": 356,
+      "source_out": 375,
+      "label": "Simuler un calcul cible",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1097,
+      "end": 1134,
+      "source_in": 375,
+      "source_out": 425,
+      "label": "Transformer la rangée",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1134,
+      "end": 1164,
+      "source_in": 425,
+      "source_out": 425,
+      "label": "Arrêt · Des pixels aux voxels",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 1164,
+      "end": 1189,
+      "source_in": 425,
+      "source_out": 450,
+      "label": "Des pixels aux voxels",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1189,
+      "end": 1326,
+      "source_in": 450,
+      "source_out": 675,
+      "label": "Chaque cellule devient un plan",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1326,
+      "end": 1382,
+      "source_in": 675,
+      "source_out": 775,
+      "label": "Les plans de mémoire de Toom",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1382,
+      "end": 1403,
+      "source_in": 775,
+      "source_out": 775,
+      "label": "Arrêt · Zoom sur une mémoire",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 1403,
+      "end": 1528,
+      "source_in": 775,
+      "source_out": 900,
+      "label": "Zoom sur une mémoire",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1528,
+      "end": 1540,
+      "source_in": 900,
+      "source_out": 912,
+      "label": "Deux phases dans chaque cycle",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1540,
+      "end": 1547,
+      "source_in": 912,
+      "source_out": 912,
+      "label": "Arrêt · Deux phases dans chaque cycle",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 1547,
+      "end": 1560,
+      "source_in": 912,
+      "source_out": 925,
+      "label": "Deux phases dans chaque cycle",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1560,
+      "end": 1569,
+      "source_in": 925,
+      "source_out": 934,
+      "label": "Étape de calcul",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1569,
+      "end": 1607,
+      "source_in": 934,
+      "source_out": 934,
+      "label": "Arrêt · Étape de calcul",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 1607,
+      "end": 1617,
+      "source_in": 934,
+      "source_out": 944,
+      "label": "Étape de calcul",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1617,
+      "end": 1703,
+      "source_in": 944,
+      "source_out": 1100,
+      "label": "Les voisins de gauche et de droite",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1703,
+      "end": 1730,
+      "source_in": 1100,
+      "source_out": 1127,
+      "label": "Appliquer la règle et écrire le résultat",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1730,
+      "end": 1771,
+      "source_in": 1127,
+      "source_out": 1127,
+      "label": "Arrêt · Appliquer la règle et écrire le résultat",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 1771,
+      "end": 1799,
+      "source_in": 1127,
+      "source_out": 1155,
+      "label": "Appliquer la règle et écrire le résultat",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1799,
+      "end": 1874,
+      "source_in": 1155,
+      "source_out": 1290,
+      "label": "Retour au plan pour la correction",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1874,
+      "end": 1907,
+      "source_in": 1290,
+      "source_out": 1323,
+      "label": "Le voisinage de Toom",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1907,
+      "end": 1947,
+      "source_in": 1323,
+      "source_out": 1323,
+      "label": "Arrêt · Le voisinage de Toom",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 1947,
+      "end": 1981,
+      "source_in": 1323,
+      "source_out": 1357,
+      "label": "Le voisinage de Toom",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 1981,
+      "end": 2036,
+      "source_in": 1357,
+      "source_out": 1435,
+      "label": "Le vote corrige l’état",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2036,
+      "end": 2041,
+      "source_in": 1435,
+      "source_out": 1440,
+      "label": "Les opérations sont faillibles",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2041,
+      "end": 2111,
+      "source_in": 1440,
+      "source_out": 1440,
+      "label": "Arrêt · Les opérations sont faillibles",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 2111,
+      "end": 2159,
+      "source_in": 1440,
+      "source_out": 1488,
+      "label": "Les opérations sont faillibles",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2159,
+      "end": 2234,
+      "source_in": 1488,
+      "source_out": 1663,
+      "label": "Un calcul qui peut échouer",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2234,
+      "end": 2261,
+      "source_in": 1663,
+      "source_out": 1690,
+      "label": "La cellule écrit la mauvaise valeur",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2261,
+      "end": 2266,
+      "source_in": 1690,
+      "source_out": 1690,
+      "label": "Arrêt · La cellule écrit la mauvaise valeur",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 2266,
+      "end": 2301,
+      "source_in": 1690,
+      "source_out": 1725,
+      "label": "La cellule écrit la mauvaise valeur",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2301,
+      "end": 2381,
+      "source_in": 1725,
+      "source_out": 1853,
+      "label": "Passer à la correction faillible",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2381,
+      "end": 2433,
+      "source_in": 1853,
+      "source_out": 1919,
+      "label": "Le vote dans le plan",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2433,
+      "end": 2450,
+      "source_in": 1919,
+      "source_out": 2050,
+      "label": "Échec de la correction",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2450,
+      "end": 2581,
+      "source_in": 2050,
+      "source_out": 2181,
+      "label": "Calcul correct à partir d’un voisin faux",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2581,
+      "end": 2651,
+      "source_in": 2181,
+      "source_out": 2181,
+      "label": "Arrêt · Calcul correct à partir d’un voisin faux",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 2651,
+      "end": 2662,
+      "source_in": 2181,
+      "source_out": 2192,
+      "label": "Calcul correct à partir d’un voisin faux",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2662,
+      "end": 2674,
+      "source_in": 2192,
+      "source_out": 2204,
+      "label": "Un voisin est dans le mauvais état",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2674,
+      "end": 2737,
+      "source_in": 2204,
+      "source_out": 2204,
+      "label": "Arrêt · Un voisin est dans le mauvais état",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 2737,
+      "end": 2750,
+      "source_in": 2204,
+      "source_out": 2217,
+      "label": "Un voisin est dans le mauvais état",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2750,
+      "end": 2769,
+      "source_in": 2217,
+      "source_out": 2263,
+      "label": "Une autre règle s’applique",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2769,
+      "end": 2794,
+      "source_in": 2263,
+      "source_out": 2350,
+      "label": "La cellule reçoit une mauvaise valeur",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2794,
+      "end": 2864,
+      "source_in": 2350,
+      "source_out": 2475,
+      "label": "Retour au volume et aux perturbations locales",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2864,
+      "end": 2877,
+      "source_in": 2475,
+      "source_out": 2488,
+      "label": "Le calcul dans le volume",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 2877,
+      "end": 2902,
+      "source_in": 2488,
+      "source_out": 2488,
+      "label": "Arrêt · Le calcul dans le volume",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 2902,
+      "end": 3139,
+      "source_in": 2488,
+      "source_out": 2725,
+      "label": "Le calcul dans le volume",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 3139,
+      "end": 3197,
+      "source_in": 2725,
+      "source_out": 2725,
+      "label": "Arrêt · Décoder l’état logique global",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 3197,
+      "end": 3224,
+      "source_in": 2725,
+      "source_out": 2752,
+      "label": "Décoder l’état logique global",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 3224,
+      "end": 3318,
+      "source_in": 2752,
+      "source_out": 3000,
+      "label": "Lire la valeur majoritaire de chaque plan",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 3318,
+      "end": 3352,
+      "source_in": 3000,
+      "source_out": 3034,
+      "label": "Les lignes calculent en parallèle",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 3352,
+      "end": 3374,
+      "source_in": 3034,
+      "source_out": 3034,
+      "label": "Arrêt · Les lignes calculent en parallèle",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 3374,
+      "end": 3408,
+      "source_in": 3034,
+      "source_out": 3068,
+      "label": "Les lignes calculent en parallèle",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 3408,
+      "end": 3453,
+      "source_in": 3068,
+      "source_out": 3150,
+      "label": "Toom les relie transversalement",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 3453,
+      "end": 3568,
+      "source_in": 3150,
+      "source_out": 3350,
+      "label": "Reprise du calcul",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 3568,
+      "end": 3664,
+      "source_in": 3350,
+      "source_out": 3446,
+      "label": "Le seuil critique",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 3664,
+      "end": 3680,
+      "source_in": 3446,
+      "source_out": 3446,
+      "label": "Arrêt · Le seuil critique",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 3680,
+      "end": 3759,
+      "source_in": 3446,
+      "source_out": 3525,
+      "label": "Le seuil critique",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 3759,
+      "end": 3901,
+      "source_in": 3525,
+      "source_out": 3700,
+      "label": "La durée de vie du calcul",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 3901,
+      "end": 4021,
+      "source_in": 3700,
+      "source_out": 3850,
+      "label": "Ajouter de la redondance",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    }
+  ]
+}

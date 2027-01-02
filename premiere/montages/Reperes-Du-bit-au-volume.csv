@@ -1,0 +1,79 @@
+﻿Plan;Début montage (s);Fin montage (s);Scène;Image entrée;Image sortie
+Une ligne, deux états;0.0;0.76;du-bit-au-volume;0;19
+Arrêt · Une ligne, deux états;0.76;7.0;du-bit-au-volume;19;19
+Une ligne, deux états;7.0;7.76;du-bit-au-volume;19;38
+La règle locale de transition;7.76;8.92;du-bit-au-volume;38;67
+Arrêt · La règle locale de transition;8.92;14.76;du-bit-au-volume;67;67
+La règle locale de transition;14.76;15.28;du-bit-au-volume;67;80
+Un exemple de transition;15.28;15.8;du-bit-au-volume;80;93
+Arrêt · Un exemple de transition;15.8;19.08;du-bit-au-volume;93;93
+Un exemple de transition;19.08;19.64;du-bit-au-volume;93;107
+Les deux voisins de la cellule;19.64;20.04;du-bit-au-volume;107;117
+Arrêt · Les deux voisins de la cellule;20.04;20.56;du-bit-au-volume;117;117
+Les deux voisins de la cellule;20.56;21.56;du-bit-au-volume;117;142
+La cellule passe au blanc;21.56;22.04;du-bit-au-volume;142;154
+Arrêt · La cellule passe au blanc;22.04;24.48;du-bit-au-volume;154;154
+La cellule passe au blanc;24.48;25.64;du-bit-au-volume;154;183
+Les générations se déroulent;25.64;26.0;du-bit-au-volume;183;192
+Arrêt · Les générations se déroulent;26.0;27.96;du-bit-au-volume;192;192
+Les générations se déroulent;27.96;33.8;du-bit-au-volume;192;338
+Simuler un calcul cible;33.8;34.52;du-bit-au-volume;338;356
+Arrêt · Simuler un calcul cible;34.52;43.12;du-bit-au-volume;356;356
+Simuler un calcul cible;43.12;43.88;du-bit-au-volume;356;375
+Transformer la rangée;43.88;45.36;du-bit-au-volume;375;425
+Arrêt · Des pixels aux voxels;45.36;46.56;du-bit-au-volume;425;425
+Des pixels aux voxels;46.56;47.56;du-bit-au-volume;425;450
+Chaque cellule devient un plan;47.56;53.04;du-bit-au-volume;450;675
+Les plans de mémoire de Toom;53.04;55.28;du-bit-au-volume;675;775
+Arrêt · Zoom sur une mémoire;55.28;56.12;du-bit-au-volume;775;775
+Zoom sur une mémoire;56.12;61.12;du-bit-au-volume;775;900
+Deux phases dans chaque cycle;61.12;61.6;du-bit-au-volume;900;912
+Arrêt · Deux phases dans chaque cycle;61.6;61.88;du-bit-au-volume;912;912
+Deux phases dans chaque cycle;61.88;62.4;du-bit-au-volume;912;925
+Étape de calcul;62.4;62.76;du-bit-au-volume;925;934
+Arrêt · Étape de calcul;62.76;64.28;du-bit-au-volume;934;934
+Étape de calcul;64.28;64.68;du-bit-au-volume;934;944
+Les voisins de gauche et de droite;64.68;68.12;du-bit-au-volume;944;1100
+Appliquer la règle et écrire le résultat;68.12;69.2;du-bit-au-volume;1100;1127
+Arrêt · Appliquer la règle et écrire le résultat;69.2;70.84;du-bit-au-volume;1127;1127
+Appliquer la règle et écrire le résultat;70.84;71.96;du-bit-au-volume;1127;1155
+Retour au plan pour la correction;71.96;74.96;du-bit-au-volume;1155;1290
+Le voisinage de Toom;74.96;76.28;du-bit-au-volume;1290;1323
+Arrêt · Le voisinage de Toom;76.28;77.88;du-bit-au-volume;1323;1323
+Le voisinage de Toom;77.88;79.24;du-bit-au-volume;1323;1357
+Le vote corrige l’état;79.24;81.44;du-bit-au-volume;1357;1435
+Les opérations sont faillibles;81.44;81.64;du-bit-au-volume;1435;1440
+Arrêt · Les opérations sont faillibles;81.64;84.44;du-bit-au-volume;1440;1440
+Les opérations sont faillibles;84.44;86.36;du-bit-au-volume;1440;1488
+Un calcul qui peut échouer;86.36;89.36;du-bit-au-volume;1488;1663
+La cellule écrit la mauvaise valeur;89.36;90.44;du-bit-au-volume;1663;1690
+Arrêt · La cellule écrit la mauvaise valeur;90.44;90.64;du-bit-au-volume;1690;1690
+La cellule écrit la mauvaise valeur;90.64;92.04;du-bit-au-volume;1690;1725
+Passer à la correction faillible;92.04;95.24;du-bit-au-volume;1725;1853
+Le vote dans le plan;95.24;97.32;du-bit-au-volume;1853;1919
+Échec de la correction;97.32;98.0;du-bit-au-volume;1919;2050
+Calcul correct à partir d’un voisin faux;98.0;103.24;du-bit-au-volume;2050;2181
+Arrêt · Calcul correct à partir d’un voisin faux;103.24;106.04;du-bit-au-volume;2181;2181
+Calcul correct à partir d’un voisin faux;106.04;106.48;du-bit-au-volume;2181;2192
+Un voisin est dans le mauvais état;106.48;106.96;du-bit-au-volume;2192;2204
+Arrêt · Un voisin est dans le mauvais état;106.96;109.48;du-bit-au-volume;2204;2204
+Un voisin est dans le mauvais état;109.48;110.0;du-bit-au-volume;2204;2217
+Une autre règle s’applique;110.0;110.76;du-bit-au-volume;2217;2263
+La cellule reçoit une mauvaise valeur;110.76;111.76;du-bit-au-volume;2263;2350
+Retour au volume et aux perturbations locales;111.76;114.56;du-bit-au-volume;2350;2475
+Le calcul dans le volume;114.56;115.08;du-bit-au-volume;2475;2488
+Arrêt · Le calcul dans le volume;115.08;116.08;du-bit-au-volume;2488;2488
+Le calcul dans le volume;116.08;125.56;du-bit-au-volume;2488;2725
+Arrêt · Décoder l’état logique global;125.56;127.88;du-bit-au-volume;2725;2725
+Décoder l’état logique global;127.88;128.96;du-bit-au-volume;2725;2752
+Lire la valeur majoritaire de chaque plan;128.96;132.72;du-bit-au-volume;2752;3000
+Les lignes calculent en parallèle;132.72;134.08;du-bit-au-volume;3000;3034
+Arrêt · Les lignes calculent en parallèle;134.08;134.96;du-bit-au-volume;3034;3034
+Les lignes calculent en parallèle;134.96;136.32;du-bit-au-volume;3034;3068
+Toom les relie transversalement;136.32;138.12;du-bit-au-volume;3068;3150
+Reprise du calcul;138.12;142.72;du-bit-au-volume;3150;3350
+Le seuil critique;142.72;146.56;du-bit-au-volume;3350;3446
+Arrêt · Le seuil critique;146.56;147.2;du-bit-au-volume;3446;3446
+Le seuil critique;147.2;150.36;du-bit-au-volume;3446;3525
+La durée de vie du calcul;150.36;156.04;du-bit-au-volume;3525;3700
+Ajouter de la redondance;156.04;160.84;du-bit-au-volume;3700;3850

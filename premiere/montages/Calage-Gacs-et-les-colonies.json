@@ -1,0 +1,740 @@
+{
+  "fps": 25,
+  "sequence_frames": 3732,
+  "audio": [
+    {
+      "source_in": 1580,
+      "source_out": 1714,
+      "start": 0
+    },
+    {
+      "source_in": 2002,
+      "source_out": 2338,
+      "start": 134
+    },
+    {
+      "source_in": 2466,
+      "source_out": 2573,
+      "start": 470
+    },
+    {
+      "source_in": 2592,
+      "source_out": 2636,
+      "start": 577
+    },
+    {
+      "source_in": 2642,
+      "source_out": 2724,
+      "start": 621
+    },
+    {
+      "source_in": 2861,
+      "source_out": 2926,
+      "start": 703
+    },
+    {
+      "source_in": 2952,
+      "source_out": 3218,
+      "start": 768
+    },
+    {
+      "source_in": 3276,
+      "source_out": 3591,
+      "start": 1034
+    },
+    {
+      "source_in": 3707,
+      "source_out": 4220,
+      "start": 1349
+    },
+    {
+      "source_in": 4580,
+      "source_out": 5017,
+      "start": 1862
+    },
+    {
+      "source_in": 5044,
+      "source_out": 5093,
+      "start": 2299
+    },
+    {
+      "source_in": 5172,
+      "source_out": 5460,
+      "start": 2348
+    },
+    {
+      "source_in": 5474,
+      "source_out": 6026,
+      "start": 2636
+    },
+    {
+      "source_in": 6112,
+      "source_out": 6313,
+      "start": 3188
+    },
+    {
+      "source_in": 6415,
+      "source_out": 6758,
+      "start": 3389
+    }
+  ],
+  "video": [
+    {
+      "start": 0,
+      "end": 134,
+      "source_in": null,
+      "source_out": null,
+      "label": "Insert · portrait de Péter Gács et article de 1986",
+      "scene": null,
+      "hold": false
+    },
+    {
+      "start": 134,
+      "end": 172,
+      "source_in": 2450,
+      "source_out": 2488,
+      "label": "Rappel · la construction à base de mémoires de Toom",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 172,
+      "end": 174,
+      "source_in": 2488,
+      "source_out": 2488,
+      "label": "Arrêt · Rappel · la construction à base de mémoires de Toom",
+      "scene": "du-bit-au-volume",
+      "hold": true
+    },
+    {
+      "start": 174,
+      "end": 211,
+      "source_in": 2488,
+      "source_out": 2525,
+      "label": "Rappel · la construction à base de mémoires de Toom",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 211,
+      "end": 290,
+      "source_in": 2525,
+      "source_out": 2604,
+      "label": "Rappel · le volume autocorrecteur en fonctionnement",
+      "scene": "du-bit-au-volume",
+      "hold": false
+    },
+    {
+      "start": 290,
+      "end": 293,
+      "source_in": 0,
+      "source_out": 3,
+      "label": "Les règles usuelles d’un automate cellulaire",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 293,
+      "end": 304,
+      "source_in": 3,
+      "source_out": 3,
+      "label": "Arrêt · Les règles usuelles d’un automate cellulaire",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 304,
+      "end": 341,
+      "source_in": 3,
+      "source_out": 40,
+      "label": "Les règles usuelles d’un automate cellulaire",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 341,
+      "end": 346,
+      "source_in": 40,
+      "source_out": 45,
+      "label": "Un automate à une dimension",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 346,
+      "end": 360,
+      "source_in": 45,
+      "source_out": 45,
+      "label": "Arrêt · Un automate à une dimension",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 360,
+      "end": 410,
+      "source_in": 45,
+      "source_out": 95,
+      "label": "Un automate à une dimension",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 410,
+      "end": 414,
+      "source_in": 95,
+      "source_out": 99,
+      "label": "Un nombre fini d’états par cellule",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 414,
+      "end": 483,
+      "source_in": 99,
+      "source_out": 99,
+      "label": "Arrêt · Un nombre fini d’états par cellule",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 483,
+      "end": 514,
+      "source_in": 99,
+      "source_out": 130,
+      "label": "Un nombre fini d’états par cellule",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 514,
+      "end": 518,
+      "source_in": 130,
+      "source_out": 134,
+      "label": "Les états du voisinage déterminent la génération suivante",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 518,
+      "end": 569,
+      "source_in": 134,
+      "source_out": 134,
+      "label": "Arrêt · Les états du voisinage déterminent la génération suivante",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 569,
+      "end": 580,
+      "source_in": 134,
+      "source_out": 145,
+      "label": "Les états du voisinage déterminent la génération suivante",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 580,
+      "end": 587,
+      "source_in": 145,
+      "source_out": 152,
+      "label": "L’automate de Gács",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 587,
+      "end": 604,
+      "source_in": 152,
+      "source_out": 152,
+      "label": "Arrêt · L’automate de Gács",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 604,
+      "end": 622,
+      "source_in": 152,
+      "source_out": 170,
+      "label": "L’automate de Gács",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 622,
+      "end": 628,
+      "source_in": 170,
+      "source_out": 176,
+      "label": "Bien davantage que deux états",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 628,
+      "end": 638,
+      "source_in": 176,
+      "source_out": 176,
+      "label": "Arrêt · Bien davantage que deux états",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 638,
+      "end": 710,
+      "source_in": 176,
+      "source_out": 248,
+      "label": "Bien davantage que deux états",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 710,
+      "end": 733,
+      "source_in": 248,
+      "source_out": 271,
+      "label": "Un grand nombre de règles de transition",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 733,
+      "end": 769,
+      "source_in": 271,
+      "source_out": 271,
+      "label": "Arrêt · Un grand nombre de règles de transition",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 769,
+      "end": 773,
+      "source_in": 271,
+      "source_out": 275,
+      "label": "Un grand nombre de règles de transition",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 773,
+      "end": 871,
+      "source_in": 275,
+      "source_out": 373,
+      "label": "La possibilité de programmer l’automate",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 871,
+      "end": 926,
+      "source_in": 373,
+      "source_out": 373,
+      "label": "Arrêt · La possibilité de programmer l’automate",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 926,
+      "end": 938,
+      "source_in": 373,
+      "source_out": 385,
+      "label": "La possibilité de programmer l’automate",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 938,
+      "end": 1039,
+      "source_in": 385,
+      "source_out": 518,
+      "label": "Changer le contenu de la bande initiale",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 1039,
+      "end": 1179,
+      "source_in": 518,
+      "source_out": 663,
+      "label": "Encoder un autre automate sur la bande",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 1179,
+      "end": 1228,
+      "source_in": 663,
+      "source_out": 793,
+      "label": "L’automate à émuler et sa configuration sont encodés",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 1228,
+      "end": 1301,
+      "source_in": 793,
+      "source_out": 1000,
+      "label": "La bande programmée passe au calcul",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 1301,
+      "end": 1440,
+      "source_in": 1000,
+      "source_out": 1550,
+      "label": "Dézoomer en espace et en temps",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 1440,
+      "end": 1506,
+      "source_in": 1550,
+      "source_out": 1675,
+      "label": "Lire les états de l’automate cible",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 1506,
+      "end": 1570,
+      "source_in": 1675,
+      "source_out": 1745,
+      "label": "Reconnaître les transitions de l’automate émulé",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 1570,
+      "end": 1862,
+      "source_in": null,
+      "source_out": null,
+      "label": "Insert · renvoi vers l’épisode sur les réplicateurs",
+      "scene": null,
+      "hold": false
+    },
+    {
+      "start": 1862,
+      "end": 1913,
+      "source_in": 1745,
+      "source_out": 1796,
+      "label": "Reprendre l’exemple de la règle 90",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 1913,
+      "end": 1968,
+      "source_in": 1796,
+      "source_out": 1796,
+      "label": "Arrêt · Reprendre l’exemple de la règle 90",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 1968,
+      "end": 1990,
+      "source_in": 1796,
+      "source_out": 1818,
+      "label": "Reprendre l’exemple de la règle 90",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 1990,
+      "end": 2020,
+      "source_in": 1818,
+      "source_out": 1848,
+      "label": "Le programme peut décrire un autre automate 1D",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 2020,
+      "end": 2136,
+      "source_in": 1848,
+      "source_out": 1848,
+      "label": "Arrêt · Le programme peut décrire un autre automate 1D",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 2136,
+      "end": 2166,
+      "source_in": 1848,
+      "source_out": 1878,
+      "label": "Le programme peut décrire un autre automate 1D",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 2166,
+      "end": 2167,
+      "source_in": 1878,
+      "source_out": 1879,
+      "label": "Reprogrammer la bande",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 2167,
+      "end": 2290,
+      "source_in": 1879,
+      "source_out": 1879,
+      "label": "Arrêt · Reprogrammer la bande",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 2290,
+      "end": 2311,
+      "source_in": 1879,
+      "source_out": 1900,
+      "label": "Reprogrammer la bande",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 2311,
+      "end": 2348,
+      "source_in": 1900,
+      "source_out": 2175,
+      "label": "Encoder l’automate de Gács lui-même",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 2348,
+      "end": 2424,
+      "source_in": 2175,
+      "source_out": 2425,
+      "label": "Démarrer l’émulation imbriquée",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 2424,
+      "end": 2492,
+      "source_in": 2425,
+      "source_out": 2675,
+      "label": "Lire l’automate de Gács à l’échelle suivante",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 2492,
+      "end": 2532,
+      "source_in": 2675,
+      "source_out": 2925,
+      "label": "Monter encore d’une échelle",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 2532,
+      "end": 2596,
+      "source_in": 2925,
+      "source_out": 3175,
+      "label": "Dernier dézoom vers l’automate cible",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 2596,
+      "end": 2641,
+      "source_in": 3175,
+      "source_out": 3238,
+      "label": "Retrouver la règle 90",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 2641,
+      "end": 2651,
+      "source_in": 3238,
+      "source_out": 3248,
+      "label": "Que gagne-t-on avec les émulations imbriquées ?",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 2651,
+      "end": 2713,
+      "source_in": 3248,
+      "source_out": 3248,
+      "label": "Arrêt · Que gagne-t-on avec les émulations imbriquées ?",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 2713,
+      "end": 2740,
+      "source_in": 3248,
+      "source_out": 3275,
+      "label": "Que gagne-t-on avec les émulations imbriquées ?",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 2740,
+      "end": 2944,
+      "source_in": 3275,
+      "source_out": 3510,
+      "label": "Comparer la fiabilité des deux échelles",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 2944,
+      "end": 2991,
+      "source_in": 3510,
+      "source_out": 3557,
+      "label": "La version simulée et la version de base",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 2991,
+      "end": 3081,
+      "source_in": 3557,
+      "source_out": 3557,
+      "label": "Arrêt · La version simulée et la version de base",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 3081,
+      "end": 3097,
+      "source_in": 3557,
+      "source_out": 3573,
+      "label": "La version simulée et la version de base",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 3097,
+      "end": 3098,
+      "source_in": 3573,
+      "source_out": 3574,
+      "label": "Les générations microscopiques",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 3098,
+      "end": 3186,
+      "source_in": 3574,
+      "source_out": 3574,
+      "label": "Arrêt · Les générations microscopiques",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 3186,
+      "end": 3188,
+      "source_in": 3574,
+      "source_out": 3576,
+      "label": "Les générations microscopiques",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 3188,
+      "end": 3307,
+      "source_in": 3576,
+      "source_out": 3576,
+      "label": "Arrêt · Comparer une cellule et le bloc qui l’émule",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 3307,
+      "end": 3321,
+      "source_in": 3576,
+      "source_out": 3590,
+      "label": "Comparer une cellule et le bloc qui l’émule",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 3321,
+      "end": 3345,
+      "source_in": 3590,
+      "source_out": 3590,
+      "label": "Arrêt · Comparer les taux d’erreur",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 3345,
+      "end": 3364,
+      "source_in": 3590,
+      "source_out": 3609,
+      "label": "Comparer les taux d’erreur",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 3364,
+      "end": 3402,
+      "source_in": 3609,
+      "source_out": 3647,
+      "label": "Le taux d’erreur plus faible du bloc",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 3402,
+      "end": 3411,
+      "source_in": 3647,
+      "source_out": 3647,
+      "label": "Arrêt · Le taux d’erreur plus faible du bloc",
+      "scene": "automate-programmable",
+      "hold": true
+    },
+    {
+      "start": 3411,
+      "end": 3464,
+      "source_in": 3647,
+      "source_out": 3700,
+      "label": "Le taux d’erreur plus faible du bloc",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 3464,
+      "end": 3548,
+      "source_in": 3700,
+      "source_out": 3804,
+      "label": "Choisir la fiabilité d’un calcul donné",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 3548,
+      "end": 3624,
+      "source_in": 3804,
+      "source_out": 3943,
+      "label": "Choisir le nombre de couches",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 3624,
+      "end": 3708,
+      "source_in": 3943,
+      "source_out": 4088,
+      "label": "Atteindre l’automate cible",
+      "scene": "automate-programmable",
+      "hold": false
+    },
+    {
+      "start": 3708,
+      "end": 3732,
+      "source_in": 4088,
+      "source_out": 4150,
+      "label": "L’automate émulé au bout des couches",
+      "scene": "automate-programmable",
+      "hold": false
+    }
+  ]
+}

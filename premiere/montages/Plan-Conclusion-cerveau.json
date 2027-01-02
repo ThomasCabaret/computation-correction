@@ -1,0 +1,63 @@
+{
+  "voix": "premiere/08 – Conclusion · le cerveau.xml",
+  "nom": "08 – Conclusion · le cerveau · montage",
+  "sortie": "output/montage/conclusion-cerveau",
+  "xml": "Conclusion-cerveau-Montage-Premiere.xml",
+  "media": "Conclusion-cerveau-25ips.mp4",
+  "plans": [
+    {
+      "nom": "Rappel · le circuit de von Neumann",
+      "scene": "von-neumann",
+      "style": "original",
+      "dossier": "../von-neumann/sources/circuit",
+      "points": [
+        ["debut", 89, "Rappel · le circuit de von Neumann en fonctionnement"],
+        [13.7, 94.4]
+      ]
+    },
+    {
+      "nom": "Insert · la portée théorique du résultat de Gács",
+      "vide": [13.7, 23]
+    },
+    {
+      "nom": "Rappel · les états de l’automate de Gács",
+      "scene": "automate-programmable",
+      "dossier": "../gacs-et-les-colonies/sources/gacs",
+      "points": [
+        [23, 6.16, "Rappel · les nombreux états de l’automate"],
+        [26.68, 9.84]
+      ]
+    },
+    {
+      "nom": "Rappel · les couches d’émulation",
+      "scene": "automate-programmable",
+      "dossier": "../gacs-et-les-colonies/sources/gacs",
+      "points": [
+        [26.68, 101.6, "Rappel · le coût en temps des émulations imbriquées"],
+        [38.06, 118.4]
+      ]
+    },
+    {
+      "nom": "Le cerveau",
+      "scene": "cerveau",
+      "style": "filaments-neuronaux",
+      "dossier": "sources/cerveau",
+      "points": [
+        [38.06, 0, "Une structure physique familière"],
+        [43.32, 2.8, "Un réseau à identifier"],
+        [45.7, 4.1, "Les composants faillibles"],
+        [49.94, 8.7, "Les perturbations extérieures"],
+        [51.86, 13.2, "L’absence d’horloge globale"],
+        [55.88, 17.9, "La fiabilité du calcul d’ensemble"],
+        [58.96, 25.2, "Révéler la silhouette"],
+        [60.38, 29.6, "Le cerveau"],
+        [61.46, 33.84, "La structure du cerveau"],
+        [70.88, 34.66, "La réalisation physique elle-même"],
+        [76.94, 35.4, "L’objet fonctionnel"],
+        [78.9, 36.3, "Le cerveau s’illumine"],
+        [80.42, 39.2, "Éclat final"],
+        ["fin", 40.1]
+      ]
+    }
+  ]
+}

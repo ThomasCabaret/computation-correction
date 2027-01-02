@@ -1,0 +1,16 @@
+﻿Plan;Début montage (s);Fin montage (s);Scène;Image entrée;Image sortie
+Les représentations bruitées au fil des cycles;0.0;2.56;densite-information;0;80
+Le bruit se maintient dans une même plage;2.56;5.76;densite-information;80;193
+La densité d’information;5.76;6.44;densite-information;193;210
+Arrêt · La densité d’information;6.44;6.64;densite-information;210;210
+La densité d’information;6.64;8.56;densite-information;210;258
+Deux représentations redondantes;8.56;10.04;densite-information;258;295
+Arrêt · Deux représentations redondantes;10.04;11.12;densite-information;295;295
+Deux représentations redondantes;11.12;11.68;densite-information;295;309
+Un seul bit dans chaque représentation;11.68;12.24;densite-information;309;323
+Arrêt · Un seul bit dans chaque représentation;12.24;13.12;densite-information;323;323
+Un seul bit dans chaque représentation;13.12;13.72;densite-information;323;338
+Ajouter de la redondance;13.72;16.0;densite-information;338;550
+La densité d’information tend vers zéro;16.0;17.56;densite-information;550;618
+Insert · Daniel Spielman et les modèles de 1996;17.56;25.52;;;
+Vignette · La Théorie de l’Information;25.52;33.56;image;0;201

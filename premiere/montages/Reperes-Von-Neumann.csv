@@ -1,0 +1,56 @@
+﻿Plan;Début montage (s);Fin montage (s);Scène;Image entrée;Image sortie
+Vue du circuit;0.0;2.2;von-neumann;0;75
+L’information entre à gauche;2.2;11.04;von-neumann;75;296
+Arrêt · L’information entre à gauche;11.04;12.88;von-neumann;296;296
+L’information entre à gauche;12.88;13.44;von-neumann;296;310
+Le résultat arrive à droite;13.44;14.76;von-neumann;310;350
+Comment fiabiliser le circuit;14.76;15.76;von-neumann;350;375
+Arrêt · Comment fiabiliser le circuit;15.76;25.24;von-neumann;375;375
+Comment fiabiliser le circuit;25.24;26.24;von-neumann;375;400
+La construction de von Neumann;26.24;29.72;von-neumann;400;500
+Dupliquer le circuit;29.72;32.24;von-neumann;500;600
+Le millefeuille de copies;32.24;32.72;von-neumann;600;612
+Arrêt · Le millefeuille de copies;32.72;33.16;von-neumann;612;612
+Le millefeuille de copies;33.16;37.68;von-neumann;612;725
+Un faisceau représente un bit;37.68;38.36;von-neumann;725;742
+Arrêt · Un faisceau représente un bit;38.36;42.16;von-neumann;742;742
+Un faisceau représente un bit;42.16;43.48;von-neumann;742;775
+La valeur majoritaire du faisceau;43.48;47.24;von-neumann;775;975
+Arrêt · Ajouter les couches de correction;47.24;49.64;von-neumann;975;975
+Ajouter les couches de correction;49.64;51.16;von-neumann;975;1013
+Arrêt · Insérer une couche après le calcul;51.16;51.36;von-neumann;1013;1013
+Insérer une couche après le calcul;51.36;55.64;von-neumann;1013;1120
+Les portes de correction sont faillibles;55.64;56.84;von-neumann;1120;1150
+Arrêt · Les portes de correction sont faillibles;56.84;58.56;von-neumann;1150;1150
+Les portes de correction sont faillibles;58.56;59.56;von-neumann;1150;1175
+Arrêt · Zoom sur un faisceau;59.56;61.8;von-neumann;1175;1175
+Zoom sur un faisceau;61.8;64.8;von-neumann;1175;1250
+Les portes vertes brassent les copies;64.8;67.08;von-neumann;1250;1365
+Les trois entrées du vote;67.08;67.28;von-neumann;1365;1370
+Arrêt · Les trois entrées du vote;67.28;67.52;von-neumann;1370;1370
+Les trois entrées du vote;67.52;70.72;von-neumann;1370;1450
+La porte produit la valeur majoritaire;70.72;73.92;von-neumann;1450;1550
+Comparer la topologie des connexions;73.92;74.4;von-neumann;1550;1562
+Arrêt · Comparer la topologie des connexions;74.4;76.52;von-neumann;1562;1562
+Comparer la topologie des connexions;76.52;77.04;von-neumann;1562;1575
+Les voisinages dans Toom;77.04;82.72;von-neumann;1575;1717
+Arrêt · Les voisinages dans Toom;82.72;84.88;von-neumann;1717;1717
+Les voisinages dans Toom;84.88;85.2;von-neumann;1717;1725
+Les connexions dans le faisceau;85.2;86.88;von-neumann;1725;1767
+Arrêt · Les connexions dans le faisceau;86.88;90.36;von-neumann;1767;1767
+Les connexions dans le faisceau;90.36;92.48;von-neumann;1767;1820
+Les trois brins peuvent être éloignés;92.48;95.44;von-neumann;1820;1894
+Arrêt · Les trois brins peuvent être éloignés;95.44;96.04;von-neumann;1894;1894
+Les trois brins peuvent être éloignés;96.04;97.28;von-neumann;1894;1925
+Retour au circuit complet;97.28;99.04;von-neumann;1925;2075
+Les couches de calcul;99.04;101.36;von-neumann;2075;2143
+Les couches de brassage et de correction;101.36;103.72;von-neumann;2143;2225
+Le circuit fonctionne avec des portes faillibles;103.72;106.12;von-neumann;2225;2725
+Les deux régimes;106.12;111.48;von-neumann;2725;3075
+Le seuil critique;111.48;115.44;von-neumann;3075;3190
+Au-dessus du seuil;115.44;116.48;von-neumann;3190;3240
+Sous le seuil;116.48;117.6;von-neumann;3240;3268
+Arrêt · Sous le seuil;117.6;117.68;von-neumann;3268;3268
+Sous le seuil;117.68;119.36;von-neumann;3268;3310
+Ajouter des épaisseurs de redondance;119.36;121.72;von-neumann;3310;3420
+La probabilité de réussite augmente;121.72;125.56;von-neumann;3420;3525
